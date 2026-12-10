@@ -95,16 +95,56 @@
     {
       "number": 10,
       "title": "Limited Authorization",
-      "status": "advance",
-      "patreon_published": "2026-09-10",
-      "patreon_url": "/masonrok/posts/bloodline-of-ten-165831421"
+      "status": "public",
+      "patreon_url": "/masonrok/posts/bloodline-of-ten-165831421",
+      "website_public": true,
+      "published": "2026-10-08",
+      "public_url": "/read/"
     },
     {
       "number": 11,
       "title": "The Right Questions",
-      "status": "scheduled",
-      "patreon_published": "2026-09-24",
-      "patreon_url": "https://www.patreon.com/masonrok/posts/episode-11-right-170111046"
+      "status": "public",
+      "patreon_url": "https://www.patreon.com/masonrok/posts/episode-11-right-170111046",
+      "website_public": true,
+      "published": "2026-10-22",
+      "public_url": "/read/"
+    },
+    {
+      "number": 12,
+      "status": "public",
+      "website_public": true,
+      "published": "2026-11-05",
+      "public_url": "/read/",
+      "title": "Leave It Alone"
+    },
+    {
+      "number": 13,
+      "status": "public",
+      "website_public": true,
+      "published": "2026-11-19",
+      "public_url": "/read/",
+      "title": "Downhill"
+    },
+    {
+      "number": 14,
+      "status": "public",
+      "website_public": true,
+      "published": "2026-12-03",
+      "public_url": "/read/",
+      "title": "Look to Me and See"
+    },
+    {
+      "number": 15,
+      "title": "A Second Chance",
+      "status": "advance",
+      "patreon_published": "2026-11-19"
+    },
+    {
+      "number": 16,
+      "title": "The Same Bear",
+      "status": "advance",
+      "patreon_published": "2026-12-03"
     }
   ]
 }
