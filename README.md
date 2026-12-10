@@ -6,28 +6,16 @@ The repository is intentionally stored inside the Bloodline area of the
 Runagarthur Obsidian vault. It is the publishing layer, not the canonical home
 of the manuscript.
 
-## Patreon release sync
+## Releases
 
-`content/publication.json` is the reader-safe release ledger for `/status/`.
-The GitHub Action in `.github/workflows/sync-patreon-status.yml` polls Patreon
-API v2 every ten minutes and updates only the existing episode records. It does
-not read or export manuscript text.
+Episodes release on the `scheduled paid post` / `scheduled free post` dates in
+their vault YAML. `scripts/publish_from_schedule.py` runs daily from the
+`bloodline-publish.timer` user unit, in its own clone at
+`~/.local/share/bloodline-publisher/site`. It does not check Patreon, so move
+the date if a post slips. Edits to already-public episodes go live on its next
+run.
 
-Add these GitHub Actions secrets before enabling the workflow:
-
-- `PATREON_CLIENT_ID`
-- `PATREON_CLIENT_SECRET`
-- `PATREON_REFRESH_TOKEN`
-
-Use a Patreon v2 client with the `campaigns` and `campaigns.posts` scopes.
-The access token is deliberately not stored: the workflow exchanges the refresh
-token for a short-lived access token on every run.
-
-On the author workstation, `systemd/bloodline-reader-publisher.service` polls
-the trusted release ledger and the canonical episode folder. It generates pages
-only for already-public ledger records, updates `/read/` and `sitemap.xml`, and
-pushes generated output when anything changed. Patreon is never used as a prose
-source.
+The Patreon sync workflow is manual-only; its login stopped working.
 
 ## Content boundary
 
