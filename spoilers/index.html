@@ -81,6 +81,28 @@ function validate(kind     ,d     ,all        ,id        )        {
 }
 
 const stamp="2026-12-16T12:00:00.000Z";
+function manuscriptScenes() {
+ const entries = [
+  [1, "Ryan calls Judah in Norfolk", ["judah", "ryan"]],
+  [2, "The drive home in Ryan's Bronco", ["judah", "ryan"]],
+  [3, "Temperance confronts Judah in Isaac's kitchen", ["judah", "temperance"]],
+  [4, "Judah visits Abraham", ["judah", "abraham", "anna"]],
+  [10, "Kevin calls Isaac's burner", ["judah", "ryan", "kevin"]],
+  [14, "Walton pulls Judah over", ["judah", "walton"]],
+  [15, "Judah finds Levi at Garden Creek", ["judah", "levi"]],
+  [17, "Coffee with Moab", ["judah"]],
+  [19, "Anna and Ryan find Judah by the Bronco", ["judah", "anna", "ryan"]],
+  [22, "A grocery run at Hillbilly Market", ["judah", "anna"]],
+  [27, "Margaret revisits the attack site", ["judah", "margaret"]]
+ ];
+ return entries.map(([episode, name, characters]) => ({
+  id: "scene-manuscript-" + episode,
+  kind: "scene",
+  data: {name, chapter: "ch" + episode, characters, status: "Drafted", notes: "Verified against Episode " + episode + ". Character links cover existing story bible records."},
+  version: 1,
+  updated: stamp
+ }));
+}
 function seed()         {
  const out        =[];
  const add=(id       ,kind     ,data     )=>out.push({id,kind,data,version:1,updated:stamp});
@@ -131,7 +153,7 @@ function seed()         {
  ]) add("stone-"+name.toLowerCase(),"stone",{name,holder,status,notes});
  add("scene-oak","scene",{name:"The oak shell",chapter:"ch0",characters:["isaac","margaret"],status:"Drafted",notes:"Field sequence: inscription, collapse, roar and screams. Verify who is physically present at each beat."});
  add("scene-tyler","scene",{name:"A cryptid story in Tyler's room",chapter:"",characters:["levi","tyler","judah","anna","temperance"],status:"Proposed",notes:"Judah and Anna hear voices on arrival. Levi tells Tyler about a hidden cryptid civilization. Chapter placement pending."});
- add("scene-booth","scene",{name:"The Corven booth meeting",chapter:"",characters:["judah","levi","anna","james","kevin","stephen"],status:"Proposed",notes:"Former Pizza Hut with Tiffany lamps and red pleather. Judah wants information about the expedition."});
+ add("scene-booth","scene",{name:"The Corven booth meeting",chapter:"ch28",characters:["judah","levi","anna","james","kevin","stephen"],status:"Drafted",notes:"Former Pizza Hut with Tiffany lamps and red pleather. Judah wants information about the expedition."});
  for(const [id,name,characters,notes] of [
  ["stones","The seven stones",["judah","anna","levi","ryan","temperance"],"Confirm the full inventory and transfer history."],
  ["church","Temperance and the Ascendency",["temperance","levi","dylan","tyler"],"Track her choice, motive and the consequences for Tyler."],
@@ -141,7 +163,7 @@ function seed()         {
  add("check-placements","check",{name:"Verify scene placements",status:"Open",characters:["judah","anna","levi"],chapter:"",notes:"The room and booth scenes are working material. Assign chapters when the draft settles."});
  add("org-ascendency","organization",{name:"The Ascendency",status:"Active",characters:["temperance","dylan","simon"],loyalties:"Church allegiance and the mission of God.",conflict:"Temperance's departure strains the Sands family.",secrets:"Verify who knows the organization's plans.",notes:"Working faction record. Confirm member affiliations."});
  add("org-corven","organization",{name:"Corven Media",status:"Active",characters:["james","kevin","stephen"],loyalties:"The brothers run the media operation.",conflict:"The expedition and missing influencer create pressure.",secrets:"Track what each brother knows about the expedition.",notes:"James hosts, Kevin handles legal matters, Stephen oversees operations."});
- return out;
+ return out.concat(manuscriptScenes());
 }
 
 const castRoster = [
@@ -577,7 +599,17 @@ let memoryStore;
 function readStore(){
  let raw;
  try{raw=localStorage.getItem(storageKey)}catch{}
- if(raw)return JSON.parse(raw);
+ if(raw){
+  const store=JSON.parse(raw);
+  const ids=new Set(store.records.map(record=>record.id));
+  const missing=manuscriptScenes().filter(record=>!ids.has(record.id));
+  if(missing.length){
+   store.records.push(...missing);
+   store.revisions.push(...missing.map(record=>({...record,reason:'Indexed from manuscript'})));
+   try{localStorage.setItem(storageKey,JSON.stringify(store))}catch{}
+  }
+  return store;
+ }
  if(memoryStore)return memoryStore;
  const records=seed();
  const revisions=records.map(r=>({...r,reason:'Initial working bible'}));
@@ -720,7 +752,7 @@ function filtered(k,field){
 }
 function card(r){
  let d=r.data,detail='',foot='',tag=d.status||'';
- if(r.kind==='character'){tag=d.tier;detail=d.role;foot=personScenes(r.id).length+' scenes / '+rels(r.id).length+' relationships';}
+ if(r.kind==='character'){tag=d.tier;detail=d.role;foot=personScenes(r.id).length+' indexed scenes / '+rels(r.id).length+' relationships';}
  if(r.kind==='relationship'){tag=d.strength;detail=ref(d.a)+' / '+ref(d.b);foot=d.type;}
  if(r.kind==='thread'){detail=d.notes;foot=arr(d,'characters').map(ref).join(', ')||'No linked characters';}
  if(r.kind==='organization'){detail=d.loyalties;foot=arr(d,'characters').map(ref).join(', ');}
