@@ -80,6 +80,315 @@ function validate(kind     ,d     ,all        ,id        )        {
  return "";
 }
 
+const episodeCoverage = {
+ "0": {
+  "stage": "Draft",
+  "blocks": 4,
+  "released": true
+ },
+ "1": {
+  "stage": "Draft",
+  "blocks": 2,
+  "released": true
+ },
+ "2": {
+  "stage": "Draft",
+  "blocks": 2,
+  "released": true
+ },
+ "3": {
+  "stage": "Draft",
+  "blocks": 1,
+  "released": true
+ },
+ "4": {
+  "stage": "Draft",
+  "blocks": 2,
+  "released": true
+ },
+ "5": {
+  "stage": "Draft",
+  "blocks": 2,
+  "released": true
+ },
+ "6": {
+  "stage": "Draft",
+  "blocks": 2,
+  "released": true
+ },
+ "7": {
+  "stage": "Draft",
+  "blocks": 2,
+  "released": true
+ },
+ "8": {
+  "stage": "Draft",
+  "blocks": 3,
+  "released": true
+ },
+ "9": {
+  "stage": "Draft",
+  "blocks": 3,
+  "released": true
+ },
+ "10": {
+  "stage": "Draft",
+  "blocks": 4,
+  "released": false
+ },
+ "11": {
+  "stage": "Draft",
+  "blocks": 2,
+  "released": false
+ },
+ "12": {
+  "stage": "Draft",
+  "blocks": 2,
+  "released": false
+ },
+ "13": {
+  "stage": "Draft",
+  "blocks": 1,
+  "released": false
+ },
+ "14": {
+  "stage": "Draft",
+  "blocks": 1,
+  "released": false
+ },
+ "15": {
+  "stage": "Draft",
+  "blocks": 3,
+  "released": false
+ },
+ "16": {
+  "stage": "Draft",
+  "blocks": 2,
+  "released": false
+ },
+ "17": {
+  "stage": "Draft",
+  "blocks": 2,
+  "released": false
+ },
+ "18": {
+  "stage": "Draft",
+  "blocks": 1,
+  "released": false
+ },
+ "19": {
+  "stage": "Draft",
+  "blocks": 3,
+  "released": false
+ },
+ "20": {
+  "stage": "Draft",
+  "blocks": 1,
+  "released": false
+ },
+ "21": {
+  "stage": "Draft",
+  "blocks": 2,
+  "released": false
+ },
+ "22": {
+  "stage": "Draft",
+  "blocks": 1,
+  "released": false
+ },
+ "23": {
+  "stage": "Draft",
+  "blocks": 3,
+  "released": false
+ },
+ "24": {
+  "stage": "Draft",
+  "blocks": 4,
+  "released": false
+ },
+ "25": {
+  "stage": "Outline",
+  "blocks": 1,
+  "released": false
+ },
+ "26": {
+  "stage": "Outline",
+  "blocks": 3,
+  "released": false
+ },
+ "27": {
+  "stage": "Outline",
+  "blocks": 5,
+  "released": false
+ },
+ "28": {
+  "stage": "Outline",
+  "blocks": 1,
+  "released": false
+ },
+ "29": {
+  "stage": "Outline",
+  "blocks": 1,
+  "released": false
+ },
+ "30": {
+  "stage": "Placeholder",
+  "blocks": 0,
+  "released": false
+ },
+ "31": {
+  "stage": "Outline",
+  "blocks": 1,
+  "released": false
+ },
+ "32": {
+  "stage": "Outline",
+  "blocks": 3,
+  "released": false
+ },
+ "33": {
+  "stage": "Placeholder",
+  "blocks": 0,
+  "released": false
+ },
+ "34": {
+  "stage": "Placeholder",
+  "blocks": 0,
+  "released": false
+ },
+ "35": {
+  "stage": "Placeholder",
+  "blocks": 0,
+  "released": false
+ },
+ "36": {
+  "stage": "Placeholder",
+  "blocks": 0,
+  "released": false
+ },
+ "37": {
+  "stage": "Outline",
+  "blocks": 2,
+  "released": false
+ },
+ "38": {
+  "stage": "Placeholder",
+  "blocks": 0,
+  "released": false
+ },
+ "39": {
+  "stage": "Placeholder",
+  "blocks": 0,
+  "released": false
+ },
+ "40": {
+  "stage": "Outline",
+  "blocks": 4,
+  "released": false
+ },
+ "41": {
+  "stage": "Outline",
+  "blocks": 3,
+  "released": false
+ },
+ "42": {
+  "stage": "Outline",
+  "blocks": 1,
+  "released": false
+ },
+ "43": {
+  "stage": "Placeholder",
+  "blocks": 0,
+  "released": false
+ },
+ "44": {
+  "stage": "Placeholder",
+  "blocks": 0,
+  "released": false
+ },
+ "45": {
+  "stage": "Placeholder",
+  "blocks": 0,
+  "released": false
+ },
+ "46": {
+  "stage": "Placeholder",
+  "blocks": 0,
+  "released": false
+ },
+ "47": {
+  "stage": "Placeholder",
+  "blocks": 0,
+  "released": false
+ },
+ "48": {
+  "stage": "Placeholder",
+  "blocks": 0,
+  "released": false
+ },
+ "49": {
+  "stage": "Placeholder",
+  "blocks": 0,
+  "released": false
+ },
+ "50": {
+  "stage": "Placeholder",
+  "blocks": 0,
+  "released": false
+ },
+ "51": {
+  "stage": "Placeholder",
+  "blocks": 0,
+  "released": false
+ },
+ "52": {
+  "stage": "Placeholder",
+  "blocks": 0,
+  "released": false
+ },
+ "53": {
+  "stage": "Placeholder",
+  "blocks": 0,
+  "released": false
+ },
+ "54": {
+  "stage": "Placeholder",
+  "blocks": 0,
+  "released": false
+ },
+ "55": {
+  "stage": "Outline",
+  "blocks": 2,
+  "released": false
+ },
+ "56": {
+  "stage": "Outline",
+  "blocks": 1,
+  "released": false
+ },
+ "57": {
+  "stage": "Placeholder",
+  "blocks": 0,
+  "released": false
+ },
+ "58": {
+  "stage": "Draft",
+  "blocks": 2,
+  "released": false
+ },
+ "59": {
+  "stage": "Draft",
+  "blocks": 3,
+  "released": false
+ },
+ "60": {
+  "stage": "Draft",
+  "blocks": 1,
+  "released": false
+ }
+};
+
+
 const stamp="2026-12-16T12:00:00.000Z";
 function manuscriptScenes() {
  const entries = [
@@ -128,7 +437,7 @@ function seed()         {
  ["stephen","Stephen Corven","Tertiary","Corven Media COO","Active","The most serious of the three brothers.",""]
  ];
  for(const [id,name,tier,role,status,facts,secrets] of chars) add(id,"character",{name,tier,role,status,facts,secrets,loyalties:"",notes:"Working bible seed. Verify wording against the manuscript."});
- for(let n=0;n<=50;n++) add("ch"+n,"chapter",{name:n===0?"Prologue":n===25?"Chapter 25 - working outline":"Chapter "+n,number:n,status:n===0?"Drafted":n===25?"Planned":"Unplanned",pov:n===0?"isaac":"",notes:n===0?"Isaac examines the oak shell in the field.":n===25?"Working outline checkpoint. Chapter placement remains flexible.":""});
+ for(let n=0;n<=60;n++) add("ch"+n,"chapter",{name:n===0?"Prologue":n===25?"Chapter 25 - working outline":"Chapter "+n,number:n,status:episodeCoverage[n]?.released?"Released":episodeCoverage[n]?.stage==="Draft"?"Drafted":episodeCoverage[n]?.stage==="Outline"?"Planned":"Unplanned",pov:n===0?"isaac":"",notes:n===0?"Isaac examines the oak shell in the field.":n===25?"Working outline checkpoint. Chapter placement remains flexible.":""});
  const rels=[
  ["jl","Judah and Levi","judah","levi","Family","Developing","Brothers with different emotional habits.","Judah keeps feelings at a distance; Levi reads people professionally.","Let Levi name the feeling Judah insists is irrelevant."],
  ["ja","Judah and Anna","judah","anna","Alliance","Developing","Anna helps Judah navigate events.","Care and autonomy can collide.","Anna can insist on a practical limit while Judah negotiates it."],
@@ -602,7 +911,7 @@ function readStore(){
  if(raw){
   const store=JSON.parse(raw);
   const ids=new Set(store.records.map(record=>record.id));
-  const missing=manuscriptScenes().filter(record=>!ids.has(record.id));
+  const missing=seed().filter(record=>(record.kind==='chapter'||record.id.startsWith('scene-manuscript-'))&&!ids.has(record.id));
   if(missing.length){
    store.records.push(...missing);
    store.revisions.push(...missing.map(record=>({...record,reason:'Indexed from manuscript'})));
@@ -638,6 +947,7 @@ async function fetch(url,options={}){
  return Response.json({record});
  }catch(e){return Response.json({error:'Browser storage is unavailable or full: '+e.message},{status:500})}
 }
+
 
 
 
@@ -696,13 +1006,18 @@ function mountain(){
 function shell(){
  const completed=chapters().filter(c=>['Drafted','Released'].includes(c.data.status)&&Number(c.data.number)>0).length;
  const nav=(key)=>'<button data-nav="'+key+'" class="'+(view===key?'active':'')+'">'+icon(key)+'<span>'+names[key]+'</span>'+(key==='check'?'<span class="count">'+issues().length+'</span>':'')+'</button>';
- $('#app').innerHTML='<div class="shell"><aside class="side" id="side"><div class="brand">'+sigil+'<div><div class="brand-name">Bloodline</div><div class="brand-sub">Story archive</div></div></div><div class="nav-label">Workspace</div><nav class="nav">'+['overview','character','cast','relationship','chapter'].map(nav).join('')+'</nav><div class="nav-label">Story records</div><nav class="nav">'+['thread','stone','organization','check'].map(nav).join('')+'</nav><div class="side-bottom"><div class="series-box"><div class="side-caption">Series progress</div><div class="series-line"><span>Chapters drafted</span><b>'+completed+' / 50</b></div><div class="track"><i style="width:'+Math.min(100,completed/50*100)+'%"></i></div></div><div class="side-foot"><span class="avatar">BS</span> Author workspace</div><button class="backup-btn" data-backup>Export bible</button>'+(window.BLOODLINE_OFFLINE?'<button class="backup-btn" data-import>Import backup</button>':'')+'</div></aside><main class="main"><header class="top"><div class="crumb"><button class="btn mobile-menu" id="menu" aria-label="Open navigation">'+icon('menu')+'</button><span class="parent">Workspace</span><span class="sep">/</span><b>'+names[view]+'</b></div><div class="tools"><div class="search-wrap"><div class="search">'+icon('search')+'<input id="global-search" placeholder="Search the bible" aria-label="Search the bible" autocomplete="off"><span class="key">/</span></div><div id="results"></div></div><button class="btn primary" data-add="choose" aria-label="Add record">'+icon('plus')+'<span>Add record</span></button></div></header><div class="content" id="content"></div></main></div>';
+ $('#app').innerHTML='<div class="shell"><aside class="side" id="side"><div class="brand">'+sigil+'<div><div class="brand-name">Bloodline</div><div class="brand-sub">Story archive</div></div></div><div class="nav-label">Workspace</div><nav class="nav">'+['overview','character','cast','relationship','chapter'].map(nav).join('')+'</nav><div class="nav-label">Story records</div><nav class="nav">'+['thread','stone','organization','check'].map(nav).join('')+'</nav><div class="side-bottom"><div class="series-box"><div class="side-caption">Series progress</div><div class="series-line"><span>Chapters drafted</span><b>'+completed+' / 60</b></div><div class="track"><i style="width:'+Math.min(100,completed/60*100)+'%"></i></div></div><div class="side-foot"><span class="avatar">BS</span> Author workspace</div><button class="backup-btn" data-backup>Export bible</button>'+(window.BLOODLINE_OFFLINE?'<button class="backup-btn" data-import>Import backup</button>':'')+'</div></aside><main class="main"><header class="top"><div class="crumb"><button class="btn mobile-menu" id="menu" aria-label="Open navigation">'+icon('menu')+'</button><span class="parent">Workspace</span><span class="sep">/</span><b>'+names[view]+'</b></div><div class="tools"><div class="search-wrap"><div class="search">'+icon('search')+'<input id="global-search" placeholder="Search the bible" aria-label="Search the bible" autocomplete="off"><span class="key">/</span></div><div id="results"></div></div><button class="btn primary" data-add="choose" aria-label="Add record">'+icon('plus')+'<span>Add record</span></button></div></header><div class="content" id="content"></div></main></div>';
  renderContent();
 }
 function render(){shell()}
 function metric(k,label,n,note){return '<button class="metric" data-nav="'+k+'"><div class="metric-top"><span class="metric-icon">'+icon(k)+'</span><span class="muted">View</span></div><div class="metric-val">'+n+'</div><div class="metric-label">'+label+'</div><div class="metric-note">'+note+'</div></button>'}
+function coverageLabel(chapter){
+ const coverage=episodeCoverage[chapter.data.number];
+ if(!coverage)return 'No source file';
+ return esc(coverage.stage)+(coverage.blocks?' · '+coverage.blocks+' source '+(coverage.blocks===1?'section':'sections'):'');
+}
 function chapterRows(list,compact=false){
- return '<table class="table"><thead><tr><th>Chapter</th><th>Status</th><th>'+(compact?'Scenes':'POV')+'</th></tr></thead><tbody>'+list.map(c=>'<tr><td><span class="chapter-no">'+(Number(c.data.number)===0?'P':String(c.data.number).padStart(2,'0'))+'</span> <button class="rowlink" data-open="'+esc(c.id)+'">'+esc(title(c))+'</button></td><td>'+pill(c.data.status)+'</td><td class="muted">'+(compact?chapterScenes(c.id).length:esc(c.data.pov?ref(c.data.pov):'Unassigned'))+'</td></tr>').join('')+'</tbody></table>';
+ return '<table class="table"><thead><tr><th>Chapter</th><th>Status</th><th>'+(compact?'Indexed scenes':'POV')+'</th><th>Manuscript</th></tr></thead><tbody>'+list.map(c=>'<tr><td><span class="chapter-no">'+(Number(c.data.number)===0?'P':String(c.data.number).padStart(2,'0'))+'</span> <button class="rowlink" data-open="'+esc(c.id)+'">'+esc(title(c))+'</button></td><td>'+pill(c.data.status)+'</td><td class="muted">'+(compact?chapterScenes(c.id).length:esc(c.data.pov?ref(c.data.pov):'Unassigned'))+'</td><td>'+coverageLabel(c)+'<div class="hint">'+(compact?'':chapterScenes(c.id).length+' indexed scenes')+'</div></td></tr>').join('')+'</tbody></table>';
 }
 function overview(){
  const cs=chapters(),active=cs.filter(c=>c.data.status!=='Unplanned'),focus=active.length?active.slice(-5):cs.slice(0,5);
@@ -713,7 +1028,7 @@ function overview(){
  '<div class="section-head"><div><h2>At a glance</h2><p class="sub">The current working record</p></div><button class="btn" data-nav="cast">Dramatis Personae</button></div><div class="metrics">'+
  metric('character','Characters',of('character').length,of('character').filter(r=>r.data.tier==='Main').length+' main characters')+
  metric('relationship','Relationships',of('relationship').length,'Linked character pairs')+
- metric('chapter','Drafted chapters',cs.filter(c=>['Drafted','Released'].includes(c.data.status)&&Number(c.data.number)>0).length,'Of 50 target chapters')+
+ metric('chapter','Drafted chapters',cs.filter(c=>['Drafted','Released'].includes(c.data.status)&&Number(c.data.number)>0).length,'Of 60 numbered episodes')+
  metric('thread','Open threads',of('thread').filter(r=>['Open','Developing'].includes(r.data.status)).length,'Questions awaiting payoff')+'</div>'+
  '<div class="dashboard-grid"><section class="panel"><div class="panel-head"><div><h2>Chapter continuity</h2><p>Current checkpoints and upcoming chapters</p></div><button class="link" data-nav="chapter">All chapters</button></div>'+chapterRows(focus,true)+'<div class="panel-foot">Chapter placements remain editable as the draft develops.</div></section>'+
  '<section class="panel"><div class="panel-head"><div><h2>Relationship desk</h2><p>Connections worth a closer look</p></div></div><div class="desk-list">'+weak.map(r=>'<div class="desk-item"><span class="desk-icon">'+icon('relationship')+'</span><div><button class="link" data-open="'+r.id+'">'+esc(title(r))+'</button><p>'+esc(r.data.strength)+' development. Review on-page evidence.</p></div></div>').join('')+(ban?'<div class="desk-item"><span class="desk-icon">'+icon('chat')+'</span><div><button class="link" data-nav="relationship" data-tab="banter">Bickering opportunities</button><p>Find recurring friction and dialogue prompts.</p></div></div>':'')+'</div><div class="panel-foot"><button class="link" data-nav="relationship">Open relationship web</button></div></section></div>';
