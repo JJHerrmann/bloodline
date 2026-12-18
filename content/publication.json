@@ -137,14 +137,22 @@
     {
       "number": 15,
       "title": "A Second Chance",
-      "status": "advance",
-      "patreon_published": "2026-11-19"
+      "status": "public",
+      "website_public": true,
+      "published": "2026-12-17",
+      "public_url": "/read/"
     },
     {
       "number": 16,
       "title": "The Same Bear",
       "status": "advance",
       "patreon_published": "2026-12-03"
+    },
+    {
+      "number": 17,
+      "title": "Tragedy Like a Wet Cloak",
+      "status": "advance",
+      "patreon_published": "2026-12-17"
     }
   ]
 }
