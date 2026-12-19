@@ -47,7 +47,7 @@ const fields                      = {
   {key:"banter",label:"Bickering / dialogue opportunities",type:"long"},{key:"evidence",label:"On-page evidence",type:"long"}],
  chapter:[
   {key:"name",label:"Chapter title"},{key:"number",label:"Chapter number",type:"number"},
-  {key:"status",label:"Status",type:"select",options:["Unplanned","Planned","Drafting","Drafted","Released"]},
+  {key:"status",label:"Status",type:"select",options:["Unplanned","Planned","Drafting","Draft 1","Draft 2","Final Draft","Released"]},
   {key:"pov",label:"Point of view",type:"ref",ref:"character"},{key:"notes",label:"Continuity notes",type:"long"}],
  scene:[
   {key:"name",label:"Scene name"},{key:"chapter",label:"Chapter",type:"ref",ref:"chapter"},
@@ -441,7 +441,7 @@ function seed()         {
  ["stephen","Stephen Corven","Tertiary","Corven Media COO","Active","The most serious of the three brothers.",""]
  ];
  for(const [id,name,tier,role,status,facts,secrets] of chars) add(id,"character",{name,tier,role,status,facts,secrets,loyalties:"",notes:"Working bible seed. Verify wording against the manuscript."});
- for(let n=0;n<=60;n++) add("ch"+n,"chapter",{name:n===0?"Prologue":"Chapter "+n,number:n,status:episodeCoverage[n]?.released?"Released":episodeCoverage[n]?.stage==="Drafted"?"Drafted":episodeCoverage[n]?.stage==="Drafting"?"Drafting":episodeCoverage[n]?.stage==="Outline"?"Planned":"Unplanned",pov:n===0?"isaac":"",notes:n===0?"Isaac examines the oak shell in the field.":n===25?"Working outline checkpoint. Chapter placement remains flexible.":""});
+ for(let n=0;n<=60;n++) add("ch"+n,"chapter",{name:n===0?"Prologue":"Chapter "+n,number:n,status:episodeCoverage[n]?.released?"Released":episodeCoverage[n]?.stage==="Drafted"?"Draft 1":episodeCoverage[n]?.stage==="Drafting"?"Drafting":episodeCoverage[n]?.stage==="Outline"?"Planned":"Unplanned",pov:n===0?"isaac":"",notes:n===0?"Isaac examines the oak shell in the field.":n===25?"Working outline checkpoint. Chapter placement remains flexible.":""});
  const rels=[
  ["jl","Judah and Levi","judah","levi","Family","Developing","Brothers with different emotional habits.","Judah keeps feelings at a distance; Levi reads people professionally.","Let Levi name the feeling Judah insists is irrelevant."],
  ["ja","Judah and Anna","judah","anna","Alliance","Developing","Anna helps Judah navigate events.","Care and autonomy can collide.","Anna can insist on a practical limit while Judah negotiates it."],
@@ -1058,6 +1058,11 @@ const icon=n=>'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">'+(icons
 const sigil='<svg class="sigil" viewBox="0 0 48 54" aria-hidden="true"><path d="M24 2 45 27 24 52 3 27Z" fill="none" stroke="#a88eff" stroke-width="1.5"/><path d="M24 8 38 27 24 45 10 27Z" fill="#7154b8" stroke="#d6c8ff"/><path d="M24 8v37L10 27Z" fill="#c3adff"/><path d="M24 8v37M10 27h28" stroke="#e1d5ff" stroke-width="1"/><path d="M24 0v54" stroke="#a88eff" stroke-width=".7"/></svg>';
 const names={cast:'Dramatis Personae',overview:'Overview',character:'Characters',relationship:'Relationships',chapter:'Chapters & scenes',thread:'Open threads',stone:'Stones',organization:'Organizations',check:'Continuity checks'};
 let records=[],view=window.location?.hash==='#overview'?'overview':'cast',sub='chapter',filter='',facet='',archived=false,selected=null,modal=null,searchTerm='',lastHash='',busy=false,graphPage=0;
+// Older snapshots used Drafted for chapters and still use it for scenes.
+function normalizeChapter(record){
+ if(record.kind!=='chapter'||record.data.status!=='Drafted')return record;
+ return {...record,data:{...record.data,status:'Draft 1'}};
+}
 const live=()=>records.filter(r=>!r.data.archived);
 const of=k=>live().filter(r=>r.kind===k);
 const find=id=>records.find(r=>r.id===id);
@@ -1066,11 +1071,11 @@ const chapters=()=>of('chapter').sort((a,b)=>Number(a.data.number)-Number(b.data
 const chapterScenes=id=>of('scene').filter(r=>r.data.chapter===id);
 const personScenes=id=>of('scene').filter(r=>arr(r.data,'characters').includes(id));
 const rels=id=>of('relationship').filter(r=>r.data.a===id||r.data.b===id);
-const pill=s=>'<span class="pill '+(['Confirmed','Released','Established','Resolved','Active','Drafted'].includes(s)?'green':['Main','Developing','Drafting','Planned','Proposed'].includes(s)?'purple':['Thin','Unexplored','Open','Provisional'].includes(s)?'amber':'')+'">'+esc(s||'Unassigned')+'</span>';
+const pill=s=>'<span class="pill '+(['Confirmed','Released','Established','Resolved','Active','Drafted','Draft 1','Draft 2','Final Draft'].includes(s)?'green':['Main','Developing','Drafting','Planned','Proposed'].includes(s)?'purple':['Thin','Unexplored','Open','Provisional'].includes(s)?'amber':'')+'">'+esc(s||'Unassigned')+'</span>';
 function toast(msg){const t=$('#toast');t.textContent=msg;t.style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.style.display='none',3200)}
 async function load(initial=false){
  try{const res=await fetch('/api/bible',{cache:'no-store'});const body=await res.json();if(!res.ok)throw Error(body.error);
- const hash=JSON.stringify(body.records);if(hash!==lastHash){records=body.records;lastHash=hash;if(!modal&&!searchTerm)render();}
+ const hash=JSON.stringify(body.records);if(hash!==lastHash){records=body.records.map(normalizeChapter);lastHash=hash;if(!modal&&!searchTerm)render();}
  }catch(e){if(initial)$('#app').innerHTML='<div class="loading">Could not open the archive. <button class="btn" id="retry">Retry</button></div>';$('#retry')?.addEventListener('click',()=>load(true));}
 }
 function navigate(v,s){view=v;graphPage=0;sub=s||'chapter';filter='';facet='';archived=false;selected=null;searchTerm='';render();window.scrollTo(0,0);}
@@ -1085,7 +1090,7 @@ function mountain(){
  return '<svg viewBox="0 0 800 250" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><defs><linearGradient id="ridge" x2="0" y2="1"><stop stop-color="#5b4c83"/><stop offset="1" stop-color="#29263e"/></linearGradient></defs>'+stars+ridges.map((d,i)=>'<path d="'+d+'" fill="'+['#564771','#473a66','#392e55','#2b2543'][i]+'" stroke="'+['#8f79bb','#7d68a6','#6b5793','#66518c'][i]+'" stroke-width="1.2"/>').join('')+lines+'<g transform="translate(650 32)" fill="none" stroke="#d2bdff" opacity=".82"><path d="M0 -22 17 0 0 22 -17 0Z"/><path d="M0 -15 10 0 0 15 -10 0Z M0 -15v30M-10 0h20"/><circle r="28" stroke-dasharray="2 5" opacity=".55"/></g></svg>';
 }
 function shell(){
- const completed=chapters().filter(c=>['Drafted','Released'].includes(c.data.status)&&Number(c.data.number)>0).length;
+ const completed=chapters().filter(c=>['Draft 1','Draft 2','Final Draft','Released'].includes(c.data.status)&&Number(c.data.number)>0).length;
  const nav=(key)=>'<button data-nav="'+key+'" class="'+(view===key?'active':'')+'">'+icon(key)+'<span>'+names[key]+'</span>'+(key==='check'?'<span class="count">'+issues().length+'</span>':'')+'</button>';
  $('#app').innerHTML='<div class="shell"><aside class="side" id="side"><div class="brand">'+sigil+'<div><div class="brand-name">Bloodline</div><div class="brand-sub">Story archive</div></div></div><div class="nav-label">Workspace</div><nav class="nav">'+['overview','character','cast','relationship','chapter'].map(nav).join('')+'</nav><div class="nav-label">Story records</div><nav class="nav">'+['thread','stone','organization','check'].map(nav).join('')+'</nav><div class="side-bottom"><div class="series-box"><div class="side-caption">Series progress</div><div class="series-line"><span>Chapters drafted</span><b>'+completed+' / 60</b></div><div class="track"><i style="width:'+Math.min(100,completed/60*100)+'%"></i></div></div><div class="side-foot"><span class="avatar">BS</span> Author workspace</div><button class="backup-btn" data-backup>Export bible</button>'+(window.BLOODLINE_OFFLINE?'<button class="backup-btn" data-import>Import backup</button>':'')+'</div></aside><main class="main"><header class="top"><div class="crumb"><button class="btn mobile-menu" id="menu" aria-label="Open navigation">'+icon('menu')+'</button><span class="parent">Workspace</span><span class="sep">/</span><b>'+names[view]+'</b></div><div class="tools"><div class="search-wrap"><div class="search">'+icon('search')+'<input id="global-search" placeholder="Search the bible" aria-label="Search the bible" autocomplete="off"><span class="key">/</span></div><div id="results"></div></div><button class="btn primary" data-add="choose" aria-label="Add record">'+icon('plus')+'<span>Add record</span></button></div></header><div class="content" id="content"></div></main></div>';
  renderContent();
@@ -1095,7 +1100,7 @@ function metric(k,label,n,note){return '<button class="metric" data-nav="'+k+'">
 function coverageLabel(chapter){
  const coverage=episodeCoverage[chapter.data.number];
  if(!coverage)return 'No source file';
- return esc(coverage.stage)+(coverage.blocks?' · '+coverage.blocks+' source '+(coverage.blocks===1?'section':'sections'):'');
+ return esc(coverage.stage==="Drafted"?"Draft 1":coverage.stage)+(coverage.blocks?' · '+coverage.blocks+' source '+(coverage.blocks===1?'section':'sections'):'');
 }
 function chapterRows(list,compact=false){
  return '<table class="table"><thead><tr><th>Chapter</th><th>Status</th><th>'+(compact?'Indexed scenes':'POV')+'</th><th>Manuscript</th></tr></thead><tbody>'+list.map(c=>'<tr><td><span class="chapter-no">'+(Number(c.data.number)===0?'P':String(c.data.number).padStart(2,'0'))+'</span> <button class="rowlink" data-open="'+esc(c.id)+'">'+esc(title(c))+'</button></td><td>'+pill(c.data.status)+'</td><td class="muted">'+(compact?chapterScenes(c.id).length:esc(c.data.pov?ref(c.data.pov):'Unassigned'))+'</td><td>'+coverageLabel(c)+'<div class="hint">'+(compact?'':chapterScenes(c.id).length+' indexed scenes')+'</div></td></tr>').join('')+'</tbody></table>';
@@ -1109,7 +1114,7 @@ function overview(){
  '<div class="section-head"><div><h2>At a glance</h2><p class="sub">The current working record</p></div><button class="btn" data-nav="cast">Dramatis Personae</button></div><div class="metrics">'+
  metric('character','Characters',of('character').length,of('character').filter(r=>r.data.tier==='Main').length+' main characters')+
  metric('relationship','Relationships',of('relationship').length,'Linked character pairs')+
- metric('chapter','Drafted chapters',cs.filter(c=>['Drafted','Released'].includes(c.data.status)&&Number(c.data.number)>0).length,'Of 60 numbered episodes')+
+ metric('chapter','Drafted chapters',cs.filter(c=>['Draft 1','Draft 2','Final Draft','Released'].includes(c.data.status)&&Number(c.data.number)>0).length,'Of 60 numbered episodes')+
  metric('thread','Open threads',of('thread').filter(r=>['Open','Developing'].includes(r.data.status)).length,'Questions awaiting payoff')+'</div>'+
  '<div class="dashboard-grid"><section class="panel"><div class="panel-head"><div><h2>Chapter continuity</h2><p>Current checkpoints and upcoming chapters</p></div><button class="link" data-nav="chapter">All chapters</button></div>'+chapterRows(focus,true)+'<div class="panel-foot">Chapter placements remain editable as the draft develops.</div></section>'+
  '<section class="panel"><div class="panel-head"><div><h2>Relationship desk</h2><p>Connections worth a closer look</p></div></div><div class="desk-list">'+weak.map(r=>'<div class="desk-item"><span class="desk-icon">'+icon('relationship')+'</span><div><button class="link" data-open="'+r.id+'">'+esc(title(r))+'</button><p>'+esc(r.data.strength)+' development. Review on-page evidence.</p></div></div>').join('')+(ban?'<div class="desk-item"><span class="desk-icon">'+icon('chat')+'</span><div><button class="link" data-nav="relationship" data-tab="banter">Bickering opportunities</button><p>Find recurring friction and dialogue prompts.</p></div></div>':'')+'</div><div class="panel-foot"><button class="link" data-nav="relationship">Open relationship web</button></div></section></div>';
@@ -1182,7 +1187,7 @@ function chapterView(){
  const bar=tabs([['chapter','Chapters'],['scene','Scenes']],sub);
  if(sub==='scene')return bar+filterBar(['Proposed','Drafted','Confirmed'])+'<div id="results-list">'+cards(filtered('scene','status'))+'</div>';
  const list=filtered('chapter','status').sort((a,b)=>Number(a.data.number)-Number(b.data.number));
- return bar+filterBar(['Unplanned','Planned','Drafting','Drafted','Released'])+'<div id="results-list"><section class="panel">'+chapterRows(list)+'</section></div>';
+ return bar+filterBar(['Unplanned','Planned','Drafting','Draft 1','Draft 2','Final Draft','Released'])+'<div id="results-list"><section class="panel">'+chapterRows(list)+'</section></div>';
 }
 function checkView(){
  return tabs([['auto','Automatic checks'],['manual','Manual notes']],sub)+ (sub==='manual'?filterBar(['Open','Resolved','Deferred'])+'<div id="results-list">'+cards(filtered('check','status'))+'</div>':
@@ -1310,7 +1315,7 @@ document.addEventListener('click',e=>{
  if(b.hasAttribute('data-open')){const id=b.dataset.open;searchTerm='';search('');if($('#global-search'))$('#global-search').value='';editor(find(id)?.kind,id);return}
  if(b.hasAttribute('data-close')){closeModal();return}
  if(b.hasAttribute('data-history')){history(b.dataset.history);return}
- if(b.hasAttribute('data-restore')){const h=modal.history[Number(b.dataset.restore)];editor(h.kind,h.id,h.data);const reason=$('#reason');if(reason)reason.value='Restored from revision '+h.version;return}
+ if(b.hasAttribute('data-restore')){const h=modal.history[Number(b.dataset.restore)];editor(h.kind,h.id,normalizeChapter(h).data);const reason=$('#reason');if(reason)reason.value='Restored from revision '+h.version;return}
  if(b.hasAttribute('data-archive')){archive(b.dataset.archive);return}
 });
 document.addEventListener('input',e=>{
