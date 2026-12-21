@@ -53,13 +53,13 @@ def retro_index(page):
     # This catalog is teaser copy only. No supplemental manuscripts are read,
     # and no unpublished file is advertised as available to buy.
     cases = (
-        ("SO-18-LL-04", "The Voices at Lover’s Leap", "Free case file",
+        ("SO-18-LL-04", "The Voices at Lover’s Leap", "Free · full case",
          "He heard his dead girlfriend calling from the overlook. Then he went back.",
          CASE_SAMPLER, "Read the full case file"),
-        ("SO-02-VD-12", "The Void Deer", "Patreon edition",
+        ("SO-02-VD-12", "The Void Deer", "Preview · also on Patreon",
          "On paper, he was 36. He put his age closer to 50.",
          PATREON, "Visit Mason Rok on Patreon"),
-        ("SO-A-86-GW-06", "The Walking Prison", "Forthcoming",
+        ("SO-A-86-GW-06", "The Walking Prison", "Forthcoming · preview",
          "The regiment is still drafting.", "", ""),
         ("SO-25-MI-05", "Mysterious Instance", "Preview only",
          "The Max Patch buoy read 97.41 inHg. One second later: NULL.", "", ""),
@@ -73,10 +73,10 @@ def retro_index(page):
     advance = found_advance[0] if found_advance else ""
     main = f'''<main class="index-page">
 <h1>Episode index</h1>
-<p class="index-intro">Read <em>The Garnet Shield</em> in order, or try a standalone Shelton Observatory case. The case files are optional.</p>
+<p class="index-intro">Read <em>The Garnet Shield</em> in order. The episodes in the main list are free. Shelton Observatory case files are optional and have their own access labels.</p>
 <p class="index-jump"><a href="#garnet-shield">Main serial</a><a href="#observatory">Shelton Observatory</a></p>
 <div class="index-columns">
-<section id="garnet-shield" aria-labelledby="garnet-title"><div class="retro-label">{SEAL}<div><p class="eyebrow">Bloodline</p><h2 id="garnet-title">The Garnet Shield</h2></div></div><ol class="retro-episodes" start="0">{rows}</ol>{advance}</section>
+<section id="garnet-shield" aria-labelledby="garnet-title"><div class="retro-label">{SEAL}<div><p class="eyebrow">Free to read</p><h2 id="garnet-title">The Garnet Shield</h2></div></div><ol class="retro-episodes" start="0">{rows}</ol>{advance}</section>
 <section id="observatory" aria-labelledby="observatory-title"><div class="retro-label">{OBS_SEAL}<div><p class="eyebrow">Supplemental case files</p><h2 id="observatory-title">Shelton Observatory</h2></div></div><ol class="retro-cases">{case_rows}</ol></section>
 </div></main>'''
     return chrome(re.sub(r'<main>.*?</main>', lambda _: main, page, count=1, flags=re.S), "index", "read")

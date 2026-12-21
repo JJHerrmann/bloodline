@@ -88,7 +88,7 @@ def build_index(public: list[dict], advance: list[dict], series: dict) -> None:
     advance_note = ""
     if advance:
         advance_url = advance[0].get("patreon_url", "https://www.patreon.com/checkout/masonrok?rid=28657016")
-        advance_note = f'''<aside class="advance"><p class="eyebrow">Ahead on Patreon</p><h3>{len(advance)} advance episode{"s" if len(advance) != 1 else ""} beyond the public trail</h3><p>Join The Hallowed to continue with Episode {advance[0]["number"]}: {html.escape(advance[0]["title"])}.</p><div class="support-actions"><a class="button" href="{html.escape(advance_url, quote=True)}">Read ahead</a><a class="button secondary" href="{KOFI_URL}">Support on Ko-fi</a></div><p class="support-alt">Prefer a one-time contribution? Ko-fi supports the work without a membership.</p></aside>'''
+        advance_note = f'''<aside class="advance"><p class="eyebrow">Patreon early access</p><h3>{len(advance)} episode{"s" if len(advance) != 1 else ""} available early</h3><p>These episodes will be free here on their public release dates. Members of The Hallowed can read ahead, starting with Episode {advance[0]["number"]}: {html.escape(advance[0]["title"])}.</p><div class="support-actions"><a class="button" href="{html.escape(advance_url, quote=True)}">Read ahead</a><a class="button secondary" href="{KOFI_URL}">Support on Ko-fi</a></div><p class="support-alt">Prefer a one-time contribution? Ko-fi supports the work without a membership.</p></aside>'''
     canonical = "https://bloodline.rook.works/read/"
     title = f'Read {series["title"]} | Bloodline'
     description = series["description"]
