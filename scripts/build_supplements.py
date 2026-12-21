@@ -3,6 +3,7 @@ from __future__ import annotations
 import html
 import os
 import re
+import runpy
 from pathlib import Path
 
 import yaml
@@ -281,7 +282,8 @@ def build_case_file(path: Path) -> str | None:
 
     output_path = OUTPUT_DIR / slug / "index.html"
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    output_path.write_text(page, encoding="utf-8")
+    chrome = runpy.run_path(str(Path(__file__).resolve().parent / "retro_chrome.py"))["chrome"]
+    output_path.write_text(chrome(page, "case", "observatory"), encoding="utf-8")
     return f"read/shelton-observatory/{slug}/index.html"
 
 
