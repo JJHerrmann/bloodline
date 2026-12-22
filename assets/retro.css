@@ -74,9 +74,12 @@
 .retro .advance,.retro .support{background:var(--retro-panel);border:1px solid var(--retro-rule);color:var(--retro-text);padding:1rem 1.15rem}
 .retro .advance p,.retro .support p{color:var(--retro-muted)}
 .retro .episode-header,.retro .case-hero{width:min(45rem,calc(100% - 2.25rem));margin:auto;text-align:left;padding:2rem 0 1rem}
-.retro .episode-header .retro-seal{width:2rem;height:2rem;margin-bottom:.45rem}
-.retro .case-hero{display:grid;grid-template-columns:2.75rem minmax(0,1fr);gap:.85rem;align-items:start}
-.retro .case-hero img.retro-seal{width:2.75rem;height:2.75rem;aspect-ratio:1;border:0}
+/* Shared reader colophon: the sigil forms the left column of the title block. */
+.retro :is(.episode-header,.case-hero){--reader-seal-size:clamp(2.5rem,7vw,3.5rem);display:grid;grid-template-columns:var(--reader-seal-size) minmax(0,1fr);column-gap:.85rem;row-gap:0;align-items:start}
+.retro :is(.episode-header,.case-hero)>.retro-seal{grid-column:1;grid-row:1;align-self:start;width:var(--reader-seal-size);height:var(--reader-seal-size);aspect-ratio:1;margin:.2rem 0 0;border:0}
+.retro .episode-header>.retro-seal{grid-row:1 / span 3}
+.retro :is(.episode-header,.case-hero)>:not(.retro-seal){grid-column:2;min-width:0}
+.retro :is(.episode-header,.case-hero) h1{overflow-wrap:break-word}
 :root:not([data-theme=light]) .retro .case-hero img.retro-seal{filter:invert(.92)}
 .retro .case-deck{font-family:Lora,Georgia,serif}
 .retro .episode-meta-line{justify-content:start;margin:.7rem 0 0;font-size:.87rem;letter-spacing:normal;text-transform:none}
