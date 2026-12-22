@@ -9,7 +9,7 @@ LINKS = (
     ("tumblr", "https://www.tumblr.com/bloodlinespirits", "Tumblr"),
 )
 SEAL = '<span class="retro-seal" aria-hidden="true"></span>'
-OBS_SEAL = '<img class="retro-seal observatory-seal" src="/assets/retro/observatory-seal.png" width="44" height="44" alt="">'
+OBS_SEAL = '<span class="retro-seal observatory-seal" aria-hidden="true"></span>'
 
 def chrome(page, kind, active):
     links = "".join(
@@ -27,7 +27,7 @@ def chrome(page, kind, active):
     page, count = re.subn(r'<header class="(?:site-header|masthead shell|nav shell)">.*?</header>', "", page, count=1, flags=re.S)
     if count != 1:
         raise ValueError(f"Missing legacy header for {kind}")
-    page = page.replace("</head>", '<link rel="stylesheet" href="/assets/retro.css?v=1"><script src="/assets/retro-theme.js?v=1"></script></head>', 1)
+    page = page.replace("</head>", '<link rel="stylesheet" href="/assets/retro.css?v=2"><script src="/assets/retro-theme.js?v=1"></script></head>', 1)
     page = page.replace("<body>", f'<body class="retro retro-{kind}"><div class="retro-shell">{header}', 1)
     page = re.sub(r'<main(?=[\s>])', '<main id="main-content"', page, count=1)
     # Remove the redundant reader-local theme button; the new masthead toggle
