@@ -75,7 +75,7 @@
 .retro .advance p,.retro .support p{color:var(--retro-muted)}
 .retro .episode-header,.retro .case-hero{width:min(45rem,calc(100% - 2.25rem));margin:auto;text-align:left;padding:2rem 0 1rem}
 /* Shared reader colophon: the sigil forms the left column of the title block. */
-.retro :is(.episode-header,.case-hero){--reader-seal-size:clamp(2.5rem,7vw,3.5rem);display:grid;grid-template-columns:var(--reader-seal-size) minmax(0,1fr);column-gap:.85rem;row-gap:0;align-items:start}
+.retro :is(.episode-header,.case-hero){--reader-seal-size:clamp(3.75rem,13vw,7rem);display:grid;grid-template-columns:var(--reader-seal-size) minmax(0,1fr);column-gap:.85rem;row-gap:0;align-items:start}
 .retro :is(.episode-header,.case-hero)>.retro-seal{grid-column:1;grid-row:1;align-self:start;width:var(--reader-seal-size);height:var(--reader-seal-size);aspect-ratio:1;margin:.2rem 0 0;border:0}
 .retro .episode-header>.retro-seal{grid-row:1 / span 3}
 .retro :is(.episode-header,.case-hero)>:not(.retro-seal){grid-column:2;min-width:0}
