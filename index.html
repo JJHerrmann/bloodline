@@ -43,13 +43,13 @@
   </style>
 <link rel="stylesheet" href="/assets/retro.css?v=2"><script src="/assets/retro-theme.js?v=1"></script>
 <style>
-  .retro-home .home-columns>.home-side{align-self:start;border-bottom:1px solid var(--retro-rule);padding-block:1.65rem}
+  .retro-home .home-columns>.home-side{--numeral-column:3.5rem;align-self:start;border-bottom:1px solid var(--retro-rule);padding-block:1.65rem}
   .retro-home .home-side h2{margin:0 0 .55rem;font-size:1.14rem}
   .retro-home .home-side section+section{margin-top:.95rem;padding-top:.95rem}
   .retro-home .home-side .episode-list{margin:.15rem 0 .75rem}
-  .retro-home .home-side .episode-list li{grid-template-columns:2.15rem minmax(0,1fr);margin:.42rem 0;line-height:1.4}
+  .retro-home .home-side .episode-list li{grid-template-columns:var(--numeral-column) minmax(0,1fr);margin:.42rem 0;line-height:1.4}
   .retro-home .home-side :is(.episode-list li>span,.advance-episode>span){white-space:nowrap;overflow-wrap:normal}
-  .retro-home .home-side .advance-episode{display:grid;grid-template-columns:2.15rem minmax(0,1fr);gap:.45rem;line-height:1.45;margin:.3rem 0 .45rem;color:var(--retro-text)}
+  .retro-home .home-side .advance-episode{display:grid;grid-template-columns:var(--numeral-column) minmax(0,1fr);gap:.45rem;line-height:1.45;margin:.3rem 0 .45rem;color:var(--retro-text)}
   .retro-home .home-side .advance-episode span{font-size:.8rem;color:var(--retro-muted)}
   .retro-home .home-side .reader-links{margin:0;line-height:1.55}
   .retro-home .home-side :is(.archive-index-link,#current-link){font-size:.9rem}
