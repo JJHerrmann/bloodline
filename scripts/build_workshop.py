@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Build the reader-safe workshop data file.
 
-Only content/workshop.public.json is an input contract.  This script never
-copies vault paths, notes, pitches, manuscript prose, or unapproved fields.
+The public config defines the allowlisted fields; the canonical vault provides
+counts and approved metadata, and the release ledger provides public URLs.
+This script never copies vault paths, notes, pitches, manuscript prose, or unapproved fields.
 """
 from __future__ import annotations
 
@@ -17,6 +18,7 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = ROOT / "content" / "workshop.public.json"
 OUTPUT = ROOT / "content" / "workshop.json"
+PUBLICATION = ROOT / "content" / "publication.json"
 DEFAULT_VAULT_EPISODES = Path("/home/rook/Documents/Runagarthur/Author/Mason Rok/Bloodline/Garnet Shield/Writing/Episodes")
 SOURCE_DIR = Path(os.environ.get("BLOODLINE_WORKSHOP_SOURCE_DIR", str(DEFAULT_VAULT_EPISODES)))
 
@@ -39,60 +41,57 @@ def prose_words(body: str) -> int:
 
 def source_episode_rows() -> tuple[list[dict], list[dict], dict, list[dict], dict]:
     if not SOURCE_DIR.is_dir():
-        return [], [], {}, [], {}
+        raise RuntimeError("Canonical episode folder unavailable; preserving the last public ledger")
+    publication = json.loads(PUBLICATION.read_text(encoding="utf-8"))
+    public = {e["number"] for e in publication.get("episodes", [])
+              if e.get("website_public") is True or e.get("status") == "public"}
     rows, planned_rows, genre_totals, mood_totals = [], [], {}, {}
+    score_rows = []
     damage, incidents, next_drops = 0, 0, []
-    for path in sorted(SOURCE_DIR.glob("Episode *.md"), key=lambda p: int(re.search(r"\d+", p.stem).group())):
+    today = datetime.now().date().isoformat()
+    sources = [(int(m[1]), path) for path in SOURCE_DIR.glob("Episode *.md")
+               if (m := re.fullmatch(r"Episode (\d+)\.md", path.name))]
+    for number, path in sorted(sources):
         meta, body = frontmatter_and_body(path)
-        number = meta.get("episode")
-        if not isinstance(number, int):
+        if type(meta.get("episode")) is not int or meta["episode"] != number:
+            print(f"Skipped mismatched episode metadata: {path.name}")
             continue
         words = prose_words(body)
-        # The standard empty episode template is a planned installment, not prose.
-        if body.strip() == "Begin manuscript here." or not words:
-            planned_rows.append({"number": number, "title": f"Episode {number}", "words": 0, "url": None, "published": False, "started": False})
-            continue
-        # A prose count is safe; title/logline/body are never exported for unpublished episodes.
-        # A calendar date is a plan; the explicit vault status is the only
-        # authority for what is actually public. This prevents paid-only and
-        # scheduled episodes from being shown as free releases.
-        published = str(meta.get("publication_status", "")).lower() == "published"
-        entry = {"number": number, "title": f"Episode {number}", "words": words, "url": meta.get("publication_url") if published else None, "published": published, "started": True}
-        rows.append(entry)
+        empty = body.strip() == "Begin manuscript here." or not words
+        is_outline = str(meta.get("status", "")).strip().lower() in {"outline", "planning", "planned"}
+        stage = "planned" if empty else "outline" if is_outline else "draft"
+        reader_path = f"/read/garnet-shield/episode-{number}/"
+        published = number in public and (ROOT / reader_path.lstrip("/") / "index.html").is_file()
+        # Only public numbers, counts and confirmed public reader URLs are exported.
+        entry = {"number": number, "title": f"Episode {number}", "words": words if stage == "draft" else 0,
+                 "url": reader_path if published else None, "published": published,
+                 "started": stage != "planned", "stage": stage}
         planned_rows.append(entry)
-        for prefix, totals in (("genre_", genre_totals), ("tone_", mood_totals)):
-            for key, value in meta.items():
-                if key.startswith(prefix) and isinstance(value, (int, float)):
-                    totals[key.removeprefix(prefix)] = totals.get(key.removeprefix(prefix), 0) + value * words
-        for item in meta.get("property_damage") or []:
-            if isinstance(item, dict) and item.get("cause") == "judah":
-                damage += float(item.get("cost") or 0); incidents += 1
-        for item in meta.get("injuries") or []:
-            if isinstance(item, dict) and item.get("cause") == "judah":
-                damage += float(item.get("cost") or 0); incidents += 1
+        if stage != "draft":
+            continue
+        rows.append(entry)
+        scores = {}
+        for prefix, totals, group in (("genre_", genre_totals, "genre"), ("tone_", mood_totals, "mood")):
+            values = {key.removeprefix(prefix): value for key, value in meta.items()
+                      if key.startswith(prefix) and type(value) in (int, float) and 0 <= value <= 100}
+            if sum(values.values()) > 0:
+                scores[group] = values
+                for key, value in values.items():
+                    totals[key] = totals.get(key, 0) + value * words
+        if scores:
+            score_rows.append({"number": number, "public": published, **scores})
+        for key in ("property_damage", "injuries"):
+            for item in meta.get(key) or []:
+                if isinstance(item, dict) and item.get("cause") == "judah":
+                    damage += float(item.get("cost") or 0)
+                    incidents += 1
         for key, label in (("scheduled paid post", "Patron release"), ("scheduled free post", "Public release")):
             value = str(meta.get(key) or "")
-            if re.fullmatch(r"\d{4}-\d{2}-\d{2}", value) and value >= datetime.now().strftime("%Y-%m-%d"):
+            if re.fullmatch(r"\d{4}-\d{2}-\d{2}", value) and value >= today:
                 next_drops.append({"date": value, "label": f"Episode {number} · {label}", "public": True})
-    return rows, planned_rows, {"amount": round(damage), "incidents": incidents, "public": True}, sorted(next_drops, key=lambda d: d["date"])[:6], {"genre": genre_totals, "mood": mood_totals}
-
-
-def episode_rows(book: dict) -> list[dict]:
-    source = ROOT / book.get("source", "")
-    if not source.is_file():
-        return []
-    episodes = json.loads(source.read_text(encoding="utf-8"))
-    return [
-        {
-            "number": item.get("episodeNumber"),
-            "title": item.get("episodeTitle", "Episode"),
-            "words": int(item.get("wordCount", 0)),
-            "url": item.get("episodeUrl"),
-            "published": item.get("releaseState") == "live",
-        }
-        for item in episodes
-        if isinstance(item.get("episodeNumber"), int) and int(item.get("wordCount", 0)) > 0
-    ]
+    if not planned_rows:
+        raise RuntimeError("No matching episode records; preserving the last public ledger")
+    return rows, planned_rows, {"amount": round(damage), "incidents": incidents, "public": True}, sorted(next_drops, key=lambda d: (d["date"], d["label"]))[:6], {"genre": genre_totals, "mood": mood_totals, "episodes": score_rows}
 
 
 def main() -> None:
@@ -103,29 +102,39 @@ def main() -> None:
         if not book.get("public"):
             continue
         row = {key: book[key] for key in ("id", "arc", "label", "title", "goalWords") if key in book}
-        row["episodes"] = source_rows if source_rows else episode_rows(book)
-        row["plannedEpisodes"] = source_planned_rows if source_rows else row["episodes"]
+        row["episodes"] = source_rows
+        row["plannedEpisodes"] = source_planned_rows
         row["wordCount"] = sum(item["words"] for item in row["episodes"])
         books.append(row)
 
     # Explicitly whitelist each public top-level field.  This is the spoiler boundary.
     tone = config.get("tone", {})
-    if source_rows:
+    if source_planned_rows:
         # Preserve the editorial labels/colors, but replace their values with the
         # word-weighted scores calculated from the canonical episode frontmatter.
         tone = {**tone}
         for group in ("genre", "mood"):
             tone[group] = [{**item, "value": source_tone.get(group, {}).get(item["key"], 0)} for item in tone.get(group, [])]
-        tone["episodes"] = [{"number": row["number"]} for row in source_rows]
+        tone["scoredCount"] = len(source_tone["episodes"])
+        # Per-episode bars are limited to published installments; aggregate scores
+        # retain the deliberately public, spoiler-safe production overview.
+        tone["episodes"] = [
+            {"number": row["number"], "genre": [
+                {"key": item["key"], "label": item["label"], "color": item["color"],
+                 "value": row["genre"].get(item["key"], 0)}
+                for item in config["tone"]["genre"]
+            ]}
+            for row in source_tone["episodes"] if row.get("public") and row.get("genre")
+        ]
     payload = {
         "siteTitle": config.get("siteTitle", "The Workshop"),
         "intro": config.get("intro", ""),
         "updatedLabel": config.get("updatedLabel", ""),
         "generatedAt": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "books": books,
-        "nextDrops": source_drops or [item for item in config.get("nextDrops", []) if item.get("public", True)],
+        "nextDrops": source_drops,
         "worldInventory": [item for item in config.get("worldInventory", []) if item.get("public", True) and item.get("count", 0) > 0],
-        "judahTotal": source_judah if source_rows else (config.get("judahTotal", {}) if config.get("judahTotal", {}).get("public") else {}),
+        "judahTotal": source_judah,
         "activity": config.get("activity", [])[:8],
         "tone": tone,
     }

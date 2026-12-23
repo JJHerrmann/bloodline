@@ -1,103 +1,95 @@
 #!/usr/bin/env python3
-"""Safely publish reader-visible Workshop data when the episode folder changes.
-
-This process never reads or stages manuscript files for Git. It runs the
-existing allowlisted builder, validates its output, and can commit exactly one
-file: content/workshop.json. Any unrelated repository change is a hard stop.
-"""
+"""Refresh and publish only reader-safe Workshop data, in its dedicated checkout."""
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import subprocess
 import sys
-import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "content" / "workshop.json"
-CONFIG = ROOT / "content" / "workshop.public.json"
-SOURCE = Path(os.environ.get(
-    "BLOODLINE_WORKSHOP_SOURCE_DIR",
-    "/home/rook/Documents/Runagarthur/Author/Mason Rok/Bloodline/Garnet Shield/Writing/Episodes",
-))
-INTERVAL = max(2, int(os.environ.get("BLOODLINE_WORKSHOP_POLL_SECONDS", "5")))
-ALLOWED_TOP = {"siteTitle", "intro", "updatedLabel", "generatedAt", "books", "nextDrops", "worldInventory", "judahTotal", "activity", "tone"}
-ALLOWED_EPISODE = {"number", "title", "words", "url", "published", "started"}
+PUBLICATION = ROOT / "content" / "publication.json"
+DEDICATED = Path.home() / ".local/share/bloodline-workshop-publisher/site"
+ALLOWED_TOP = {"siteTitle", "intro", "updatedLabel", "generatedAt", "books", "nextDrops",
+               "worldInventory", "judahTotal", "activity", "tone"}
+ALLOWED_EPISODE = {"number", "title", "words", "url", "published", "started", "stage"}
 
 
-def run(*args: str, check: bool = True) -> subprocess.CompletedProcess[str]:
-    return subprocess.run(args, cwd=ROOT, text=True, capture_output=True, check=check)
+def run(*args: str) -> str:
+    return subprocess.run(args, cwd=ROOT, text=True, capture_output=True, check=True).stdout
 
 
-def source_signature() -> tuple[tuple[str, int, int], ...]:
-    if not SOURCE.is_dir():
-        raise RuntimeError(f"Episode folder is unavailable: {SOURCE}")
-    episodes = tuple(
-        (path.name, path.stat().st_mtime_ns, path.stat().st_size)
-        for path in sorted(SOURCE.glob("Episode *.md"))
-    )
-    config = CONFIG.stat()
-    return episodes + (("workshop.public.json", config.st_mtime_ns, config.st_size),)
+def changed_paths() -> set[str]:
+    return {line[3:] for line in run("git", "status", "--porcelain").splitlines() if len(line) > 3}
 
 
 def validate_public_data() -> None:
     data = json.loads(DATA.read_text(encoding="utf-8"))
-    unexpected = set(data) - ALLOWED_TOP
-    if unexpected:
-        raise RuntimeError(f"Refusing to publish unexpected top-level fields: {sorted(unexpected)}")
-    for book in data.get("books", []):
-        for episode in [*book.get("episodes", []), *book.get("plannedEpisodes", [])]:
-            unexpected = set(episode) - ALLOWED_EPISODE
-            if unexpected:
-                raise RuntimeError(f"Refusing to publish unexpected episode fields: {sorted(unexpected)}")
-            if episode.get("started") is False and episode.get("words") != 0:
-                raise RuntimeError("Refusing to publish an unstarted episode with words")
-
-
-def changed_paths() -> set[str]:
-    result = run("git", "status", "--porcelain")
-    return {line[3:] for line in result.stdout.splitlines() if len(line) > 3}
-
-
-def build_commit_push() -> bool:
-    before = changed_paths()
-    # Do not ever work around someone else's uncommitted site edits.
-    if before - {"content/workshop.json"}:
-        raise RuntimeError("Repository has unrelated changes; publisher is standing by")
-    run(sys.executable, "scripts/build_workshop.py")
-    validate_public_data()
-    after = changed_paths()
-    if not after:
-        return False
-    if after != {"content/workshop.json"}:
-        raise RuntimeError(f"Builder changed files outside its public allowlist: {sorted(after)}")
-    run("git", "add", "--", "content/workshop.json")
-    run("git", "commit", "-m", "workshop: refresh public production data")
-    run("git", "push", "origin", "main")
-    return True
+    if set(data) - ALLOWED_TOP:
+        raise RuntimeError("Unexpected public ledger fields")
+    source = json.loads(PUBLICATION.read_text(encoding="utf-8"))
+    published = {e["number"] for e in source["episodes"]
+                 if e.get("website_public") is True or e.get("status") == "public"}
+    for book in data["books"]:
+        for ep in [*book["episodes"], *book["plannedEpisodes"]]:
+            if set(ep) - ALLOWED_EPISODE:
+                raise RuntimeError("Unexpected public episode fields")
+            n = ep["number"]
+            if type(n) is not int or ep["title"] != f"Episode {n}":
+                raise RuntimeError("Episode number/title fails spoiler-safe contract")
+            if ep["stage"] not in {"draft", "outline", "planned"} or ep["words"] < 0:
+                raise RuntimeError("Invalid episode progress")
+            if ep["stage"] != "draft" and ep["words"] != 0:
+                raise RuntimeError("Outline words must not be counted as manuscript prose")
+            expected = f"/read/garnet-shield/episode-{n}/"
+            if ep["url"] is not None and (not ep["published"] or n not in published or ep["url"] != expected
+                        or not (ROOT / expected.lstrip("/") / "index.html").is_file()):
+                raise RuntimeError("Non-public or invalid reader link")
+        if book["wordCount"] != sum(e["words"] for e in book["episodes"]):
+            raise RuntimeError("Book count does not match drafted episodes")
+    for ep in data["tone"].get("episodes", []):
+        if ep["number"] not in published or set(ep) != {"number", "genre"}:
+            raise RuntimeError("Refusing future episode-level tone breakdown")
+        if any(set(item) != {"key", "label", "color", "value"} for item in ep["genre"]):
+            raise RuntimeError("Unexpected tone fields")
 
 
 def main() -> None:
-    print(f"Bloodline Workshop Publisher watching: {SOURCE}", flush=True)
-    previous = source_signature()
-    pending = False
-    while True:
-        time.sleep(INTERVAL)
-        try:
-            current = source_signature()
-            if current != previous:
-                previous = current
-                pending = True
-            if pending:
-                published = build_commit_push()
-                pending = False
-                print("Published public Workshop data." if published else "No public data changed.", flush=True)
-        except Exception as error:
-            # Keep running: a transient drive issue or an in-progress editor save
-            # should not turn off the watcher. It retries after the next change.
-            print(f"Publisher paused: {error}", file=sys.stderr, flush=True)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--no-push", action="store_true", help="Build and validate without Git changes")
+    opts = parser.parse_args()
+    if not opts.no_push:
+        if ROOT.resolve() != DEDICATED.resolve() or os.environ.get("BLOODLINE_WORKSHOP_DEDICATED_CLONE") != "1":
+            raise RuntimeError("Use the dedicated Workshop checkout or pass --no-push")
+        if changed_paths() - {"content/workshop.json"}:
+            raise RuntimeError("Unrelated checkout edits; stopping")
+        # Sync this exclusive clone every time. A failed push is safe to rebuild
+        # against the latest public release ledger during the next timer run.
+        run("git", "fetch", "-q", "origin", "main")
+        run("git", "reset", "-q", "--hard", "origin/main")
+    subprocess.run((sys.executable, "scripts/build_workshop.py"), cwd=ROOT, check=True)
+    validate_public_data()
+    if opts.no_push:
+        print("Validated public Workshop data; no Git changes published.")
+        return
+    changes = changed_paths()
+    if not changes:
+        print("Workshop data already current.")
+        return
+    if changes != {"content/workshop.json"}:
+        raise RuntimeError(f"Unexpected changes: {sorted(changes)}")
+    run("git", "add", "--", "content/workshop.json")
+    run("git", "commit", "-m", "workshop: refresh public production data")
+    run("git", "push", "origin", "HEAD:main")
+    print("Published public Workshop data.")
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception as error:
+        print(f"Workshop publish failed: {getattr(error, 'stderr', '') or error}", file=sys.stderr)
+        raise SystemExit(1)

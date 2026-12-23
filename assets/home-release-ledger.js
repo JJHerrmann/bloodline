@@ -18,7 +18,7 @@
   function render({episodes = []}) {
     const publicEpisodes = episodes.filter(episode => episode.status === 'public' || episode.website_public === true)
       .sort((a, b) => a.number - b.number);
-    const advance = episodes.filter(episode => episode.status === 'advance')
+    const advance = episodes.filter(episode => episode.status === 'advance' && !episode.website_public)
       .sort((a, b) => b.number - a.number)[0];
     const section = document.getElementById('advance-section');
     if (section) section.hidden = !advance;

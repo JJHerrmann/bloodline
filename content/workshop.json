@@ -2,7 +2,7 @@
   "siteTitle": "The Workshop",
   "intro": "A live-ish look at how Bloodline is made: the pages, the pacing, and the strange amount of trouble Judah Sands has caused along the way.",
   "updatedLabel": "Updated when the production ledger is rebuilt",
-  "generatedAt": "2026-09-27T00:23:11Z",
+  "generatedAt": "2026-12-23T01:17:27Z",
   "books": [
     {
       "id": "garnet-shield",
@@ -15,129 +15,145 @@
           "number": 0,
           "title": "Episode 0",
           "words": 2277,
-          "url": "https://www.patreon.com/masonrok/posts/episode-0-162060150",
+          "url": "/read/garnet-shield/episode-0/",
           "published": true,
-          "started": true
+          "started": true,
+          "stage": "draft"
         },
         {
           "number": 1,
           "title": "Episode 1",
           "words": 1698,
-          "url": "https://www.patreon.com/masonrok/posts/episode-1-call-162086464",
+          "url": "/read/garnet-shield/episode-1/",
           "published": true,
-          "started": true
+          "started": true,
+          "stage": "draft"
         },
         {
           "number": 2,
           "title": "Episode 2",
           "words": 2786,
-          "url": null,
+          "url": "/read/garnet-shield/episode-2/",
           "published": true,
-          "started": true
+          "started": true,
+          "stage": "draft"
         },
         {
           "number": 3,
           "title": "Episode 3",
           "words": 1484,
-          "url": null,
+          "url": "/read/garnet-shield/episode-3/",
           "published": true,
-          "started": true
+          "started": true,
+          "stage": "draft"
         },
         {
           "number": 4,
           "title": "Episode 4",
           "words": 2398,
-          "url": "https://www.patreon.com/masonrok/posts/episode-4-scared-165229387",
+          "url": "/read/garnet-shield/episode-4/",
           "published": true,
-          "started": true
+          "started": true,
+          "stage": "draft"
         },
         {
           "number": 5,
           "title": "Episode 5",
-          "words": 2252,
-          "url": "https://www.patreon.com/masonrok/posts/episode-5-seeker-165137262",
+          "words": 2258,
+          "url": "/read/garnet-shield/episode-5/",
           "published": true,
-          "started": true
+          "started": true,
+          "stage": "draft"
         },
         {
           "number": 6,
           "title": "Episode 6",
           "words": 2371,
-          "url": "https://www.patreon.com/masonrok/posts/episode-6-only-165137294",
+          "url": "/read/garnet-shield/episode-6/",
           "published": true,
-          "started": true
+          "started": true,
+          "stage": "draft"
         },
         {
           "number": 7,
           "title": "Episode 7",
           "words": 3502,
-          "url": "https://www.patreon.com/masonrok/posts/episode-7-awful-165831228",
+          "url": "/read/garnet-shield/episode-7/",
           "published": true,
-          "started": true
+          "started": true,
+          "stage": "draft"
         },
         {
           "number": 8,
           "title": "Episode 8",
           "words": 1446,
-          "url": "https://www.patreon.com/masonrok/posts/bloodline-of-165831302",
+          "url": "/read/garnet-shield/episode-8/",
           "published": true,
-          "started": true
+          "started": true,
+          "stage": "draft"
         },
         {
           "number": 9,
           "title": "Episode 9",
           "words": 1721,
-          "url": "https://www.patreon.com/masonrok/posts/bloodline-of-165831357",
+          "url": "/read/garnet-shield/episode-9/",
           "published": true,
-          "started": true
+          "started": true,
+          "stage": "draft"
         },
         {
           "number": 10,
           "title": "Episode 10",
           "words": 3172,
-          "url": null,
-          "published": false,
-          "started": true
+          "url": "/read/garnet-shield/episode-10/",
+          "published": true,
+          "started": true,
+          "stage": "draft"
         },
         {
           "number": 11,
           "title": "Episode 11",
           "words": 1748,
-          "url": null,
-          "published": false,
-          "started": true
+          "url": "/read/garnet-shield/episode-11/",
+          "published": true,
+          "started": true,
+          "stage": "draft"
         },
         {
           "number": 12,
           "title": "Episode 12",
           "words": 1514,
-          "url": null,
-          "published": false,
-          "started": true
+          "url": "/read/garnet-shield/episode-12/",
+          "published": true,
+          "started": true,
+          "stage": "draft"
         },
         {
           "number": 13,
           "title": "Episode 13",
-          "words": 1097,
-          "url": null,
-          "published": false,
-          "started": true
+          "words": 1296,
+          "url": "/read/garnet-shield/episode-13/",
+          "published": true,
+          "started": true,
+          "stage": "draft"
         },
         {
           "number": 14,
           "title": "Episode 14",
-          "words": 1456,
-          "url": null,
-          "published": false,
-          "started": true
+          "words": 1482,
+          "url": "/read/garnet-shield/episode-14/",
+          "published": true,
+          "started": true,
+          "stage": "draft"
         },
         {
           "number": 15,
           "title": "Episode 15",
           "words": 3270,
-          "url": null,
-          "published": false,
-          "started": true
+          "url": "/read/garnet-shield/episode-15/",
+          "published": true,
+          "started": true,
+          "stage": "draft"
         },
         {
           "number": 16,
@@ -145,7 +161,8 @@
           "words": 1813,
           "url": null,
           "published": false,
-          "started": true
+          "started": true,
+          "stage": "draft"
         },
         {
           "number": 17,
@@ -153,15 +170,17 @@
           "words": 1274,
           "url": null,
           "published": false,
-          "started": true
+          "started": true,
+          "stage": "draft"
         },
         {
           "number": 18,
           "title": "Episode 18",
-          "words": 1965,
+          "words": 2064,
           "url": null,
           "published": false,
-          "started": true
+          "started": true,
+          "stage": "draft"
         },
         {
           "number": 19,
@@ -169,7 +188,8 @@
           "words": 1003,
           "url": null,
           "published": false,
-          "started": true
+          "started": true,
+          "stage": "draft"
         },
         {
           "number": 20,
@@ -177,7 +197,8 @@
           "words": 1379,
           "url": null,
           "published": false,
-          "started": true
+          "started": true,
+          "stage": "draft"
         },
         {
           "number": 21,
@@ -185,15 +206,35 @@
           "words": 1185,
           "url": null,
           "published": false,
-          "started": true
+          "started": true,
+          "stage": "draft"
         },
         {
           "number": 22,
           "title": "Episode 22",
-          "words": 313,
+          "words": 1198,
           "url": null,
           "published": false,
-          "started": true
+          "started": true,
+          "stage": "draft"
+        },
+        {
+          "number": 23,
+          "title": "Episode 23",
+          "words": 1318,
+          "url": null,
+          "published": false,
+          "started": true,
+          "stage": "draft"
+        },
+        {
+          "number": 24,
+          "title": "Episode 24",
+          "words": 958,
+          "url": null,
+          "published": false,
+          "started": true,
+          "stage": "draft"
         },
         {
           "number": 58,
@@ -201,23 +242,26 @@
           "words": 1328,
           "url": null,
           "published": false,
-          "started": true
+          "started": true,
+          "stage": "draft"
         },
         {
           "number": 59,
           "title": "Episode 59",
-          "words": 3109,
+          "words": 2747,
           "url": null,
           "published": false,
-          "started": true
+          "started": true,
+          "stage": "draft"
         },
         {
           "number": 60,
           "title": "Episode 60",
-          "words": 607,
+          "words": 321,
           "url": null,
           "published": false,
-          "started": true
+          "started": true,
+          "stage": "draft"
         }
       ],
       "plannedEpisodes": [
@@ -225,129 +269,145 @@
           "number": 0,
           "title": "Episode 0",
           "words": 2277,
-          "url": "https://www.patreon.com/masonrok/posts/episode-0-162060150",
+          "url": "/read/garnet-shield/episode-0/",
           "published": true,
-          "started": true
+          "started": true,
+          "stage": "draft"
         },
         {
           "number": 1,
           "title": "Episode 1",
           "words": 1698,
-          "url": "https://www.patreon.com/masonrok/posts/episode-1-call-162086464",
+          "url": "/read/garnet-shield/episode-1/",
           "published": true,
-          "started": true
+          "started": true,
+          "stage": "draft"
         },
         {
           "number": 2,
           "title": "Episode 2",
           "words": 2786,
-          "url": null,
+          "url": "/read/garnet-shield/episode-2/",
           "published": true,
-          "started": true
+          "started": true,
+          "stage": "draft"
         },
         {
           "number": 3,
           "title": "Episode 3",
           "words": 1484,
-          "url": null,
+          "url": "/read/garnet-shield/episode-3/",
           "published": true,
-          "started": true
+          "started": true,
+          "stage": "draft"
         },
         {
           "number": 4,
           "title": "Episode 4",
           "words": 2398,
-          "url": "https://www.patreon.com/masonrok/posts/episode-4-scared-165229387",
+          "url": "/read/garnet-shield/episode-4/",
           "published": true,
-          "started": true
+          "started": true,
+          "stage": "draft"
         },
         {
           "number": 5,
           "title": "Episode 5",
-          "words": 2252,
-          "url": "https://www.patreon.com/masonrok/posts/episode-5-seeker-165137262",
+          "words": 2258,
+          "url": "/read/garnet-shield/episode-5/",
           "published": true,
-          "started": true
+          "started": true,
+          "stage": "draft"
         },
         {
           "number": 6,
           "title": "Episode 6",
           "words": 2371,
-          "url": "https://www.patreon.com/masonrok/posts/episode-6-only-165137294",
+          "url": "/read/garnet-shield/episode-6/",
           "published": true,
-          "started": true
+          "started": true,
+          "stage": "draft"
         },
         {
           "number": 7,
           "title": "Episode 7",
           "words": 3502,
-          "url": "https://www.patreon.com/masonrok/posts/episode-7-awful-165831228",
+          "url": "/read/garnet-shield/episode-7/",
           "published": true,
-          "started": true
+          "started": true,
+          "stage": "draft"
         },
         {
           "number": 8,
           "title": "Episode 8",
           "words": 1446,
-          "url": "https://www.patreon.com/masonrok/posts/bloodline-of-165831302",
+          "url": "/read/garnet-shield/episode-8/",
           "published": true,
-          "started": true
+          "started": true,
+          "stage": "draft"
         },
         {
           "number": 9,
           "title": "Episode 9",
           "words": 1721,
-          "url": "https://www.patreon.com/masonrok/posts/bloodline-of-165831357",
+          "url": "/read/garnet-shield/episode-9/",
           "published": true,
-          "started": true
+          "started": true,
+          "stage": "draft"
         },
         {
           "number": 10,
           "title": "Episode 10",
           "words": 3172,
-          "url": null,
-          "published": false,
-          "started": true
+          "url": "/read/garnet-shield/episode-10/",
+          "published": true,
+          "started": true,
+          "stage": "draft"
         },
         {
           "number": 11,
           "title": "Episode 11",
           "words": 1748,
-          "url": null,
-          "published": false,
-          "started": true
+          "url": "/read/garnet-shield/episode-11/",
+          "published": true,
+          "started": true,
+          "stage": "draft"
         },
         {
           "number": 12,
           "title": "Episode 12",
           "words": 1514,
-          "url": null,
-          "published": false,
-          "started": true
+          "url": "/read/garnet-shield/episode-12/",
+          "published": true,
+          "started": true,
+          "stage": "draft"
         },
         {
           "number": 13,
           "title": "Episode 13",
-          "words": 1097,
-          "url": null,
-          "published": false,
-          "started": true
+          "words": 1296,
+          "url": "/read/garnet-shield/episode-13/",
+          "published": true,
+          "started": true,
+          "stage": "draft"
         },
         {
           "number": 14,
           "title": "Episode 14",
-          "words": 1456,
-          "url": null,
-          "published": false,
-          "started": true
+          "words": 1482,
+          "url": "/read/garnet-shield/episode-14/",
+          "published": true,
+          "started": true,
+          "stage": "draft"
         },
         {
           "number": 15,
           "title": "Episode 15",
           "words": 3270,
-          "url": null,
-          "published": false,
-          "started": true
+          "url": "/read/garnet-shield/episode-15/",
+          "published": true,
+          "started": true,
+          "stage": "draft"
         },
         {
           "number": 16,
@@ -355,7 +415,8 @@
           "words": 1813,
           "url": null,
           "published": false,
-          "started": true
+          "started": true,
+          "stage": "draft"
         },
         {
           "number": 17,
@@ -363,15 +424,17 @@
           "words": 1274,
           "url": null,
           "published": false,
-          "started": true
+          "started": true,
+          "stage": "draft"
         },
         {
           "number": 18,
           "title": "Episode 18",
-          "words": 1965,
+          "words": 2064,
           "url": null,
           "published": false,
-          "started": true
+          "started": true,
+          "stage": "draft"
         },
         {
           "number": 19,
@@ -379,7 +442,8 @@
           "words": 1003,
           "url": null,
           "published": false,
-          "started": true
+          "started": true,
+          "stage": "draft"
         },
         {
           "number": 20,
@@ -387,7 +451,8 @@
           "words": 1379,
           "url": null,
           "published": false,
-          "started": true
+          "started": true,
+          "stage": "draft"
         },
         {
           "number": 21,
@@ -395,31 +460,35 @@
           "words": 1185,
           "url": null,
           "published": false,
-          "started": true
+          "started": true,
+          "stage": "draft"
         },
         {
           "number": 22,
           "title": "Episode 22",
-          "words": 313,
+          "words": 1198,
           "url": null,
           "published": false,
-          "started": true
+          "started": true,
+          "stage": "draft"
         },
         {
           "number": 23,
           "title": "Episode 23",
-          "words": 0,
+          "words": 1318,
           "url": null,
           "published": false,
-          "started": false
+          "started": true,
+          "stage": "draft"
         },
         {
           "number": 24,
           "title": "Episode 24",
-          "words": 0,
+          "words": 958,
           "url": null,
           "published": false,
-          "started": false
+          "started": true,
+          "stage": "draft"
         },
         {
           "number": 25,
@@ -427,7 +496,8 @@
           "words": 0,
           "url": null,
           "published": false,
-          "started": false
+          "started": true,
+          "stage": "outline"
         },
         {
           "number": 26,
@@ -435,7 +505,8 @@
           "words": 0,
           "url": null,
           "published": false,
-          "started": false
+          "started": true,
+          "stage": "outline"
         },
         {
           "number": 27,
@@ -443,7 +514,8 @@
           "words": 0,
           "url": null,
           "published": false,
-          "started": false
+          "started": true,
+          "stage": "outline"
         },
         {
           "number": 28,
@@ -451,7 +523,8 @@
           "words": 0,
           "url": null,
           "published": false,
-          "started": false
+          "started": true,
+          "stage": "outline"
         },
         {
           "number": 29,
@@ -459,7 +532,8 @@
           "words": 0,
           "url": null,
           "published": false,
-          "started": false
+          "started": true,
+          "stage": "outline"
         },
         {
           "number": 30,
@@ -467,7 +541,8 @@
           "words": 0,
           "url": null,
           "published": false,
-          "started": false
+          "started": false,
+          "stage": "planned"
         },
         {
           "number": 31,
@@ -475,7 +550,8 @@
           "words": 0,
           "url": null,
           "published": false,
-          "started": false
+          "started": true,
+          "stage": "outline"
         },
         {
           "number": 32,
@@ -483,7 +559,8 @@
           "words": 0,
           "url": null,
           "published": false,
-          "started": false
+          "started": true,
+          "stage": "outline"
         },
         {
           "number": 33,
@@ -491,7 +568,8 @@
           "words": 0,
           "url": null,
           "published": false,
-          "started": false
+          "started": false,
+          "stage": "planned"
         },
         {
           "number": 34,
@@ -499,7 +577,8 @@
           "words": 0,
           "url": null,
           "published": false,
-          "started": false
+          "started": false,
+          "stage": "planned"
         },
         {
           "number": 35,
@@ -507,7 +586,8 @@
           "words": 0,
           "url": null,
           "published": false,
-          "started": false
+          "started": false,
+          "stage": "planned"
         },
         {
           "number": 36,
@@ -515,7 +595,8 @@
           "words": 0,
           "url": null,
           "published": false,
-          "started": false
+          "started": false,
+          "stage": "planned"
         },
         {
           "number": 37,
@@ -523,7 +604,8 @@
           "words": 0,
           "url": null,
           "published": false,
-          "started": false
+          "started": true,
+          "stage": "outline"
         },
         {
           "number": 38,
@@ -531,7 +613,8 @@
           "words": 0,
           "url": null,
           "published": false,
-          "started": false
+          "started": false,
+          "stage": "planned"
         },
         {
           "number": 39,
@@ -539,7 +622,8 @@
           "words": 0,
           "url": null,
           "published": false,
-          "started": false
+          "started": true,
+          "stage": "outline"
         },
         {
           "number": 40,
@@ -547,7 +631,8 @@
           "words": 0,
           "url": null,
           "published": false,
-          "started": false
+          "started": true,
+          "stage": "outline"
         },
         {
           "number": 41,
@@ -555,7 +640,8 @@
           "words": 0,
           "url": null,
           "published": false,
-          "started": false
+          "started": true,
+          "stage": "outline"
         },
         {
           "number": 42,
@@ -563,7 +649,8 @@
           "words": 0,
           "url": null,
           "published": false,
-          "started": false
+          "started": true,
+          "stage": "outline"
         },
         {
           "number": 43,
@@ -571,7 +658,8 @@
           "words": 0,
           "url": null,
           "published": false,
-          "started": false
+          "started": false,
+          "stage": "planned"
         },
         {
           "number": 44,
@@ -579,7 +667,8 @@
           "words": 0,
           "url": null,
           "published": false,
-          "started": false
+          "started": false,
+          "stage": "planned"
         },
         {
           "number": 45,
@@ -587,7 +676,8 @@
           "words": 0,
           "url": null,
           "published": false,
-          "started": false
+          "started": false,
+          "stage": "planned"
         },
         {
           "number": 46,
@@ -595,7 +685,8 @@
           "words": 0,
           "url": null,
           "published": false,
-          "started": false
+          "started": false,
+          "stage": "planned"
         },
         {
           "number": 47,
@@ -603,7 +694,8 @@
           "words": 0,
           "url": null,
           "published": false,
-          "started": false
+          "started": false,
+          "stage": "planned"
         },
         {
           "number": 48,
@@ -611,7 +703,8 @@
           "words": 0,
           "url": null,
           "published": false,
-          "started": false
+          "started": false,
+          "stage": "planned"
         },
         {
           "number": 49,
@@ -619,7 +712,8 @@
           "words": 0,
           "url": null,
           "published": false,
-          "started": false
+          "started": false,
+          "stage": "planned"
         },
         {
           "number": 50,
@@ -627,7 +721,8 @@
           "words": 0,
           "url": null,
           "published": false,
-          "started": false
+          "started": false,
+          "stage": "planned"
         },
         {
           "number": 51,
@@ -635,7 +730,8 @@
           "words": 0,
           "url": null,
           "published": false,
-          "started": false
+          "started": false,
+          "stage": "planned"
         },
         {
           "number": 52,
@@ -643,7 +739,8 @@
           "words": 0,
           "url": null,
           "published": false,
-          "started": false
+          "started": false,
+          "stage": "planned"
         },
         {
           "number": 53,
@@ -651,7 +748,8 @@
           "words": 0,
           "url": null,
           "published": false,
-          "started": false
+          "started": false,
+          "stage": "planned"
         },
         {
           "number": 54,
@@ -659,7 +757,8 @@
           "words": 0,
           "url": null,
           "published": false,
-          "started": false
+          "started": true,
+          "stage": "outline"
         },
         {
           "number": 55,
@@ -667,7 +766,8 @@
           "words": 0,
           "url": null,
           "published": false,
-          "started": false
+          "started": true,
+          "stage": "outline"
         },
         {
           "number": 56,
@@ -675,7 +775,8 @@
           "words": 0,
           "url": null,
           "published": false,
-          "started": false
+          "started": true,
+          "stage": "outline"
         },
         {
           "number": 57,
@@ -683,7 +784,8 @@
           "words": 0,
           "url": null,
           "published": false,
-          "started": false
+          "started": true,
+          "stage": "outline"
         },
         {
           "number": 58,
@@ -691,57 +793,60 @@
           "words": 1328,
           "url": null,
           "published": false,
-          "started": true
+          "started": true,
+          "stage": "draft"
         },
         {
           "number": 59,
           "title": "Episode 59",
-          "words": 3109,
+          "words": 2747,
           "url": null,
           "published": false,
-          "started": true
+          "started": true,
+          "stage": "draft"
         },
         {
           "number": 60,
           "title": "Episode 60",
-          "words": 607,
+          "words": 321,
           "url": null,
           "published": false,
-          "started": true
+          "started": true,
+          "stage": "draft"
         }
       ],
-      "wordCount": 48168
+      "wordCount": 51011
     }
   ],
   "nextDrops": [
     {
-      "date": "2026-10-08",
-      "label": "Episode 10 \u00b7 Public release",
+      "date": "2026-12-31",
+      "label": "Episode 16 \u00b7 Public release",
       "public": true
     },
     {
-      "date": "2026-10-08",
-      "label": "Episode 12 \u00b7 Patron release",
+      "date": "2026-12-31",
+      "label": "Episode 18 \u00b7 Patron release",
       "public": true
     },
     {
-      "date": "2026-10-22",
-      "label": "Episode 11 \u00b7 Public release",
+      "date": "2027-01-14",
+      "label": "Episode 17 \u00b7 Public release",
       "public": true
     },
     {
-      "date": "2026-10-22",
-      "label": "Episode 13 \u00b7 Patron release",
+      "date": "2027-01-14",
+      "label": "Episode 19 \u00b7 Patron release",
       "public": true
     },
     {
-      "date": "2026-11-05",
-      "label": "Episode 12 \u00b7 Public release",
+      "date": "2027-01-28",
+      "label": "Episode 18 \u00b7 Public release",
       "public": true
     },
     {
-      "date": "2026-11-05",
-      "label": "Episode 14 \u00b7 Patron release",
+      "date": "2027-01-28",
+      "label": "Episode 20 \u00b7 Patron release",
       "public": true
     }
   ],
@@ -764,37 +869,37 @@
         "key": "mystery",
         "label": "Mystery",
         "color": "#7f9de2",
-        "value": 1369080
+        "value": 1421130
       },
       {
         "key": "horror",
         "label": "Supernatural horror",
         "color": "#aa554f",
-        "value": 506890
+        "value": 505320
       },
       {
         "key": "family",
         "label": "Family drama",
         "color": "#d4a469",
-        "value": 1046650
+        "value": 1040510
       },
       {
         "key": "action",
         "label": "Action",
         "color": "#c96b4e",
-        "value": 393295
+        "value": 380350
       },
       {
         "key": "mythic",
         "label": "Folk & mythic lore",
         "color": "#9274b2",
-        "value": 600410
+        "value": 594245
       },
       {
         "key": "comedy",
         "label": "Dark comedy",
         "color": "#5cae9d",
-        "value": 900475
+        "value": 931945
       }
     ],
     "mood": [
@@ -802,106 +907,685 @@
         "key": "dread",
         "label": "Dread",
         "color": "#7c8799",
-        "value": 1017600
+        "value": 1018205
       },
       {
         "key": "tense",
         "label": "Tense",
         "color": "#d1bd58",
-        "value": 1302095
+        "value": 1309315
       },
       {
         "key": "wry",
         "label": "Wry",
         "color": "#65b9c5",
-        "value": 1601775
+        "value": 1663925
       },
       {
         "key": "tender",
         "label": "Tender",
         "color": "#d68da5",
-        "value": 895330
+        "value": 882055
       }
     ],
     "episodes": [
       {
-        "number": 0
+        "number": 0,
+        "genre": [
+          {
+            "key": "mystery",
+            "label": "Mystery",
+            "color": "#7f9de2",
+            "value": 30
+          },
+          {
+            "key": "horror",
+            "label": "Supernatural horror",
+            "color": "#aa554f",
+            "value": 20
+          },
+          {
+            "key": "family",
+            "label": "Family drama",
+            "color": "#d4a469",
+            "value": 0
+          },
+          {
+            "key": "action",
+            "label": "Action",
+            "color": "#c96b4e",
+            "value": 0
+          },
+          {
+            "key": "mythic",
+            "label": "Folk & mythic lore",
+            "color": "#9274b2",
+            "value": 30
+          },
+          {
+            "key": "comedy",
+            "label": "Dark comedy",
+            "color": "#5cae9d",
+            "value": 20
+          }
+        ]
       },
       {
-        "number": 1
+        "number": 1,
+        "genre": [
+          {
+            "key": "mystery",
+            "label": "Mystery",
+            "color": "#7f9de2",
+            "value": 30
+          },
+          {
+            "key": "horror",
+            "label": "Supernatural horror",
+            "color": "#aa554f",
+            "value": 5
+          },
+          {
+            "key": "family",
+            "label": "Family drama",
+            "color": "#d4a469",
+            "value": 40
+          },
+          {
+            "key": "action",
+            "label": "Action",
+            "color": "#c96b4e",
+            "value": 0
+          },
+          {
+            "key": "mythic",
+            "label": "Folk & mythic lore",
+            "color": "#9274b2",
+            "value": 0
+          },
+          {
+            "key": "comedy",
+            "label": "Dark comedy",
+            "color": "#5cae9d",
+            "value": 25
+          }
+        ]
       },
       {
-        "number": 2
+        "number": 2,
+        "genre": [
+          {
+            "key": "mystery",
+            "label": "Mystery",
+            "color": "#7f9de2",
+            "value": 40
+          },
+          {
+            "key": "horror",
+            "label": "Supernatural horror",
+            "color": "#aa554f",
+            "value": 15
+          },
+          {
+            "key": "family",
+            "label": "Family drama",
+            "color": "#d4a469",
+            "value": 20
+          },
+          {
+            "key": "action",
+            "label": "Action",
+            "color": "#c96b4e",
+            "value": 0
+          },
+          {
+            "key": "mythic",
+            "label": "Folk & mythic lore",
+            "color": "#9274b2",
+            "value": 0
+          },
+          {
+            "key": "comedy",
+            "label": "Dark comedy",
+            "color": "#5cae9d",
+            "value": 25
+          }
+        ]
       },
       {
-        "number": 3
+        "number": 3,
+        "genre": [
+          {
+            "key": "mystery",
+            "label": "Mystery",
+            "color": "#7f9de2",
+            "value": 15
+          },
+          {
+            "key": "horror",
+            "label": "Supernatural horror",
+            "color": "#aa554f",
+            "value": 0
+          },
+          {
+            "key": "family",
+            "label": "Family drama",
+            "color": "#d4a469",
+            "value": 75
+          },
+          {
+            "key": "action",
+            "label": "Action",
+            "color": "#c96b4e",
+            "value": 0
+          },
+          {
+            "key": "mythic",
+            "label": "Folk & mythic lore",
+            "color": "#9274b2",
+            "value": 0
+          },
+          {
+            "key": "comedy",
+            "label": "Dark comedy",
+            "color": "#5cae9d",
+            "value": 10
+          }
+        ]
       },
       {
-        "number": 4
+        "number": 4,
+        "genre": [
+          {
+            "key": "mystery",
+            "label": "Mystery",
+            "color": "#7f9de2",
+            "value": 15
+          },
+          {
+            "key": "horror",
+            "label": "Supernatural horror",
+            "color": "#aa554f",
+            "value": 15
+          },
+          {
+            "key": "family",
+            "label": "Family drama",
+            "color": "#d4a469",
+            "value": 35
+          },
+          {
+            "key": "action",
+            "label": "Action",
+            "color": "#c96b4e",
+            "value": 0
+          },
+          {
+            "key": "mythic",
+            "label": "Folk & mythic lore",
+            "color": "#9274b2",
+            "value": 25
+          },
+          {
+            "key": "comedy",
+            "label": "Dark comedy",
+            "color": "#5cae9d",
+            "value": 10
+          }
+        ]
       },
       {
-        "number": 5
+        "number": 5,
+        "genre": [
+          {
+            "key": "mystery",
+            "label": "Mystery",
+            "color": "#7f9de2",
+            "value": 40
+          },
+          {
+            "key": "horror",
+            "label": "Supernatural horror",
+            "color": "#aa554f",
+            "value": 10
+          },
+          {
+            "key": "family",
+            "label": "Family drama",
+            "color": "#d4a469",
+            "value": 10
+          },
+          {
+            "key": "action",
+            "label": "Action",
+            "color": "#c96b4e",
+            "value": 0
+          },
+          {
+            "key": "mythic",
+            "label": "Folk & mythic lore",
+            "color": "#9274b2",
+            "value": 20
+          },
+          {
+            "key": "comedy",
+            "label": "Dark comedy",
+            "color": "#5cae9d",
+            "value": 20
+          }
+        ]
       },
       {
-        "number": 6
+        "number": 6,
+        "genre": [
+          {
+            "key": "mystery",
+            "label": "Mystery",
+            "color": "#7f9de2",
+            "value": 30
+          },
+          {
+            "key": "horror",
+            "label": "Supernatural horror",
+            "color": "#aa554f",
+            "value": 15
+          },
+          {
+            "key": "family",
+            "label": "Family drama",
+            "color": "#d4a469",
+            "value": 20
+          },
+          {
+            "key": "action",
+            "label": "Action",
+            "color": "#c96b4e",
+            "value": 0
+          },
+          {
+            "key": "mythic",
+            "label": "Folk & mythic lore",
+            "color": "#9274b2",
+            "value": 10
+          },
+          {
+            "key": "comedy",
+            "label": "Dark comedy",
+            "color": "#5cae9d",
+            "value": 25
+          }
+        ]
       },
       {
-        "number": 7
+        "number": 7,
+        "genre": [
+          {
+            "key": "mystery",
+            "label": "Mystery",
+            "color": "#7f9de2",
+            "value": 65
+          },
+          {
+            "key": "horror",
+            "label": "Supernatural horror",
+            "color": "#aa554f",
+            "value": 10
+          },
+          {
+            "key": "family",
+            "label": "Family drama",
+            "color": "#d4a469",
+            "value": 0
+          },
+          {
+            "key": "action",
+            "label": "Action",
+            "color": "#c96b4e",
+            "value": 0
+          },
+          {
+            "key": "mythic",
+            "label": "Folk & mythic lore",
+            "color": "#9274b2",
+            "value": 5
+          },
+          {
+            "key": "comedy",
+            "label": "Dark comedy",
+            "color": "#5cae9d",
+            "value": 20
+          }
+        ]
       },
       {
-        "number": 8
+        "number": 8,
+        "genre": [
+          {
+            "key": "mystery",
+            "label": "Mystery",
+            "color": "#7f9de2",
+            "value": 30
+          },
+          {
+            "key": "horror",
+            "label": "Supernatural horror",
+            "color": "#aa554f",
+            "value": 10
+          },
+          {
+            "key": "family",
+            "label": "Family drama",
+            "color": "#d4a469",
+            "value": 50
+          },
+          {
+            "key": "action",
+            "label": "Action",
+            "color": "#c96b4e",
+            "value": 0
+          },
+          {
+            "key": "mythic",
+            "label": "Folk & mythic lore",
+            "color": "#9274b2",
+            "value": 0
+          },
+          {
+            "key": "comedy",
+            "label": "Dark comedy",
+            "color": "#5cae9d",
+            "value": 10
+          }
+        ]
       },
       {
-        "number": 9
+        "number": 9,
+        "genre": [
+          {
+            "key": "mystery",
+            "label": "Mystery",
+            "color": "#7f9de2",
+            "value": 5
+          },
+          {
+            "key": "horror",
+            "label": "Supernatural horror",
+            "color": "#aa554f",
+            "value": 35
+          },
+          {
+            "key": "family",
+            "label": "Family drama",
+            "color": "#d4a469",
+            "value": 15
+          },
+          {
+            "key": "action",
+            "label": "Action",
+            "color": "#c96b4e",
+            "value": 0
+          },
+          {
+            "key": "mythic",
+            "label": "Folk & mythic lore",
+            "color": "#9274b2",
+            "value": 30
+          },
+          {
+            "key": "comedy",
+            "label": "Dark comedy",
+            "color": "#5cae9d",
+            "value": 15
+          }
+        ]
       },
       {
-        "number": 10
+        "number": 10,
+        "genre": [
+          {
+            "key": "mystery",
+            "label": "Mystery",
+            "color": "#7f9de2",
+            "value": 45
+          },
+          {
+            "key": "horror",
+            "label": "Supernatural horror",
+            "color": "#aa554f",
+            "value": 10
+          },
+          {
+            "key": "family",
+            "label": "Family drama",
+            "color": "#d4a469",
+            "value": 10
+          },
+          {
+            "key": "action",
+            "label": "Action",
+            "color": "#c96b4e",
+            "value": 0
+          },
+          {
+            "key": "mythic",
+            "label": "Folk & mythic lore",
+            "color": "#9274b2",
+            "value": 15
+          },
+          {
+            "key": "comedy",
+            "label": "Dark comedy",
+            "color": "#5cae9d",
+            "value": 20
+          }
+        ]
       },
       {
-        "number": 11
+        "number": 11,
+        "genre": [
+          {
+            "key": "mystery",
+            "label": "Mystery",
+            "color": "#7f9de2",
+            "value": 45
+          },
+          {
+            "key": "horror",
+            "label": "Supernatural horror",
+            "color": "#aa554f",
+            "value": 5
+          },
+          {
+            "key": "family",
+            "label": "Family drama",
+            "color": "#d4a469",
+            "value": 10
+          },
+          {
+            "key": "action",
+            "label": "Action",
+            "color": "#c96b4e",
+            "value": 0
+          },
+          {
+            "key": "mythic",
+            "label": "Folk & mythic lore",
+            "color": "#9274b2",
+            "value": 25
+          },
+          {
+            "key": "comedy",
+            "label": "Dark comedy",
+            "color": "#5cae9d",
+            "value": 15
+          }
+        ]
       },
       {
-        "number": 12
+        "number": 12,
+        "genre": [
+          {
+            "key": "mystery",
+            "label": "Mystery",
+            "color": "#7f9de2",
+            "value": 40
+          },
+          {
+            "key": "horror",
+            "label": "Supernatural horror",
+            "color": "#aa554f",
+            "value": 5
+          },
+          {
+            "key": "family",
+            "label": "Family drama",
+            "color": "#d4a469",
+            "value": 30
+          },
+          {
+            "key": "action",
+            "label": "Action",
+            "color": "#c96b4e",
+            "value": 0
+          },
+          {
+            "key": "mythic",
+            "label": "Folk & mythic lore",
+            "color": "#9274b2",
+            "value": 0
+          },
+          {
+            "key": "comedy",
+            "label": "Dark comedy",
+            "color": "#5cae9d",
+            "value": 25
+          }
+        ]
       },
       {
-        "number": 13
+        "number": 13,
+        "genre": [
+          {
+            "key": "mystery",
+            "label": "Mystery",
+            "color": "#7f9de2",
+            "value": 75
+          },
+          {
+            "key": "horror",
+            "label": "Supernatural horror",
+            "color": "#aa554f",
+            "value": 10
+          },
+          {
+            "key": "family",
+            "label": "Family drama",
+            "color": "#d4a469",
+            "value": 0
+          },
+          {
+            "key": "action",
+            "label": "Action",
+            "color": "#c96b4e",
+            "value": 0
+          },
+          {
+            "key": "mythic",
+            "label": "Folk & mythic lore",
+            "color": "#9274b2",
+            "value": 0
+          },
+          {
+            "key": "comedy",
+            "label": "Dark comedy",
+            "color": "#5cae9d",
+            "value": 15
+          }
+        ]
       },
       {
-        "number": 14
+        "number": 14,
+        "genre": [
+          {
+            "key": "mystery",
+            "label": "Mystery",
+            "color": "#7f9de2",
+            "value": 0
+          },
+          {
+            "key": "horror",
+            "label": "Supernatural horror",
+            "color": "#aa554f",
+            "value": 0
+          },
+          {
+            "key": "family",
+            "label": "Family drama",
+            "color": "#d4a469",
+            "value": 20
+          },
+          {
+            "key": "action",
+            "label": "Action",
+            "color": "#c96b4e",
+            "value": 40
+          },
+          {
+            "key": "mythic",
+            "label": "Folk & mythic lore",
+            "color": "#9274b2",
+            "value": 20
+          },
+          {
+            "key": "comedy",
+            "label": "Dark comedy",
+            "color": "#5cae9d",
+            "value": 20
+          }
+        ]
       },
       {
-        "number": 15
-      },
-      {
-        "number": 16
-      },
-      {
-        "number": 17
-      },
-      {
-        "number": 18
-      },
-      {
-        "number": 19
-      },
-      {
-        "number": 20
-      },
-      {
-        "number": 21
-      },
-      {
-        "number": 22
-      },
-      {
-        "number": 58
-      },
-      {
-        "number": 59
-      },
-      {
-        "number": 60
+        "number": 15,
+        "genre": [
+          {
+            "key": "mystery",
+            "label": "Mystery",
+            "color": "#7f9de2",
+            "value": 5
+          },
+          {
+            "key": "horror",
+            "label": "Supernatural horror",
+            "color": "#aa554f",
+            "value": 0
+          },
+          {
+            "key": "family",
+            "label": "Family drama",
+            "color": "#d4a469",
+            "value": 20
+          },
+          {
+            "key": "action",
+            "label": "Action",
+            "color": "#c96b4e",
+            "value": 40
+          },
+          {
+            "key": "mythic",
+            "label": "Folk & mythic lore",
+            "color": "#9274b2",
+            "value": 5
+          },
+          {
+            "key": "comedy",
+            "label": "Dark comedy",
+            "color": "#5cae9d",
+            "value": 30
+          }
+        ]
       }
-    ]
+    ],
+    "scoredCount": 26
   }
 }

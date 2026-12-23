@@ -1,0 +1,11 @@
+[Unit]
+Description=Hourly spoiler-safe Bloodline Workshop refresh
+
+[Timer]
+OnCalendar=hourly
+OnStartupSec=5min
+Persistent=true
+RandomizedDelaySec=30s
+
+[Install]
+WantedBy=timers.target

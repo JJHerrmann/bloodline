@@ -96,15 +96,19 @@ def update_homepage(ledger: dict) -> None:
         if not count:
             raise RuntimeError(f"Homepage marker not found: {pattern}")
 
-    swap(r'(id="latest-public-link" href=")[^"]*(")', f'/read/garnet-shield/episode-{public[-1]["number"]}/')
     swap(r'(id="current-number">)[^<]*(<)', roman(current["number"]))
     swap(r'(id="current-title">)[^<]*(<)', html.escape(current["title"]))
     items = "".join(
         f'<li><span>{roman(e["number"])}</span><strong><a href="/read/garnet-shield/episode-{e["number"]}/">'
-        f'{html.escape(e["title"])}</a></strong><time>{date.fromisoformat(e["published"]):%b. %-d}</time></li>'
+        f'{html.escape(e["title"])}</a></strong></li>'
         for e in reversed(public[-4:])
     )
     swap(r'(id="archive-list">).*?(</ol>)', items)
+    text, count = re.subn(r'<section id="advance-section"(?: hidden)?>',
+                          '<section id="advance-section"' + ('' if advance else ' hidden') + '>',
+                          text, count=1)
+    if not count:
+        raise RuntimeError("Homepage advance section marker not found")
     page.write_text(text, encoding="utf-8")
 
 
