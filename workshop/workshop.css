@@ -27,3 +27,11 @@
 .retro-workshop .tone-layout{gap:1.5rem}
 .retro-workshop .lower{gap:1.5rem}
 @media(max-width:700px){.retro-workshop .section-head{gap:.5rem}.retro-workshop .split article,.retro-workshop .split article+article{padding:1.15rem 0;border-left:0}.retro-workshop .tone-layout{grid-template-columns:1fr}.retro-workshop .book-top{gap:.45rem}.retro-workshop .lower{gap:1.25rem}}
+
+/* Show every installment; distinguish partial prose, outline and empty plans. */
+.retro-workshop .episode[data-stage="partial"]{border-style:dashed;border-color:var(--retro-link)}
+.retro-workshop .episode[data-stage="outline"]{color:var(--retro-muted);border-style:dotted}
+.retro-workshop .episode[data-stage="planned"]{opacity:.65}
+.retro-workshop .episode[data-stage="outline"] small,.retro-workshop .episode[data-stage="planned"] small{color:var(--retro-muted)}
+.retro-workshop .episode .tile-stage{display:block;font-size:.63rem;color:var(--retro-muted);margin-top:.2rem}
+.retro-workshop .episodes{grid-template-columns:repeat(auto-fill,minmax(80px,1fr))}

@@ -40,9 +40,9 @@ def validate_public_data() -> None:
             n = ep["number"]
             if type(n) is not int or ep["title"] != f"Episode {n}":
                 raise RuntimeError("Episode number/title fails spoiler-safe contract")
-            if ep["stage"] not in {"draft", "outline", "planned"} or ep["words"] < 0:
+            if ep["stage"] not in {"draft", "partial", "outline", "planned"} or ep["words"] < 0:
                 raise RuntimeError("Invalid episode progress")
-            if ep["stage"] != "draft" and ep["words"] != 0:
+            if ep["stage"] not in {"draft", "partial"} and ep["words"] != 0:
                 raise RuntimeError("Outline words must not be counted as manuscript prose")
             expected = f"/read/garnet-shield/episode-{n}/"
             if ep["url"] is not None and (not ep["published"] or n not in published or ep["url"] != expected

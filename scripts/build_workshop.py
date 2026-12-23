@@ -39,6 +39,44 @@ def prose_words(body: str) -> int:
     return len(re.findall(r"\b[\w’'-]+\b", clean))
 
 
+def partial_prose(body: str) -> str:
+    """Find prose in outline-labelled notes without treating beat summaries as manuscript.
+
+    Standalone first-person or dialogue-led scenes are draft material. In
+    structured outlines use explicit Draft headings/labels, strip blockquotes,
+    and reject episode-summary passages. Otherwise leave the outline uncounted.
+    """
+    body = re.sub(r"<!--[\s\S]*?-->|%%[\s\S]*?%%", "", body).strip()
+    if not body:
+        return ""
+    structured = re.compile(r"^\s*(?:#{1,6}\s|[-*+]\s|\d+\.\s|>\s)", re.M)
+    def looks_like_scene(text: str) -> bool:
+        first = text.lstrip()
+        if re.match(r"(?i)episode\s+\d+\b", first):
+            return False
+        # The existing manuscript is first person; dialogue-led scenes also qualify.
+        return bool(re.match(r'["“]', first) or re.search(r"\b(?:I|I'd|I've|I'm|my|me|we|our)\b", text[:800], re.I))
+    if not structured.search(body):
+        return body if looks_like_scene(body) else ""
+    blocks, current, in_draft = [], [], False
+    def flush():
+        if current:
+            candidate = "\n".join(current).strip()
+            if candidate and looks_like_scene(candidate):
+                blocks.append(candidate)
+            current.clear()
+    for line in body.splitlines():
+        marker = re.match(r"^\s*(?:#{1,6}\s+|[-*+]\s+|\d+\.\s+)(.*)$", line)
+        if marker:
+            flush()
+            label = marker.group(1)
+            in_draft = bool(re.match(r"(?i)\*\*Draft(?:\s*\([^)]*\))?:?\*\*", label)
+                            or re.search(r"(?i)\(Draft\)\s*$", label))
+        elif in_draft:
+            current.append(re.sub(r"^\s*>\s?", "", line))
+    flush()
+    return "\n\n".join(blocks)
+
 def source_episode_rows() -> tuple[list[dict], list[dict], dict, list[dict], dict]:
     if not SOURCE_DIR.is_dir():
         raise RuntimeError("Canonical episode folder unavailable; preserving the last public ledger")
@@ -56,18 +94,19 @@ def source_episode_rows() -> tuple[list[dict], list[dict], dict, list[dict], dic
         if type(meta.get("episode")) is not int or meta["episode"] != number:
             print(f"Skipped mismatched episode metadata: {path.name}")
             continue
-        words = prose_words(body)
-        empty = body.strip() == "Begin manuscript here." or not words
+        raw_words = prose_words(body)
+        empty = body.strip() == "Begin manuscript here." or not raw_words
         is_outline = str(meta.get("status", "")).strip().lower() in {"outline", "planning", "planned"}
-        stage = "planned" if empty else "outline" if is_outline else "draft"
+        words = 0 if empty else prose_words(partial_prose(body)) if is_outline else raw_words
+        stage = "planned" if empty else "partial" if is_outline and words else "outline" if is_outline else "draft"
         reader_path = f"/read/garnet-shield/episode-{number}/"
         published = number in public and (ROOT / reader_path.lstrip("/") / "index.html").is_file()
         # Only public numbers, counts and confirmed public reader URLs are exported.
-        entry = {"number": number, "title": f"Episode {number}", "words": words if stage == "draft" else 0,
+        entry = {"number": number, "title": f"Episode {number}", "words": words if stage in {"draft", "partial"} else 0,
                  "url": reader_path if published else None, "published": published,
                  "started": stage != "planned", "stage": stage}
         planned_rows.append(entry)
-        if stage != "draft":
+        if stage not in {"draft", "partial"}:
             continue
         rows.append(entry)
         scores = {}

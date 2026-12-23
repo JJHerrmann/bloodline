@@ -2,7 +2,7 @@
   "siteTitle": "The Workshop",
   "intro": "A live-ish look at how Bloodline is made: the pages, the pacing, and the strange amount of trouble Judah Sands has caused along the way.",
   "updatedLabel": "Updated when the production ledger is rebuilt",
-  "generatedAt": "2026-12-23T01:20:09Z",
+  "generatedAt": "2026-12-23T02:09:51Z",
   "books": [
     {
       "id": "garnet-shield",
@@ -237,6 +237,132 @@
           "stage": "draft"
         },
         {
+          "number": 25,
+          "title": "Episode 25",
+          "words": 2036,
+          "url": null,
+          "published": false,
+          "started": true,
+          "stage": "partial"
+        },
+        {
+          "number": 26,
+          "title": "Episode 26",
+          "words": 835,
+          "url": null,
+          "published": false,
+          "started": true,
+          "stage": "partial"
+        },
+        {
+          "number": 27,
+          "title": "Episode 27",
+          "words": 2091,
+          "url": null,
+          "published": false,
+          "started": true,
+          "stage": "partial"
+        },
+        {
+          "number": 28,
+          "title": "Episode 28",
+          "words": 2218,
+          "url": null,
+          "published": false,
+          "started": true,
+          "stage": "partial"
+        },
+        {
+          "number": 29,
+          "title": "Episode 29",
+          "words": 336,
+          "url": null,
+          "published": false,
+          "started": true,
+          "stage": "partial"
+        },
+        {
+          "number": 31,
+          "title": "Episode 31",
+          "words": 224,
+          "url": null,
+          "published": false,
+          "started": true,
+          "stage": "partial"
+        },
+        {
+          "number": 32,
+          "title": "Episode 32",
+          "words": 667,
+          "url": null,
+          "published": false,
+          "started": true,
+          "stage": "partial"
+        },
+        {
+          "number": 37,
+          "title": "Episode 37",
+          "words": 648,
+          "url": null,
+          "published": false,
+          "started": true,
+          "stage": "partial"
+        },
+        {
+          "number": 40,
+          "title": "Episode 40",
+          "words": 2107,
+          "url": null,
+          "published": false,
+          "started": true,
+          "stage": "partial"
+        },
+        {
+          "number": 41,
+          "title": "Episode 41",
+          "words": 893,
+          "url": null,
+          "published": false,
+          "started": true,
+          "stage": "partial"
+        },
+        {
+          "number": 54,
+          "title": "Episode 54",
+          "words": 2457,
+          "url": null,
+          "published": false,
+          "started": true,
+          "stage": "partial"
+        },
+        {
+          "number": 55,
+          "title": "Episode 55",
+          "words": 1393,
+          "url": null,
+          "published": false,
+          "started": true,
+          "stage": "partial"
+        },
+        {
+          "number": 56,
+          "title": "Episode 56",
+          "words": 2157,
+          "url": null,
+          "published": false,
+          "started": true,
+          "stage": "partial"
+        },
+        {
+          "number": 57,
+          "title": "Episode 57",
+          "words": 827,
+          "url": null,
+          "published": false,
+          "started": true,
+          "stage": "partial"
+        },
+        {
           "number": 58,
           "title": "Episode 58",
           "words": 1328,
@@ -258,6 +384,15 @@
           "number": 60,
           "title": "Episode 60",
           "words": 321,
+          "url": null,
+          "published": false,
+          "started": true,
+          "stage": "draft"
+        },
+        {
+          "number": 61,
+          "title": "Episode 61",
+          "words": 607,
           "url": null,
           "published": false,
           "started": true,
@@ -493,47 +628,47 @@
         {
           "number": 25,
           "title": "Episode 25",
-          "words": 0,
+          "words": 2036,
           "url": null,
           "published": false,
           "started": true,
-          "stage": "outline"
+          "stage": "partial"
         },
         {
           "number": 26,
           "title": "Episode 26",
-          "words": 0,
+          "words": 835,
           "url": null,
           "published": false,
           "started": true,
-          "stage": "outline"
+          "stage": "partial"
         },
         {
           "number": 27,
           "title": "Episode 27",
-          "words": 0,
+          "words": 2091,
           "url": null,
           "published": false,
           "started": true,
-          "stage": "outline"
+          "stage": "partial"
         },
         {
           "number": 28,
           "title": "Episode 28",
-          "words": 0,
+          "words": 2218,
           "url": null,
           "published": false,
           "started": true,
-          "stage": "outline"
+          "stage": "partial"
         },
         {
           "number": 29,
           "title": "Episode 29",
-          "words": 0,
+          "words": 336,
           "url": null,
           "published": false,
           "started": true,
-          "stage": "outline"
+          "stage": "partial"
         },
         {
           "number": 30,
@@ -547,20 +682,20 @@
         {
           "number": 31,
           "title": "Episode 31",
-          "words": 0,
+          "words": 224,
           "url": null,
           "published": false,
           "started": true,
-          "stage": "outline"
+          "stage": "partial"
         },
         {
           "number": 32,
           "title": "Episode 32",
-          "words": 0,
+          "words": 667,
           "url": null,
           "published": false,
           "started": true,
-          "stage": "outline"
+          "stage": "partial"
         },
         {
           "number": 33,
@@ -601,11 +736,11 @@
         {
           "number": 37,
           "title": "Episode 37",
-          "words": 0,
+          "words": 648,
           "url": null,
           "published": false,
           "started": true,
-          "stage": "outline"
+          "stage": "partial"
         },
         {
           "number": 38,
@@ -628,20 +763,20 @@
         {
           "number": 40,
           "title": "Episode 40",
-          "words": 0,
+          "words": 2107,
           "url": null,
           "published": false,
           "started": true,
-          "stage": "outline"
+          "stage": "partial"
         },
         {
           "number": 41,
           "title": "Episode 41",
-          "words": 0,
+          "words": 893,
           "url": null,
           "published": false,
           "started": true,
-          "stage": "outline"
+          "stage": "partial"
         },
         {
           "number": 42,
@@ -754,38 +889,38 @@
         {
           "number": 54,
           "title": "Episode 54",
-          "words": 0,
+          "words": 2457,
           "url": null,
           "published": false,
           "started": true,
-          "stage": "outline"
+          "stage": "partial"
         },
         {
           "number": 55,
           "title": "Episode 55",
-          "words": 0,
+          "words": 1393,
           "url": null,
           "published": false,
           "started": true,
-          "stage": "outline"
+          "stage": "partial"
         },
         {
           "number": 56,
           "title": "Episode 56",
-          "words": 0,
+          "words": 2157,
           "url": null,
           "published": false,
           "started": true,
-          "stage": "outline"
+          "stage": "partial"
         },
         {
           "number": 57,
           "title": "Episode 57",
-          "words": 0,
+          "words": 827,
           "url": null,
           "published": false,
           "started": true,
-          "stage": "outline"
+          "stage": "partial"
         },
         {
           "number": 58,
@@ -813,9 +948,18 @@
           "published": false,
           "started": true,
           "stage": "draft"
+        },
+        {
+          "number": 61,
+          "title": "Episode 61",
+          "words": 607,
+          "url": null,
+          "published": false,
+          "started": true,
+          "stage": "draft"
         }
       ],
-      "wordCount": 51011
+      "wordCount": 70507
     }
   ],
   "nextDrops": [
@@ -896,7 +1040,7 @@
         "key": "family",
         "label": "Family drama",
         "color": "#d4a469",
-        "value": 1040510
+        "value": 1086035
       },
       {
         "key": "action",
@@ -908,13 +1052,13 @@
         "key": "mythic",
         "label": "Folk & mythic lore",
         "color": "#9274b2",
-        "value": 594245
+        "value": 600315
       },
       {
         "key": "comedy",
         "label": "Dark comedy",
         "color": "#5cae9d",
-        "value": 931945
+        "value": 941050
       }
     ],
     "mood": [
@@ -922,7 +1066,7 @@
         "key": "dread",
         "label": "Dread",
         "color": "#7c8799",
-        "value": 1018205
+        "value": 1021240
       },
       {
         "key": "tense",
@@ -934,13 +1078,13 @@
         "key": "wry",
         "label": "Wry",
         "color": "#65b9c5",
-        "value": 1663925
+        "value": 1676065
       },
       {
         "key": "tender",
         "label": "Tender",
         "color": "#d68da5",
-        "value": 882055
+        "value": 927580
       }
     ],
     "episodes": [
@@ -1601,6 +1745,6 @@
         ]
       }
     ],
-    "scoredCount": 26
+    "scoredCount": 27
   }
 }
