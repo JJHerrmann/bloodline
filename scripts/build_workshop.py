@@ -126,6 +126,17 @@ def main() -> None:
             ]}
             for row in source_tone["episodes"] if row.get("public") and row.get("genre")
         ]
+    publication = json.loads(PUBLICATION.read_text(encoding="utf-8"))
+    recent_activity = [
+        {"date": e["published"], "label": f'Episode {e["number"]} entered the free archive: {e["title"]}.', "kind": "Release"}
+        for e in publication.get("episodes", [])
+        if (e.get("website_public") is True or e.get("status") == "public")
+        and re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(e.get("published", "")))
+        and e.get("title")
+        and (ROOT / f'read/garnet-shield/episode-{e["number"]}/index.html').is_file()
+    ]
+    recent_activity = sorted(recent_activity, key=lambda item: item["date"], reverse=True)[:3]
+    activity = sorted(recent_activity + config.get("activity", []), key=lambda item: item["date"], reverse=True)[:8]
     payload = {
         "siteTitle": config.get("siteTitle", "The Workshop"),
         "intro": config.get("intro", ""),
@@ -135,7 +146,7 @@ def main() -> None:
         "nextDrops": source_drops,
         "worldInventory": [item for item in config.get("worldInventory", []) if item.get("public", True) and item.get("count", 0) > 0],
         "judahTotal": source_judah,
-        "activity": config.get("activity", [])[:8],
+        "activity": activity,
         "tone": tone,
     }
     # A timestamp alone should not create an endless stream of deploy commits.

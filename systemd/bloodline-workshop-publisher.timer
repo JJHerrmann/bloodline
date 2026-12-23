@@ -2,7 +2,7 @@
 Description=Hourly spoiler-safe Bloodline Workshop refresh
 
 [Timer]
-OnCalendar=hourly
+OnCalendar=*-*-* *:20:00
 OnStartupSec=5min
 Persistent=true
 RandomizedDelaySec=30s
