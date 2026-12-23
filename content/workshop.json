@@ -2,7 +2,7 @@
   "siteTitle": "The Workshop",
   "intro": "A live-ish look at how Bloodline is made: the pages, the pacing, and the strange amount of trouble Judah Sands has caused along the way.",
   "updatedLabel": "Updated when the production ledger is rebuilt",
-  "generatedAt": "2026-12-23T02:16:04Z",
+  "generatedAt": "2026-12-23T21:20:07Z",
   "books": [
     {
       "id": "garnet-shield",
@@ -1034,31 +1034,31 @@
         "key": "horror",
         "label": "Supernatural horror",
         "color": "#aa554f",
-        "value": 505320
+        "value": 508530
       },
       {
         "key": "family",
         "label": "Family drama",
         "color": "#d4a469",
-        "value": 1086035
+        "value": 1071590
       },
       {
         "key": "action",
         "label": "Action",
         "color": "#c96b4e",
-        "value": 380350
+        "value": 393190
       },
       {
         "key": "mythic",
         "label": "Folk & mythic lore",
         "color": "#9274b2",
-        "value": 600315
+        "value": 601920
       },
       {
         "key": "comedy",
         "label": "Dark comedy",
         "color": "#5cae9d",
-        "value": 941050
+        "value": 937840
       }
     ],
     "mood": [
@@ -1066,25 +1066,25 @@
         "key": "dread",
         "label": "Dread",
         "color": "#7c8799",
-        "value": 1021240
+        "value": 1026055
       },
       {
         "key": "tense",
         "label": "Tense",
         "color": "#d1bd58",
-        "value": 1309315
+        "value": 1323760
       },
       {
         "key": "wry",
         "label": "Wry",
         "color": "#65b9c5",
-        "value": 1676065
+        "value": 1672855
       },
       {
         "key": "tender",
         "label": "Tender",
         "color": "#d68da5",
-        "value": 927580
+        "value": 911530
       }
     ],
     "episodes": [
