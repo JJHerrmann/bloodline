@@ -2,7 +2,7 @@
   "siteTitle": "The Workshop",
   "intro": "A live-ish look at how Bloodline is made: the pages, the pacing, and the strange amount of trouble Judah Sands has caused along the way.",
   "updatedLabel": "Updated when the production ledger is rebuilt",
-  "generatedAt": "2026-12-23T02:09:51Z",
+  "generatedAt": "2026-12-23T02:16:04Z",
   "books": [
     {
       "id": "garnet-shield",
@@ -996,8 +996,8 @@
   ],
   "worldInventory": [],
   "judahTotal": {
-    "amount": 74300,
-    "incidents": 6,
+    "amount": 114300,
+    "incidents": 9,
     "public": true
   },
   "activity": [
