@@ -5,6 +5,7 @@ import json
 import math
 import os
 import re
+import runpy
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -1004,17 +1005,18 @@ def main() -> None:
     manifest = render_episode_manifest(episodes)
 
     keep_html = {"index.html"}
+    seo = runpy.run_path(str(REPO_ROOT / "scripts" / "seo.py"))
     for index, episode in enumerate(episodes):
         previous_episode = episodes[index - 1] if index > 0 else None
         next_episode = episodes[index + 1] if index + 1 < len(episodes) else None
         output_name = f"{episode.slug}.html"
         keep_html.add(output_name)
         (OUTPUT_DIR / output_name).write_text(
-            render_episode_page(episode, previous_episode, next_episode),
+            seo["enhance_page"](render_episode_page(episode, previous_episode, next_episode), f"scenes/{output_name}"),
             encoding="utf-8",
         )
 
-    (OUTPUT_DIR / "index.html").write_text(render_index_page(manifest), encoding="utf-8")
+    (OUTPUT_DIR / "index.html").write_text(seo["enhance_page"](render_index_page(manifest), "scenes/index.html"), encoding="utf-8")
 
     for existing in OUTPUT_DIR.glob("*.html"):
         if existing.name not in keep_html:

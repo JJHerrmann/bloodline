@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_SOURCE_DIR = ROOT.parent / "Shelton Observatory" / "Writing"
 SOURCE_DIR = Path(os.environ.get("BLOODLINE_OBSERVATORY_SOURCE_DIR", str(DEFAULT_SOURCE_DIR)))
 OUTPUT_DIR = ROOT / "read" / "shelton-observatory"
+seo = runpy.run_path(str(ROOT / "scripts" / "seo.py"))
 
 HEADING_RE = re.compile(r"^#{1,6}\s")
 
@@ -283,7 +284,7 @@ def build_case_file(path: Path) -> str | None:
     output_path = OUTPUT_DIR / slug / "index.html"
     output_path.parent.mkdir(parents=True, exist_ok=True)
     chrome = runpy.run_path(str(Path(__file__).resolve().parent / "retro_chrome.py"))["chrome"]
-    output_path.write_text(chrome(page, "case", "observatory"), encoding="utf-8")
+    output_path.write_text(seo["enhance_page"](chrome(page, "case", "observatory"), output_path.relative_to(ROOT)), encoding="utf-8")
     return f"read/shelton-observatory/{slug}/index.html"
 
 
@@ -300,6 +301,7 @@ def main() -> None:
         print(f"Built {output}")
     if not built:
         print("No public case files found.")
+    seo["build_sitemap"](ROOT)
 
 
 if __name__ == "__main__":

@@ -123,3 +123,9 @@ BLOODLINE_SOURCE_DIR=/absolute/path/to/episodes python scripts/generate_scenes.p
 ## Planned public structure
 
 The route and content plan is documented in [`docs/SITE_STRUCTURE.md`](docs/SITE_STRUCTURE.md).
+
+### Search metadata
+
+`scripts/seo.py` is the shared SEO layer used by the reader, supplementary case-file, and scene generators. Edit its page-specific title/description overrides when needed; `python scripts/seo.py` reapplies those values to existing HTML and rebuilds the sitemap without reading or publishing manuscripts. Case overrides cover known future titles without creating their pages. Existing alpha, spoiler, legacy, and editorial noindex policies remain in place; stream controls and overlays are also excluded from indexing.
+
+Run `python -m unittest discover -s scripts -p 'test_seo.py'` to check unique metadata, canonicals, structured data, links, and sitemap rules.

@@ -14,6 +14,7 @@ SOURCE = Path(os.environ.get("BLOODLINE_PUBLIC_SOURCE_DIR", str(DEFAULT_SOURCE))
 CONFIG = ROOT / "content" / "publication.json"
 OUTPUT = ROOT / "read"
 retro = runpy.run_path(str(ROOT / "scripts" / "retro_chrome.py"))
+seo = runpy.run_path(str(ROOT / "scripts" / "seo.py"))
 helpers = runpy.run_path(str(ROOT / "scripts" / "generate_scenes.py"))
 markdown_to_html = helpers["markdown_to_html"]
 estimate_read_minutes = helpers["estimate_read_minutes"]
@@ -74,7 +75,8 @@ def build_episode(entry: dict, previous: dict | None, following: dict | None, se
     title = f'{entry["title"]} | {series["title"]} | Bloodline'
     description = frontmatter_value(source_text, "logline") or excerpt[:155]
     page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)}</title><meta name="description" content="{html.escape(description, quote=True)}"><link rel="canonical" href="{canonical}">{social_head(canonical, title, description)}<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/assets/reader.css"><link rel="stylesheet" href="/assets/catalog.css"><meta name="theme-color" content="#171312"></head><body>{nav("Read")}<main><header class="episode-header"><p class="eyebrow">{html.escape(series["label"])} · Episode {entry["number"]}</p><h1>{html.escape(entry["title"])}</h1><div class="episode-meta-line"><span>{entry["published"]}</span><span>{words:,} words</span><span>About {minutes} minutes</span></div></header><div class="reading-tools" aria-label="Reading controls"><button type="button" data-size-down aria-label="Decrease text size">A−</button><button type="button" data-size-up aria-label="Increase text size">A+</button><button type="button" data-theme>Light / dark</button></div><article class="episode-copy">{body}</article>{episode_nav if prologue_has_next else ''}<aside class="support"><p class="eyebrow">Keep walking</p><h2>Read two weeks ahead.</h2><p>The public trail continues here. Members of The Hallowed can follow the story two weeks ahead on Patreon.</p><div class="support-actions"><a class="button" href="https://www.patreon.com/checkout/masonrok?rid=28657016">Read ahead on Patreon</a><a class="button secondary" href="{KOFI_URL}">Support on Ko-fi</a></div><p class="support-alt">Prefer a one-time contribution? Ko-fi supports the work without a membership.</p></aside>{episode_nav if not prologue_has_next else ''}</main><footer class="site-footer">Bloodline: Spirits of the Smokies · Mason Rok</footer><script src="/assets/reader.js"></script><!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{{&quot;token&quot;:&quot;09f1ce1c2fae46a796a951a6a8edd5ee&quot;}}"></script><!-- End Cloudflare Web Analytics --></body></html>'''
-    (destination / "index.html").write_text(retro["chrome"](page, "episode", "read"), encoding="utf-8")
+    path = destination / "index.html"
+    path.write_text(seo["enhance_page"](retro["chrome"](page, "episode", "read"), path.relative_to(ROOT)), encoding="utf-8")
 
 
 def build_index(public: list[dict], advance: list[dict], series: dict) -> None:
@@ -94,30 +96,12 @@ def build_index(public: list[dict], advance: list[dict], series: dict) -> None:
     description = series["description"]
     page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)}</title><meta name="description" content="{html.escape(description, quote=True)}"><link rel="canonical" href="{canonical}">{social_head(canonical, title, description)}<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/assets/reader.css"><link rel="stylesheet" href="/assets/catalog.css"></head><body>{nav("Read")}<main><section class="reader-hero"><div class="shell"><p class="eyebrow">Bloodline: Spirits of the Smokies</p><h1>{html.escape(series["title"])}</h1><p class="lede">{html.escape(series["description"])}</p><div class="actions"><a class="button" href="./{series["slug"]}/episode-{public[0]["number"]}/">Start reading</a><a class="button secondary" href="./{series["slug"]}/episode-{public[-1]["number"]}/">Latest public episode</a></div></div></section><section class="toc"><div class="shell"><div class="toc-head"><div><p class="eyebrow">Table of contents</p><h2>Follow the trail.</h2></div><p>{len(public)} episodes available free.</p></div><div class="episode-list">{"".join(cards)}</div>{advance_note}</div></section></main><footer class="site-footer">Bloodline: Spirits of the Smokies · Mason Rok</footer><!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{{&quot;token&quot;:&quot;09f1ce1c2fae46a796a951a6a8edd5ee&quot;}}"></script><!-- End Cloudflare Web Analytics --></body></html>'''
     OUTPUT.mkdir(parents=True, exist_ok=True)
-    (OUTPUT / "index.html").write_text(retro["retro_index"](page), encoding="utf-8")
+    path = OUTPUT / "index.html"
+    path.write_text(seo["enhance_page"](retro["retro_index"](page), path.relative_to(ROOT)), encoding="utf-8")
 
 
 def build_sitemap() -> None:
-    """Keep existing released reader URLs and add every generated episode page."""
-    static_urls = [
-        "https://bloodline.rook.works/",
-        "https://bloodline.rook.works/read/",
-        "https://bloodline.rook.works/workshop/",
-        "https://bloodline.rook.works/status/",
-    ]
-    episode_urls = [
-        f"https://bloodline.rook.works/read/garnet-shield/{path.parent.name}/"
-        for path in sorted((OUTPUT / "garnet-shield").glob("episode-*/index.html"), key=lambda p: int(p.parent.name.removeprefix("episode-")))
-    ]
-    static_urls.extend(episode_urls)
-    static_urls.extend([
-        "https://bloodline.rook.works/read/shelton-observatory/voices-at-lovers-leap/",
-        "https://bloodline.rook.works/editorial/",
-    ])
-    xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    xml.extend(f"  <url><loc>{url}</loc></url>" for url in dict.fromkeys(static_urls))
-    xml.append("</urlset>")
-    (ROOT / "sitemap.xml").write_text("\n".join(xml) + "\n", encoding="utf-8")
+    seo["build_sitemap"](ROOT)
 
 
 def main() -> None:
