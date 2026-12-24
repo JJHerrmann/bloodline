@@ -1,0 +1,45 @@
+name: Notify IndexNow after publication
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - index.html
+      - 'read/**/index.html'
+      - status/index.html
+      - workshop/index.html
+      - sitemap.xml
+      - scripts/indexnow.py
+      - .github/workflows/indexnow.yml
+  workflow_dispatch:
+    inputs:
+      initial:
+        description: One-time initial submission (all current public sitemap URLs)
+        type: boolean
+        default: false
+      before:
+        description: Previous main commit SHA, for retrying a changed-page batch
+        type: string
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify deployed public pages and notify IndexNow
+        env:
+          PREVIOUS: ${{ github.event.before || inputs.before }}
+          INITIAL: ${{ inputs.initial }}
+        run: |
+          if [ "$INITIAL" = true ]; then
+            python3 scripts/indexnow.py --initial
+          else
+            python3 scripts/indexnow.py --before "$PREVIOUS"
+          fi

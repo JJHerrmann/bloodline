@@ -8,6 +8,8 @@ from __future__ import annotations
 import html
 import json
 import re
+import subprocess
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -173,6 +175,30 @@ def indexable(path: Path) -> bool:
     return path.is_file() and "noindex" not in read_meta(path.read_text(encoding="utf-8").partition("</head>")[0], "robots").lower()
 
 
+def page_lastmod(root: Path, page: Path) -> str | None:
+    """Use the tracked page's real modification date, not the build date.
+
+    Newly created/edited HTML gets today's date; unchanged files keep the
+    date of their last content-changing commit. Dynamic dashboards omit the
+    optional field because their fetched data has separate update cadences.
+    """
+    relative = page.relative_to(root).as_posix()
+    if relative in {"workshop/index.html", "status/index.html"}:
+        return None
+    def git(*args: str):
+        return subprocess.run(("git", "-C", str(root), *args), capture_output=True, check=False)
+    try:
+        if git("rev-parse", "--show-toplevel").stdout.decode().strip() != str(root.resolve()):
+            return None
+        previous = git("show", "HEAD:" + relative)
+        if previous.returncode or previous.stdout != page.read_bytes():
+            return date.today().isoformat()
+        stamp = git("log", "-1", "--format=%cs", "--", relative).stdout.decode().strip()
+        return date.fromisoformat(stamp).isoformat() if stamp else None
+    except (OSError, ValueError):
+        return None
+
+
 def build_sitemap(root: Path = ROOT) -> None:
     ledger = json.loads((root / "content/publication.json").read_text(encoding="utf-8"))
     series = ledger["series"]["slug"]
@@ -182,9 +208,11 @@ def build_sitemap(root: Path = ROOT) -> None:
     # Existing indexable case pages are already published on the website.
     # The generator only writes explicitly public case files. No draft is built.
     pages.extend(sorted((root / "read/shelton-observatory").glob("*/index.html")))
-    urls = [BASE + route(p.relative_to(root)) for p in pages if indexable(p)]
+    urls = {BASE + route(p.relative_to(root)): page_lastmod(root, p) for p in pages if indexable(p)}
     xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    xml.extend(f"  <url><loc>{html.escape(url)}</loc></url>" for url in dict.fromkeys(urls))
+    for url, modified in urls.items():
+        lastmod = f"<lastmod>{modified}</lastmod>" if modified else ""
+        xml.append(f"  <url><loc>{html.escape(url)}</loc>{lastmod}</url>")
     xml.append("</urlset>")
     (root / "sitemap.xml").write_text("\n".join(xml) + "\n", encoding="utf-8")
 

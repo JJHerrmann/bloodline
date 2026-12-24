@@ -134,6 +134,7 @@ def main() -> None:
     ledger = update_ledger((datetime.now() - timedelta(hours=DROP_HOUR)).date())
     subprocess.run((sys.executable, "scripts/build_public.py"), cwd=ROOT, check=True)
     update_homepage(ledger)
+    builder["build_sitemap"]()
     if opts.no_push:
         return
     git("add", "--", "content/publication.json", "index.html", "read", "sitemap.xml")
