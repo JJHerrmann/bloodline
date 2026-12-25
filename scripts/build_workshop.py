@@ -167,7 +167,7 @@ def main() -> None:
         ]
     publication = json.loads(PUBLICATION.read_text(encoding="utf-8"))
     recent_activity = [
-        {"date": e["published"], "label": f'Episode {e["number"]} entered the free archive: {e["title"]}.', "kind": "Release"}
+        {"date": e["published"], "label": f'Episode {e["number"]} entered the free archive: {e["title"]}' + ("" if e["title"].endswith((".", "?", "!")) else "."), "kind": "Release"}
         for e in publication.get("episodes", [])
         if (e.get("website_public") is True or e.get("status") == "public")
         and re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(e.get("published", "")))

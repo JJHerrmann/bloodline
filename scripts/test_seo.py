@@ -58,6 +58,13 @@ class TestSEO(unittest.TestCase):
         self.assertIn('<span data-nosnippet>Ko-fi</span>', result)
         self.assertEqual(seo.enhance_page(result, "index.html"), result)
 
+    def test_prologue_title_follows_reader_but_keeps_description(self):
+        new = seo.enhance_page(fixture("New Prologue Name | The Garnet Shield | Bloodline"), "read/garnet-shield/episode-0/index.html")
+        p = Head(new)
+        self.assertEqual(p.title, "New Prologue Name (Episode 0) | Bloodline: Spirits of the Smokies")
+        self.assertEqual(p.meta["description"], [seo.STATIC_META[seo.PROLOGUE][1]])
+        self.assertEqual(seo.enhance_page(new, "read/garnet-shield/episode-0/index.html"), new)
+
     def test_future_cases_exact(self):
         for slug, (title, description) in seo.CASE_META.items():
             relative=f"read/shelton-observatory/{slug}/index.html"

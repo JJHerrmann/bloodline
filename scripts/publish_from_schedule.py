@@ -45,6 +45,11 @@ def update_ledger(today: date) -> dict:
         text = (SOURCE / f"Episode {number}.md").read_text(encoding="utf-8")
         free, paid = day(field(text, "scheduled free post")), day(field(text, "scheduled paid post"))
         entry = known.get(number, {"number": number})
+        title = field(text, "title")
+        # Published and advance entries keep their status and dates while
+        # following canonical title edits from the vault.
+        if number in known and title and title != f"Episode {number}":
+            entry["title"] = title
         if free and free <= today:
             if entry.get("website_public"):
                 continue
@@ -55,7 +60,6 @@ def update_ledger(today: date) -> dict:
             status = "advance"
         else:
             continue
-        title = field(text, "title")
         words = builder["markdown_to_html"](text)[2]
         if not title or title == f"Episode {number}" or words < MIN_WORDS:
             raise RuntimeError(f"Episode {number} is due ({status}) but looks unfinished: title {title!r}, {words} words")
@@ -98,6 +102,9 @@ def update_homepage(ledger: dict) -> None:
 
     swap(r'(id="current-number">)[^<]*(<)', roman(current["number"]))
     swap(r'(id="current-title">)[^<]*(<)', html.escape(current["title"]))
+    prologue = next((e for e in public if e["number"] == 0), None)
+    if prologue:
+        swap(r'(<article class="opening"><p class="eyebrow">From the prologue[^<]*</p><h2>)[^<]*(</h2>)', html.escape(prologue["title"]))
     items = "".join(
         f'<li><span>{roman(e["number"])}</span><strong><a href="/read/garnet-shield/episode-{e["number"]}/">'
         f'{html.escape(e["title"])}</a></strong></li>'

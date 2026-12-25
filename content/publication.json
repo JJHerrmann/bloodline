@@ -9,7 +9,7 @@
   "episodes": [
     {
       "number": 0,
-      "title": "Prologue",
+      "title": "Whoso Breaketh an Hedge",
       "status": "public",
       "website_public": true,
       "published": "2026-06-25",
@@ -17,7 +17,7 @@
     },
     {
       "number": 1,
-      "title": "The Call",
+      "title": "A Snare Laid for Me",
       "status": "advance",
       "website_public": true,
       "published": "2026-06-25",
@@ -27,7 +27,7 @@
     },
     {
       "number": 2,
-      "title": "I Will Arise and Go",
+      "title": "The Way Wherein I Walked",
       "status": "public",
       "website_public": true,
       "published": "2026-07-04",
@@ -43,7 +43,7 @@
     },
     {
       "number": 4,
-      "title": "Scared Dogs",
+      "title": "Behold, I Have Foretold You All Things",
       "status": "public",
       "website_public": true,
       "published": "2026-07-30",
@@ -51,7 +51,7 @@
     },
     {
       "number": 5,
-      "title": "The Seeker Is Watched",
+      "title": "He Seeth All His Goings",
       "status": "public",
       "website_public": true,
       "published": "2026-08-05",
@@ -59,7 +59,7 @@
     },
     {
       "number": 6,
-      "title": "The Only Jurisdiction",
+      "title": "The Powers That Be Are Ordained of God",
       "status": "public",
       "website_public": true,
       "published": "2026-08-09",
@@ -67,7 +67,7 @@
     },
     {
       "number": 7,
-      "title": "An Awful Lot of Bodies",
+      "title": "Your Carcases Shall Fall in This Wilderness",
       "status": "public",
       "website_public": true,
       "published": "2026-08-23",
@@ -76,7 +76,7 @@
     },
     {
       "number": 8,
-      "title": "Public Trust",
+      "title": "The Borrower Is Servant to the Lender",
       "status": "public",
       "website_public": true,
       "published": "2026-09-06",
@@ -85,7 +85,7 @@
     },
     {
       "number": 9,
-      "title": "Awake, O Sleeper",
+      "title": "Awake, Thou That Sleepest",
       "status": "public",
       "website_public": true,
       "published": "2026-09-10",
@@ -94,7 +94,7 @@
     },
     {
       "number": 10,
-      "title": "Limited Authorization",
+      "title": "By What Authority Doest Thou These Things?",
       "status": "public",
       "patreon_url": "/masonrok/posts/bloodline-of-ten-165831421",
       "website_public": true,
@@ -103,7 +103,7 @@
     },
     {
       "number": 11,
-      "title": "The Right Questions",
+      "title": "The Price of Wisdom Is Above Rubies",
       "status": "public",
       "patreon_url": "https://www.patreon.com/masonrok/posts/episode-11-right-170111046",
       "website_public": true,
@@ -116,7 +116,7 @@
       "website_public": true,
       "published": "2026-11-05",
       "public_url": "/read/",
-      "title": "Leave It Alone"
+      "title": "Let Us Alone"
     },
     {
       "number": 13,
@@ -124,7 +124,7 @@
       "website_public": true,
       "published": "2026-11-19",
       "public_url": "/read/",
-      "title": "Downhill"
+      "title": "Am I My Brother's Keeper?"
     },
     {
       "number": 14,
@@ -132,11 +132,11 @@
       "website_public": true,
       "published": "2026-12-03",
       "public_url": "/read/",
-      "title": "Look to Me and See"
+      "title": "Avenging Myself with Mine Own Hand"
     },
     {
       "number": 15,
-      "title": "A Second Chance",
+      "title": "Seventy Times Seven",
       "status": "public",
       "website_public": true,
       "published": "2026-12-17",
@@ -144,13 +144,13 @@
     },
     {
       "number": 16,
-      "title": "The Same Bear",
+      "title": "A Bear Out of the Wood",
       "status": "advance",
       "patreon_published": "2026-12-03"
     },
     {
       "number": 17,
-      "title": "Tragedy Like a Wet Cloak",
+      "title": "His Words, Yet Were Drawn Swords",
       "status": "advance",
       "patreon_published": "2026-12-17"
     }

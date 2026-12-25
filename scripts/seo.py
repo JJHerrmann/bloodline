@@ -49,7 +49,7 @@ CASE_ALIASES = {
 
 STATIC_META = {
     "/": (HOME_TITLE, HOME_DESCRIPTION),
-    PROLOGUE: ("Prologue (Episode 0) | Bloodline: Spirits of the Smokies", "Fourteen went into the Smoky Mountains searching for a hidden Welsh druid settlement. Read the free prologue to Mason Rok's Appalachian supernatural thriller."),
+    PROLOGUE: ("Whoso Breaketh an Hedge (Episode 0) | Bloodline: Spirits of the Smokies", "Fourteen went into the Smoky Mountains searching for a hidden Welsh druid settlement. Read the free prologue to Mason Rok's Appalachian supernatural thriller."),
     "/read/": ("Read The Garnet Shield | Bloodline: Spirits of the Smokies", "Read Mason Rok's Appalachian supernatural thriller in order, with free episodes of The Garnet Shield and the Shelton Observatory case-file archive."),
     "/legacy/": ("Bloodline: Spirits of the Smokies | Legacy Homepage", "An archived version of the Bloodline serial's earlier homepage."),
     "/spoilers/": ("Bloodline | Story Bible", "The spoiler-marked Bloodline story bible and character continuity reference."),
@@ -135,7 +135,11 @@ def enhance_page(page: str, relative: Path | str) -> str:
     old_title = re.search(r'<title\b[^>]*>(.*?)</title>', head, re.I | re.S)
     title = html.unescape(old_title[1]) if old_title else ""
     description = read_meta(head, "description")
-    if path in STATIC_META:
+    if path == PROLOGUE:
+        episode_title = title.split(" | ")[0].removesuffix(" (Episode 0)").strip()
+        title = f"{episode_title} (Episode 0) | {SERIES}" if episode_title else STATIC_META[path][0]
+        description = STATIC_META[path][1]
+    elif path in STATIC_META:
         title, description = STATIC_META[path]
     elif path.startswith(CASE_ROOT):
         title, description = case_metadata(path, title, description)
