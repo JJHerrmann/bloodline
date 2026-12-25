@@ -16,7 +16,7 @@
 <script>
 const target=new URL('https://bloodline-arc-audiobook.jaherrmann.workers.dev/listen/');
 const key=new URLSearchParams(location.hash.slice(1)).get('key');
-if(key&&/^[A-Za-z0-9_-]{32,128}$/.test(key))target.hash='key='+encodeURIComponent(key);
+if(key&&/^[A-Za-z0-9_-]{10,128}$/.test(key))target.hash='key='+encodeURIComponent(key);
 document.getElementById('open').href=target.href;
 location.replace(target.href);
 </script>
