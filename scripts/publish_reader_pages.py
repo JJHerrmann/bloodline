@@ -29,7 +29,8 @@ def run(*args: str, check: bool = True) -> subprocess.CompletedProcess[str]:
 def signature() -> tuple[tuple[str, int, int], ...]:
     if not SOURCE.is_dir():
         raise RuntimeError(f"Episode folder is unavailable: {SOURCE}")
-    files = tuple((path.name, path.stat().st_mtime_ns, path.stat().st_size) for path in sorted(SOURCE.glob("Episode *.md")))
+    paths = list(SOURCE.glob("Episode *.md")) + list(SOURCE.glob("DRAFT 2 - Episode 0.md"))
+    files = tuple((path.name, path.stat().st_mtime_ns, path.stat().st_size) for path in sorted(paths))
     return files + (("publication.json", LEDGER.stat().st_mtime_ns, LEDGER.stat().st_size),)
 
 

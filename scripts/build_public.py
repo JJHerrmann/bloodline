@@ -4,6 +4,7 @@ import html
 import json
 import os
 import runpy
+import re
 from datetime import date
 from pathlib import Path
 
@@ -54,12 +55,39 @@ def episode_source(number: int) -> Path:
     return SOURCE / f"Episode {number}.md"
 
 
+def reader_source(entry: dict) -> Path:
+    revision = entry.get("reader_revision", 1)
+    if revision == 1:
+        return episode_source(entry["number"])
+    if entry["number"] == 0 and revision == 2 and entry.get("website_public"):
+        return SOURCE / "DRAFT 2 - Episode 0.md"
+    raise ValueError("Only the explicitly published Episode 0 revision may use a revised source")
+
+
+def reader_body(text: str, revision: int = 1):
+    if revision == 1:
+        return markdown_to_html(text)
+    # Draft 2 is line-authored: every nonempty source line is a paragraph.
+    # Preserve words, Greek/Latin inscriptions, punctuation and inline emphasis.
+    clean = helpers["strip_obsidian_artifacts"](text)
+    clean = re.sub(r"<!--.*?-->|%%.*?%%", "", clean, flags=re.S)
+    lines = [line.strip() for line in clean.splitlines() if line.strip()]
+    blocks = []
+    for line in lines:
+        if line == "---":
+            blocks.append('<hr class="my-10 border-neutral-800">')
+        else:
+            blocks.append(f'<p>{helpers["render_inline"](line)}</p>')
+    plain = " ".join(helpers["normalize_plain_text"](line) for line in lines if line != "---")
+    return "\n".join(blocks), lines[0] if lines else "", len(plain.split()), plain, 1 + lines.count("---")
+
+
 def build_episode(entry: dict, previous: dict | None, following: dict | None, series: dict) -> None:
-    source = episode_source(entry["number"])
+    source = reader_source(entry)
     if not source.exists():
         raise FileNotFoundError(source)
     source_text = source.read_text(encoding="utf-8")
-    body, excerpt, words, _, _ = markdown_to_html(source_text)
+    body, excerpt, words, _, _ = reader_body(source_text, entry.get("reader_revision", 1))
     minutes = estimate_read_minutes(words)
     slug = f'episode-{entry["number"]}'
     destination = OUTPUT / series["slug"] / slug
@@ -74,7 +102,9 @@ def build_episode(entry: dict, previous: dict | None, following: dict | None, se
     canonical = f'https://bloodline.rook.works/read/{series["slug"]}/{slug}/'
     title = f'{entry["title"]} | {series["title"]} | Bloodline'
     description = frontmatter_value(source_text, "logline") or excerpt[:155]
-    page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)}</title><meta name="description" content="{html.escape(description, quote=True)}"><link rel="canonical" href="{canonical}">{social_head(canonical, title, description)}<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/assets/reader.css"><link rel="stylesheet" href="/assets/catalog.css"><meta name="theme-color" content="#171312"></head><body>{nav("Read")}<main><header class="episode-header"><p class="eyebrow">{html.escape(series["label"])} · Episode {entry["number"]}</p><h1>{html.escape(entry["title"])}</h1><div class="episode-meta-line"><span>{entry["published"]}</span><span>{words:,} words</span><span>About {minutes} minutes</span></div></header><div class="reading-tools" aria-label="Reading controls"><button type="button" data-size-down aria-label="Decrease text size">A−</button><button type="button" data-size-up aria-label="Increase text size">A+</button><button type="button" data-theme>Light / dark</button></div><article class="episode-copy">{body}</article>{episode_nav if prologue_has_next else ''}<aside class="support"><p class="eyebrow">Keep walking</p><h2>Read two weeks ahead.</h2><p>The public trail continues here. Members of The Hallowed can follow the story two weeks ahead on Patreon.</p><div class="support-actions"><a class="button" href="https://www.patreon.com/checkout/masonrok?rid=28657016">Read ahead on Patreon</a><a class="button secondary" href="{KOFI_URL}">Support on Ko-fi</a></div><p class="support-alt">Prefer a one-time contribution? Ko-fi supports the work without a membership.</p></aside>{episode_nav if not prologue_has_next else ''}</main><footer class="site-footer">Bloodline: Spirits of the Smokies · Mason Rok</footer><script src="/assets/reader.js"></script><!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{{&quot;token&quot;:&quot;09f1ce1c2fae46a796a951a6a8edd5ee&quot;}}"></script><!-- End Cloudflare Web Analytics --></body></html>'''
+    edition_meta = f'<span>Draft 2 · Revised {html.escape(entry["reader_revision_date"])}</span>' if entry.get("reader_revision") == 2 else ""
+    edition_switch = '<a class="edition-switch" href="/read/garnet-shield/episode-0/draft-1/">Show Draft 1</a>' if entry.get("reader_revision") == 2 else ""
+    page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)}</title><meta name="description" content="{html.escape(description, quote=True)}"><link rel="canonical" href="{canonical}">{social_head(canonical, title, description)}<link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/assets/reader.css"><link rel="stylesheet" href="/assets/catalog.css"><meta name="theme-color" content="#171312"></head><body>{nav("Read")}<main><header class="episode-header"><p class="eyebrow">{html.escape(series["label"])} · Episode {entry["number"]}</p><h1>{html.escape(entry["title"])}</h1><div class="episode-meta-line">{edition_meta}<span>{"Originally published " if edition_meta else ""}{entry["published"]}</span><span>{words:,} words</span><span>About {minutes} minutes</span></div></header><div class="reading-tools" aria-label="Reading controls"><button type="button" data-size-down aria-label="Decrease text size">A−</button><button type="button" data-size-up aria-label="Increase text size">A+</button><button type="button" data-theme>Light / dark</button>{edition_switch}</div><article class="episode-copy">{body}</article>{episode_nav if prologue_has_next else ''}<aside class="support"><p class="eyebrow">Keep walking</p><h2>Read two weeks ahead.</h2><p>The public trail continues here. Members of The Hallowed can follow the story two weeks ahead on Patreon.</p><div class="support-actions"><a class="button" href="https://www.patreon.com/checkout/masonrok?rid=28657016">Read ahead on Patreon</a><a class="button secondary" href="{KOFI_URL}">Support on Ko-fi</a></div><p class="support-alt">Prefer a one-time contribution? Ko-fi supports the work without a membership.</p></aside>{episode_nav if not prologue_has_next else ''}</main><footer class="site-footer">Bloodline: Spirits of the Smokies · Mason Rok</footer><script src="/assets/reader.js"></script><!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{{&quot;token&quot;:&quot;09f1ce1c2fae46a796a951a6a8edd5ee&quot;}}"></script><!-- End Cloudflare Web Analytics --></body></html>'''
     path = destination / "index.html"
     path.write_text(seo["enhance_page"](retro["chrome"](page, "episode", "read"), path.relative_to(ROOT)), encoding="utf-8")
 
@@ -82,9 +112,9 @@ def build_episode(entry: dict, previous: dict | None, following: dict | None, se
 def build_index(public: list[dict], advance: list[dict], series: dict) -> None:
     cards = []
     for entry in public:
-        source = episode_source(entry["number"])
+        source = reader_source(entry)
         source_text = source.read_text(encoding="utf-8")
-        _, excerpt, words, _, _ = markdown_to_html(source_text)
+        _, excerpt, words, _, _ = reader_body(source_text, entry.get("reader_revision", 1))
         stinger = frontmatter_value(source_text, "logline") or excerpt[:190]
         cards.append(f'''<a class="episode-card" href="./{series["slug"]}/episode-{entry["number"]}/"><span class="episode-number">Episode {entry["number"]}</span><span class="episode-copyline"><h3>{html.escape(entry["title"])}</h3><p>{html.escape(stinger)}</p></span><span class="episode-meta">{estimate_read_minutes(words)} min · {entry["published"]}</span></a>''')
     advance_note = ""

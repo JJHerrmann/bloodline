@@ -107,3 +107,5 @@
 .retro-home .opening .opening-date{color:var(--retro-muted);font:.88rem/1.45 Arial,Helvetica,sans-serif;margin-top:.2rem}
 .retro-home #current-link small{display:block;font-weight:normal;color:var(--retro-muted);margin-top:.25rem}
 .retro-home .home-side .bulletin{border-bottom:1px solid var(--retro-rule);padding-bottom:.6rem;margin-bottom:.65rem}
+
+.retro .reading-tools .edition-switch{align-self:center;margin-left:.4rem;font-size:.88rem;font-weight:bold;text-decoration:underline}
