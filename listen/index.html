@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>The Garnet Shield — Private Audiobook</title>
+<meta name="description" content="Private advance-reader audiobook invitation.">
+<style>body{background:#181517;color:#fff5e6;font:1.3rem/1.5 system-ui,sans-serif;max-width:35rem;padding:1.25rem;margin:3rem auto}a{color:#f0cbbc}h1{font-family:Georgia,serif}</style>
+</head>
+<body>
+<h1>The Garnet Shield</h1>
+<p>Opening the private audiobook…</p>
+<p><a id="open" href="https://bloodline-arc-audiobook.jaherrmann.workers.dev/listen/">Open the audiobook</a></p>
+<script>
+const target=new URL('https://bloodline-arc-audiobook.jaherrmann.workers.dev/listen/');
+const key=new URLSearchParams(location.hash.slice(1)).get('key');
+if(key&&/^[A-Za-z0-9_-]{32,128}$/.test(key))target.hash='key='+encodeURIComponent(key);
+document.getElementById('open').href=target.href;
+location.replace(target.href);
+</script>
+</body>
+</html>
