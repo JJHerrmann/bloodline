@@ -2,7 +2,7 @@
   "siteTitle": "The Workshop",
   "intro": "A live-ish look at how Bloodline is made: the pages, the pacing, and the strange amount of trouble Judah Sands has caused along the way.",
   "updatedLabel": "Updated when the production ledger is rebuilt",
-  "generatedAt": "2026-12-23T21:20:07Z",
+  "generatedAt": "2026-12-26T00:20:30Z",
   "books": [
     {
       "id": "garnet-shield",
@@ -275,7 +275,7 @@
         {
           "number": 29,
           "title": "Episode 29",
-          "words": 336,
+          "words": 1447,
           "url": null,
           "published": false,
           "started": true,
@@ -664,7 +664,7 @@
         {
           "number": 29,
           "title": "Episode 29",
-          "words": 336,
+          "words": 1447,
           "url": null,
           "published": false,
           "started": true,
@@ -959,7 +959,7 @@
           "stage": "draft"
         }
       ],
-      "wordCount": 70507
+      "wordCount": 71618
     }
   ],
   "nextDrops": [
