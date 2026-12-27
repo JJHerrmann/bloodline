@@ -5,7 +5,6 @@ import re
 LINKS = (
     ("home", "/", "Home"), ("read", "/read/", "Episode index"),
     ("observatory", "/read/#observatory", "Observatory"),
-    ("status", "/status/", "Status"), ("workshop", "/workshop/", "Workshop"),
     ("tumblr", "https://www.tumblr.com/bloodlinespirits", "Tumblr"),
 )
 SEAL = '<span class="retro-seal" aria-hidden="true"></span>'
