@@ -2,7 +2,7 @@
   "siteTitle": "The Workshop",
   "intro": "A live-ish look at how Bloodline is made: the pages, the pacing, and the strange amount of trouble Judah Sands has caused along the way.",
   "updatedLabel": "Updated when the production ledger is rebuilt",
-  "generatedAt": "2026-12-26T21:20:20Z",
+  "generatedAt": "2026-12-27T22:20:03Z",
   "books": [
     {
       "id": "garnet-shield",
@@ -159,8 +159,8 @@
           "number": 16,
           "title": "Episode 16",
           "words": 1813,
-          "url": null,
-          "published": false,
+          "url": "/read/garnet-shield/episode-16/",
+          "published": true,
           "started": true,
           "stage": "draft"
         },
@@ -557,8 +557,8 @@
           "number": 16,
           "title": "Episode 16",
           "words": 1813,
-          "url": null,
-          "published": false,
+          "url": "/read/garnet-shield/episode-16/",
+          "published": true,
           "started": true,
           "stage": "draft"
         },
@@ -973,7 +973,7 @@
   ],
   "nextDrops": [
     {
-      "date": "2026-12-31",
+      "date": "2026-12-27",
       "label": "Episode 16 \u00b7 Public release",
       "public": true
     },
@@ -1011,6 +1011,11 @@
   },
   "activity": [
     {
+      "date": "2026-12-27",
+      "label": "Episode 16 entered the free archive: A Bear Out of the Wood.",
+      "kind": "Release"
+    },
+    {
       "date": "2026-12-17",
       "label": "Episode 15 entered the free archive: Seventy Times Seven.",
       "kind": "Release"
@@ -1018,11 +1023,6 @@
     {
       "date": "2026-12-03",
       "label": "Episode 14 entered the free archive: Avenging Myself with Mine Own Hand.",
-      "kind": "Release"
-    },
-    {
-      "date": "2026-11-19",
-      "label": "Episode 13 entered the free archive: Am I My Brother's Keeper?",
       "kind": "Release"
     },
     {
@@ -1750,6 +1750,47 @@
             "label": "Dark comedy",
             "color": "#5cae9d",
             "value": 30
+          }
+        ]
+      },
+      {
+        "number": 16,
+        "genre": [
+          {
+            "key": "mystery",
+            "label": "Mystery",
+            "color": "#7f9de2",
+            "value": 45
+          },
+          {
+            "key": "horror",
+            "label": "Supernatural horror",
+            "color": "#aa554f",
+            "value": 15
+          },
+          {
+            "key": "family",
+            "label": "Family drama",
+            "color": "#d4a469",
+            "value": 30
+          },
+          {
+            "key": "action",
+            "label": "Action",
+            "color": "#c96b4e",
+            "value": 0
+          },
+          {
+            "key": "mythic",
+            "label": "Folk & mythic lore",
+            "color": "#9274b2",
+            "value": 0
+          },
+          {
+            "key": "comedy",
+            "label": "Dark comedy",
+            "color": "#5cae9d",
+            "value": 10
           }
         ]
       }
