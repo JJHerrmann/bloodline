@@ -147,8 +147,11 @@
     {
       "number": 16,
       "title": "A Bear Out of the Wood",
-      "status": "advance",
-      "patreon_published": "2026-12-03"
+      "status": "public",
+      "website_public": true,
+      "published": "2026-12-27",
+      "public_url": "/read/",
+      "patreon_url": "/masonrok/posts/bloodline-of-165890598"
     },
     {
       "number": 17,
