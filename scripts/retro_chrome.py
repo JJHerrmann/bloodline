@@ -5,7 +5,7 @@ import re
 LINKS = (
     ("home", "/", "Home"), ("read", "/read/", "Episode index"),
     ("observatory", "/read/#observatory", "Observatory"),
-    ("tumblr", "https://www.tumblr.com/bloodlinespirits", "Tumblr"),
+    ("tumblr", "https://bloodlinespirits.tumblr.com/", "Tumblr"),
 )
 SEAL = '<span class="retro-seal" aria-hidden="true"></span>'
 OBS_SEAL = '<span class="retro-seal observatory-seal" aria-hidden="true"></span>'

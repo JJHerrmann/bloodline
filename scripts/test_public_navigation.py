@@ -10,6 +10,9 @@ class PublicNavigationTest(unittest.TestCase):
     def test_generator_navigation(self):
         self.assertEqual([label for _, _, label in retro_chrome.LINKS], ["Home", "Episode index", "Observatory", "Tumblr"])
 
+    def test_tumblr_target(self):
+        self.assertIn(("tumblr", "https://bloodlinespirits.tumblr.com/", "Tumblr"), retro_chrome.LINKS)
+
     def test_existing_headers_and_footers(self):
         pages = 0
         for f in ROOT.rglob("*.html"):
@@ -20,6 +23,7 @@ class PublicNavigationTest(unittest.TestCase):
             pages += 1
             with self.subTest(path=str(f.relative_to(ROOT))):
                 self.assertNotRegex(nav[0], r'href="/(?:status|workshop)/"')
+                self.assertIn('href="https://bloodlinespirits.tumblr.com/"', nav[0])
                 for footer in re.findall(r'<footer class="footer shell">.*?</footer>', text, re.S):
                     self.assertNotRegex(footer, r'href="/(?:status|workshop)/"')
         self.assertGreaterEqual(pages, 22)
