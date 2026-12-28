@@ -45,6 +45,7 @@ CASE_SAMPLER = "/read/shelton-observatory/voices-at-lovers-leap/"
 PATREON = "https://www.patreon.com/c/masonrok"
 
 CASE_LEDGER = Path(__file__).resolve().parent.parent / "content" / "supplements.json"
+PREVIEW_LEDGER = CASE_LEDGER.with_name("observatory-previews.json")
 PATREON_POST_RE = re.compile(r"https://www\.patreon\.com/masonrok/posts/[a-zA-Z0-9-]+(?:/)?$")
 
 
@@ -66,6 +67,7 @@ def observatory_case_rows(ledger=None):
         ledger = json.loads(CASE_LEDGER.read_text(encoding="utf-8"))["caseFiles"]
     paid = {e["caseId"]: e for e in ledger if e.get("status") == "patreon-exclusive"
             and e.get("published") and PATREON_POST_RE.fullmatch(e.get("url") or "")}
+    previews = {e["caseId"]: e["slug"] for e in json.loads(PREVIEW_LEDGER.read_text(encoding="utf-8"))["previews"]} if PREVIEW_LEDGER.is_file() else {}
     cards = []
     for code, title, tag, hook, href, label in cases:
         if code in paid:
@@ -73,9 +75,13 @@ def observatory_case_rows(ledger=None):
         cards.append((code, title, tag, hook, href, label))
     for code, entry in paid.items():
         cards.append((code, entry["title"], "Patreon-exclusive", "A case file from the Shelton Observatory archive.", entry["url"], "Read the case file on Patreon →"))
+    def links(code, tag, href, label):
+        preview = previews.get(code)
+        prefix = f'<a href="/read/shelton-observatory/{preview}/">Read the free preview</a> · ' if tag == "Patreon-exclusive" and preview and re.fullmatch(r"[a-z0-9-]+", preview) else ""
+        return prefix + (f'<a href="{html.escape(href, quote=True)}">{html.escape(label)}</a>' if href else "")
     return "".join(
         f'<li><div class="retro-case-meta"><span>{html.escape(code)}</span><span class="retro-tag">{html.escape(tag)}</span></div><h3>{html.escape(title)}</h3><p>{html.escape(hook)}</p>'
-        + (f'<a href="{html.escape(href, quote=True)}">{html.escape(label)}</a>' if href else '') + '</li>'
+        + links(code, tag, href, label) + '</li>'
         for code, title, tag, hook, href, label in cards
     )
 

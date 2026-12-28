@@ -96,6 +96,9 @@ def meta(head: str, kind: str, key: str, value: str) -> str:
 def case_metadata(path: str, original_title: str, original_description: str) -> tuple[str, str]:
     slug = path.removeprefix(CASE_ROOT).strip("/")
     case_name = original_title.split(" | ")[0]
+    # Explicitly published previews must never be advertised as full, free files.
+    if case_name.endswith(" (Preview)"):
+        return f"{case_name} | Shelton Observatory Case File", original_description
     for candidate in (slug, re.sub(r"[^a-z0-9]+", "-", case_name.lower()).strip("-")):
         candidate = CASE_ALIASES.get(candidate, candidate)
         if candidate in CASE_META:
