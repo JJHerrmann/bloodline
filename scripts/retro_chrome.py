@@ -1,6 +1,8 @@
 """Shared public reader masthead, navigation and theme assets."""
 import html
+import json
 import re
+from pathlib import Path
 
 LINKS = (
     ("home", "/", "Home"), ("read", "/read/", "Episode index"),
@@ -42,15 +44,12 @@ def chrome(page, kind, active):
 CASE_SAMPLER = "/read/shelton-observatory/voices-at-lovers-leap/"
 PATREON = "https://www.patreon.com/c/masonrok"
 
-def retro_index(page):
-    # Pull only published reader cards from the existing ledger-built index.
-    pattern = re.compile(r'<a class="episode-card" href="([^"]+)"><span class="episode-number">(Episode \d+)</span><span class="episode-copyline"><h3>(.*?)</h3>.*?</a>', re.S)
-    episodes = pattern.findall(page)
-    if not episodes:
-        raise ValueError("Episode index is missing its public catalog")
-    rows = "".join(f'<li><a href="{url}"><span>{number}</span><span>{title}</span></a></li>' for url, number, title in episodes)
-    # This catalog is teaser copy only. No supplemental manuscripts are read,
-    # and no unpublished file is advertised as available to buy.
+CASE_LEDGER = Path(__file__).resolve().parent.parent / "content" / "supplements.json"
+PATREON_POST_RE = re.compile(r"https://www\.patreon\.com/masonrok/posts/[a-zA-Z0-9-]+(?:/)?$")
+
+
+def observatory_case_rows(ledger=None):
+    # Only approved marketing teasers are rendered; no case-file manuscript is read.
     cases = (
         ("SO-18-LL-04", "The Voices at Lover’s Leap", "Free · full case",
          "He heard his dead girlfriend calling from the overlook. Then he went back.",
@@ -59,15 +58,35 @@ def retro_index(page):
          "On paper, he was 36. He put his age closer to 50.",
          PATREON, "Visit Mason Rok on Patreon"),
         ("SO-A-86-GW-06", "The Walking Prison", "Forthcoming · preview",
-         "The regiment is still drafting.", "", ""),
+         "In 1886, a Shelton Laurel survivor confronts Colonel James Keith on the ridge above the mass grave.", "", ""),
         ("SO-25-MI-05", "Mysterious Instance", "Preview only",
          "The Max Patch buoy read 97.41 inHg. One second later: NULL.", "", ""),
     )
-    case_rows = "".join(
-        f'<li><div class="retro-case-meta"><span>{code}</span><span class="retro-tag">{tag}</span></div><h3>{title}</h3><p>{hook}</p>'
-        + (f'<a href="{href}">{label}</a>' if href else '') + '</li>'
-        for code, title, tag, hook, href, label in cases
+    if ledger is None:
+        ledger = json.loads(CASE_LEDGER.read_text(encoding="utf-8"))["caseFiles"]
+    paid = {e["caseId"]: e for e in ledger if e.get("status") == "patreon-exclusive"
+            and e.get("published") and PATREON_POST_RE.fullmatch(e.get("url") or "")}
+    cards = []
+    for code, title, tag, hook, href, label in cases:
+        if code in paid:
+            tag, href, label = "Patreon-exclusive", paid.pop(code)["url"], "Read the case file on Patreon →"
+        cards.append((code, title, tag, hook, href, label))
+    for code, entry in paid.items():
+        cards.append((code, entry["title"], "Patreon-exclusive", "A case file from the Shelton Observatory archive.", entry["url"], "Read the case file on Patreon →"))
+    return "".join(
+        f'<li><div class="retro-case-meta"><span>{html.escape(code)}</span><span class="retro-tag">{html.escape(tag)}</span></div><h3>{html.escape(title)}</h3><p>{html.escape(hook)}</p>'
+        + (f'<a href="{html.escape(href, quote=True)}">{html.escape(label)}</a>' if href else '') + '</li>'
+        for code, title, tag, hook, href, label in cards
     )
+
+def retro_index(page):
+    # Pull only published reader cards from the existing ledger-built index.
+    pattern = re.compile(r'<a class="episode-card" href="([^"]+)"><span class="episode-number">(Episode \d+)</span><span class="episode-copyline"><h3>(.*?)</h3>.*?</a>', re.S)
+    episodes = pattern.findall(page)
+    if not episodes:
+        raise ValueError("Episode index is missing its public catalog")
+    rows = "".join(f'<li><a href="{url}"><span>{number}</span><span>{title}</span></a></li>' for url, number, title in episodes)
+    case_rows = observatory_case_rows()
     found_advance = re.search(r'<aside class="advance">.*?</aside>', page, re.S)
     advance = found_advance[0] if found_advance else ""
     main = f'''<main class="index-page">

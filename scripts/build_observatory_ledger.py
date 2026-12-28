@@ -4,7 +4,7 @@
 Scans the private vault for supplemental case files and emits
 content/supplements.json: the public production-ledger's list of Shelton
 Observatory markers (case id, title, slug, published date, word count,
-and a URL when a reader page exists). No manuscript prose is exported.
+and a URL for either a public reader page or a published Patreon case). No manuscript prose is exported.
 """
 from __future__ import annotations
 
@@ -19,10 +19,13 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 OUTPUT = ROOT / "content" / "supplements.json"
 DEFAULT_VAULT_DIR = ROOT.parent / "Shelton Observatory" / "Writing"
+if not DEFAULT_VAULT_DIR.is_dir():
+    DEFAULT_VAULT_DIR = Path.home() / "Documents/Runagarthur/Author/Mason Rok/Bloodline/Shelton Observatory/Writing"
 SOURCE_DIR = Path(os.environ.get("BLOODLINE_OBSERVATORY_SOURCE_DIR", str(DEFAULT_VAULT_DIR)))
 READ_DIR = ROOT / "read" / "shelton-observatory"
 
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+PATREON_POST_RE = re.compile(r"https://www\.patreon\.com/masonrok/posts/[a-zA-Z0-9-]+(?:/)?$")
 
 
 def frontmatter_and_body(path: Path) -> tuple[dict, str]:
@@ -55,11 +58,18 @@ def case_file_entry(path: Path) -> dict | None:
         return None
 
     reader_page = READ_DIR / slug / "index.html"
-    if reader_page.is_file():
+    patreon_url = meta.get("Patreon - Link") or meta.get("patreon_link")
+    valid_patreon = isinstance(patreon_url, str) and PATREON_POST_RE.fullmatch(patreon_url)
+    if status == "patreon-exclusive":
+        if not (valid_patreon and isinstance(published, str) and DATE_RE.fullmatch(published)):
+            return None
+        url = patreon_url
+    elif status == "public" and reader_page.is_file():
         url = f"/read/shelton-observatory/{slug}/"
+    elif status == "public" and valid_patreon:
+        url = patreon_url
     else:
-        patreon_url = meta.get("Patreon - Link") or meta.get("patreon_link")
-        url = patreon_url if (status == "public" and patreon_url) else None
+        return None
 
     return {
         "caseId": case_id,
@@ -74,16 +84,17 @@ def case_file_entry(path: Path) -> dict | None:
 
 def main() -> None:
     entries: list[dict] = []
-    if SOURCE_DIR.is_dir():
-        for path in sorted(SOURCE_DIR.glob("*.md")):
-            entry = case_file_entry(path)
-            if entry:
-                entries.append(entry)
+    if not SOURCE_DIR.is_dir():
+        raise SystemExit(f"Observatory source directory is unavailable: {SOURCE_DIR}")
+    for path in sorted(SOURCE_DIR.glob("*.md")):
+        entry = case_file_entry(path)
+        if entry:
+            entries.append(entry)
     entries.sort(key=lambda item: item["published"] or "9999-99-99")
 
     payload = {
         "generatedAt": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "caseFiles": [entry for entry in entries if entry["status"] == "public"],
+        "caseFiles": entries,
     }
 
     if OUTPUT.is_file():

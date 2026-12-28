@@ -21,8 +21,9 @@ function observatoryItems(caseFiles) {
   return caseFiles
     .filter(caseFile => caseFile.published)
     .map(caseFile => {
-      const label = `Shelton Observatory: ${caseFile.title}, filed ${date(caseFile.published)}`;
-      const content = '<span class="observatory-mark" aria-hidden="true">&#9670;</span><small>Observatory</small>';
+      const access = caseFile.status === 'patreon-exclusive' ? ' · Patreon-exclusive' : '';
+      const label = `Shelton Observatory: ${caseFile.title}, filed ${date(caseFile.published)}${access}`;
+      const content = `<span class="observatory-mark" aria-hidden="true">&#9670;</span><small>${caseFile.status === 'patreon-exclusive' ? 'SO · Patreon' : 'Observatory'}</small>`;
       const html = caseFile.url
         ? `<a class="episode observatory" href="${caseFile.url}" aria-label="${label}" title="${label}">${content}</a>`
         : `<div class="episode observatory" aria-label="${label}" title="${label}">${content}</div>`;

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-28T09:23:31Z",
+  "generatedAt": "2026-12-28T09:25:51Z",
   "caseFiles": [
     {
       "caseId": "SO-18-LL-04",
@@ -7,7 +7,7 @@
       "slug": "voices-at-lovers-leap",
       "status": "public",
       "published": "2026-09-01",
-      "words": 2467,
+      "words": 2490,
       "url": "/read/shelton-observatory/voices-at-lovers-leap/"
     },
     {
@@ -16,8 +16,26 @@
       "slug": "void-deer",
       "status": "public",
       "published": "2026-09-08",
-      "words": 1904,
+      "words": 1927,
       "url": "/read/shelton-observatory/void-deer/"
+    },
+    {
+      "caseId": "SO-25-MI-05",
+      "title": "Mysterious Instance",
+      "slug": "barometric-disturbance",
+      "status": "patreon-exclusive",
+      "published": "2026-12-28",
+      "words": 1445,
+      "url": "https://www.patreon.com/masonrok/posts/mysterious-case-179593331"
+    },
+    {
+      "caseId": "SO-A-86-GW-06",
+      "title": "The Walking Prison",
+      "slug": "walking-prison",
+      "status": "patreon-exclusive",
+      "published": "2026-12-28",
+      "words": 1465,
+      "url": "https://www.patreon.com/masonrok/posts/walking-prison-179593282"
     }
   ]
 }
