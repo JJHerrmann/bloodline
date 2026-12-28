@@ -71,13 +71,13 @@ def observatory_case_rows(ledger=None):
     cards = []
     for code, title, tag, hook, href, label in cases:
         if code in paid:
-            tag, href, label = "Patreon-exclusive", paid.pop(code)["url"], "Read the case file on Patreon →"
+            tag, href, label = ("Preview" if code in previews else "Patreon-exclusive"), paid.pop(code)["url"], "Read the case file on Patreon →"
         cards.append((code, title, tag, hook, href, label))
     for code, entry in paid.items():
-        cards.append((code, entry["title"], "Patreon-exclusive", "A case file from the Shelton Observatory archive.", entry["url"], "Read the case file on Patreon →"))
+        cards.append((code, entry["title"], "Preview" if code in previews else "Patreon-exclusive", "A case file from the Shelton Observatory archive.", entry["url"], "Read the case file on Patreon →"))
     def links(code, tag, href, label):
         preview = previews.get(code)
-        prefix = f'<a href="/read/shelton-observatory/{preview}/">Read the free preview</a> · ' if tag == "Patreon-exclusive" and preview and re.fullmatch(r"[a-z0-9-]+", preview) else ""
+        prefix = f'<a href="/read/shelton-observatory/{preview}/">Read the free preview</a> · ' if tag == "Preview" and preview and re.fullmatch(r"[a-z0-9-]+", preview) else ""
         return prefix + (f'<a href="{html.escape(href, quote=True)}">{html.escape(label)}</a>' if href else "")
     return "".join(
         f'<li><div class="retro-case-meta"><span>{html.escape(code)}</span><span class="retro-tag">{html.escape(tag)}</span></div><h3>{html.escape(title)}</h3><p>{html.escape(hook)}</p>'

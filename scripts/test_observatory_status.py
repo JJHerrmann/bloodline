@@ -40,8 +40,9 @@ SECRET MANUSCRIPT TEXT MUST NOT BE EXPORTED
         for e in entries:
             if e['status'] == 'patreon-exclusive':
                 self.assertIn(e['url'], result)
-        self.assertEqual(result.count('Patreon-exclusive'), sum(e['status'] == 'patreon-exclusive' for e in entries))
-        self.assertGreaterEqual(result.count('Patreon-exclusive'), 2)
+        previews = {e["caseId"] for e in json.loads(retro_chrome.PREVIEW_LEDGER.read_text())["previews"]}
+        self.assertEqual(result.count('class="retro-tag">Preview</span>'), sum(e['status'] == 'patreon-exclusive' and e['caseId'] in previews for e in entries))
+        self.assertGreaterEqual(result.count('class="retro-tag">Preview</span>'), 2)
         self.assertNotIn('Forthcoming · preview', result)
         self.assertNotIn('Preview only', result)
         self.assertIn(retro_chrome.CASE_SAMPLER, result)
