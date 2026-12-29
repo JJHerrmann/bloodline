@@ -2,7 +2,7 @@
   "siteTitle": "The Workshop",
   "intro": "A live-ish look at how Bloodline is made: the pages, the pacing, and the strange amount of trouble Judah Sands has caused along the way.",
   "updatedLabel": "Updated when the production ledger is rebuilt",
-  "generatedAt": "2026-12-29T12:20:07Z",
+  "generatedAt": "2026-12-29T13:20:22Z",
   "books": [
     {
       "id": "garnet-shield",
@@ -261,7 +261,7 @@
           "url": null,
           "published": false,
           "started": true,
-          "stage": "partial"
+          "stage": "draft"
         },
         {
           "number": 29,
@@ -659,7 +659,7 @@
           "url": null,
           "published": false,
           "started": true,
-          "stage": "partial"
+          "stage": "draft"
         },
         {
           "number": 28,
@@ -1046,37 +1046,37 @@
         "key": "mystery",
         "label": "Mystery",
         "color": "#7f9de2",
-        "value": 1421130
+        "value": 1495260
       },
       {
         "key": "horror",
         "label": "Supernatural horror",
         "color": "#aa554f",
-        "value": 508530
+        "value": 572070
       },
       {
         "key": "family",
         "label": "Family drama",
         "color": "#d4a469",
-        "value": 1071590
+        "value": 1092770
       },
       {
         "key": "action",
         "label": "Action",
         "color": "#c96b4e",
-        "value": 393190
+        "value": 403780
       },
       {
         "key": "mythic",
         "label": "Folk & mythic lore",
         "color": "#9274b2",
-        "value": 601920
+        "value": 633690
       },
       {
         "key": "comedy",
         "label": "Dark comedy",
         "color": "#5cae9d",
-        "value": 937840
+        "value": 948430
       }
     ],
     "mood": [
@@ -1084,25 +1084,25 @@
         "key": "dread",
         "label": "Dread",
         "color": "#7c8799",
-        "value": 1026055
+        "value": 1121365
       },
       {
         "key": "tense",
         "label": "Tense",
         "color": "#d1bd58",
-        "value": 1323760
+        "value": 1397890
       },
       {
         "key": "wry",
         "label": "Wry",
         "color": "#65b9c5",
-        "value": 1672855
+        "value": 1694035
       },
       {
         "key": "tender",
         "label": "Tender",
         "color": "#d68da5",
-        "value": 911530
+        "value": 932710
       }
     ],
     "episodes": [
@@ -1804,6 +1804,6 @@
         ]
       }
     ],
-    "scoredCount": 27
+    "scoredCount": 28
   }
 }
