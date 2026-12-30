@@ -2,7 +2,7 @@
   "siteTitle": "The Workshop",
   "intro": "A live-ish look at how Bloodline is made: the pages, the pacing, and the strange amount of trouble Judah Sands has caused along the way.",
   "updatedLabel": "Updated when the production ledger is rebuilt",
-  "generatedAt": "2026-12-30T19:20:31Z",
+  "generatedAt": "2026-12-30T21:20:01Z",
   "books": [
     {
       "id": "garnet-shield",
@@ -14,7 +14,7 @@
         {
           "number": 0,
           "title": "Episode 0",
-          "words": 2277,
+          "words": 3008,
           "url": "/read/garnet-shield/episode-0/",
           "published": true,
           "started": true,
@@ -243,7 +243,7 @@
           "url": null,
           "published": false,
           "started": true,
-          "stage": "partial"
+          "stage": "draft"
         },
         {
           "number": 26,
@@ -252,7 +252,7 @@
           "url": null,
           "published": false,
           "started": true,
-          "stage": "partial"
+          "stage": "draft"
         },
         {
           "number": 27,
@@ -270,7 +270,7 @@
           "url": null,
           "published": false,
           "started": true,
-          "stage": "partial"
+          "stage": "draft"
         },
         {
           "number": 30,
@@ -279,7 +279,7 @@
           "url": null,
           "published": false,
           "started": true,
-          "stage": "partial"
+          "stage": "draft"
         },
         {
           "number": 31,
@@ -288,7 +288,7 @@
           "url": null,
           "published": false,
           "started": true,
-          "stage": "partial"
+          "stage": "draft"
         },
         {
           "number": 32,
@@ -297,7 +297,7 @@
           "url": null,
           "published": false,
           "started": true,
-          "stage": "partial"
+          "stage": "draft"
         },
         {
           "number": 33,
@@ -333,7 +333,7 @@
           "url": null,
           "published": false,
           "started": true,
-          "stage": "partial"
+          "stage": "draft"
         },
         {
           "number": 43,
@@ -351,7 +351,7 @@
           "url": null,
           "published": false,
           "started": true,
-          "stage": "partial"
+          "stage": "draft"
         },
         {
           "number": 57,
@@ -360,7 +360,7 @@
           "url": null,
           "published": false,
           "started": true,
-          "stage": "partial"
+          "stage": "draft"
         },
         {
           "number": 58,
@@ -369,7 +369,7 @@
           "url": null,
           "published": false,
           "started": true,
-          "stage": "partial"
+          "stage": "draft"
         },
         {
           "number": 59,
@@ -378,7 +378,7 @@
           "url": null,
           "published": false,
           "started": true,
-          "stage": "partial"
+          "stage": "draft"
         },
         {
           "number": 60,
@@ -421,7 +421,7 @@
         {
           "number": 0,
           "title": "Episode 0",
-          "words": 2277,
+          "words": 3008,
           "url": "/read/garnet-shield/episode-0/",
           "published": true,
           "started": true,
@@ -650,7 +650,7 @@
           "url": null,
           "published": false,
           "started": true,
-          "stage": "partial"
+          "stage": "draft"
         },
         {
           "number": 26,
@@ -659,7 +659,7 @@
           "url": null,
           "published": false,
           "started": true,
-          "stage": "partial"
+          "stage": "draft"
         },
         {
           "number": 27,
@@ -677,7 +677,7 @@
           "url": null,
           "published": false,
           "started": true,
-          "stage": "partial"
+          "stage": "draft"
         },
         {
           "number": 29,
@@ -695,7 +695,7 @@
           "url": null,
           "published": false,
           "started": true,
-          "stage": "partial"
+          "stage": "draft"
         },
         {
           "number": 31,
@@ -704,7 +704,7 @@
           "url": null,
           "published": false,
           "started": true,
-          "stage": "partial"
+          "stage": "draft"
         },
         {
           "number": 32,
@@ -713,7 +713,7 @@
           "url": null,
           "published": false,
           "started": true,
-          "stage": "partial"
+          "stage": "draft"
         },
         {
           "number": 33,
@@ -803,7 +803,7 @@
           "url": null,
           "published": false,
           "started": true,
-          "stage": "partial"
+          "stage": "draft"
         },
         {
           "number": 43,
@@ -929,7 +929,7 @@
           "url": null,
           "published": false,
           "started": true,
-          "stage": "partial"
+          "stage": "draft"
         },
         {
           "number": 57,
@@ -938,7 +938,7 @@
           "url": null,
           "published": false,
           "started": true,
-          "stage": "partial"
+          "stage": "draft"
         },
         {
           "number": 58,
@@ -947,7 +947,7 @@
           "url": null,
           "published": false,
           "started": true,
-          "stage": "partial"
+          "stage": "draft"
         },
         {
           "number": 59,
@@ -956,7 +956,7 @@
           "url": null,
           "published": false,
           "started": true,
-          "stage": "partial"
+          "stage": "draft"
         },
         {
           "number": 60,
@@ -995,7 +995,7 @@
           "stage": "draft"
         }
       ],
-      "wordCount": 76053
+      "wordCount": 76784
     }
   ],
   "nextDrops": [
@@ -1064,37 +1064,37 @@
         "key": "mystery",
         "label": "Mystery",
         "color": "#7f9de2",
-        "value": 1513110
+        "value": 2064730
       },
       {
         "key": "horror",
         "label": "Supernatural horror",
         "color": "#aa554f",
-        "value": 600300
+        "value": 853035
       },
       {
         "key": "family",
         "label": "Family drama",
         "color": "#d4a469",
-        "value": 1141985
+        "value": 1656515
       },
       {
         "key": "action",
         "label": "Action",
         "color": "#c96b4e",
-        "value": 458050
+        "value": 690260
       },
       {
         "key": "mythic",
         "label": "Folk & mythic lore",
         "color": "#9274b2",
-        "value": 661445
+        "value": 969085
       },
       {
         "key": "comedy",
         "label": "Dark comedy",
         "color": "#5cae9d",
-        "value": 958510
+        "value": 1194775
       }
     ],
     "mood": [
@@ -1102,25 +1102,25 @@
         "key": "dread",
         "label": "Dread",
         "color": "#7c8799",
-        "value": 1170530
+        "value": 1619485
       },
       {
         "key": "tense",
         "label": "Tense",
         "color": "#d1bd58",
-        "value": 1473925
+        "value": 2165900
       },
       {
         "key": "wry",
         "label": "Wry",
         "color": "#65b9c5",
-        "value": 1713485
+        "value": 2277795
       },
       {
         "key": "tender",
         "label": "Tender",
         "color": "#d68da5",
-        "value": 975460
+        "value": 1365220
       }
     ],
     "episodes": [
@@ -1137,7 +1137,7 @@
             "key": "horror",
             "label": "Supernatural horror",
             "color": "#aa554f",
-            "value": 20
+            "value": 25
           },
           {
             "key": "family",
@@ -1161,7 +1161,7 @@
             "key": "comedy",
             "label": "Dark comedy",
             "color": "#5cae9d",
-            "value": 20
+            "value": 15
           }
         ]
       },
@@ -1822,6 +1822,6 @@
         ]
       }
     ],
-    "scoredCount": 28
+    "scoredCount": 42
   }
 }
