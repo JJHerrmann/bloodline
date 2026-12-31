@@ -14,7 +14,101 @@
         "Not to say \"Oh everything is European\" but there is a world of thought in worldbuilding where despite the stereotypes of spooky \"old gods\" of Appalachia, something that is older than any recognized religion does march those trails and ridges and fjords. What names might come about from distinct, and isolated cultures looking at the same supernatural entities? What confusions would arise from two very distinct cultures running into each other hundreds or thousands of years later, with their own names of the gods and monsters of the deep hollows and high ridges when they finally crash into each other?",
         "How does that shape and change a narrative through a supernatural lens about colonialism, exploitation, and cultural exchange?",
         "Just my 4:30 coffee thought."
+      ],
+      "tags": [
+        "appalachian-folklore",
+        "norse-mythology",
+        "folk-horror",
+        "worldbuilding"
+      ]
+    },
+    {
+      "slug": "your-sins-will-find-you-out",
+      "title": "Your Sins Will Find You Out",
+      "date": "2026-12-28",
+      "category": "Family history",
+      "description": "Mason Rok on Singing Mary (Mary Bullman Sands), Cecil Sharp's Appalachian ballad collection, and the family lore behind her own ballad.",
+      "source": "https://www.tumblr.com/bloodlinespirits/837246220200263680/your-sins-will-find-you-out",
+      "source_label": "Tumblr",
+      "tags": [
+        "appalachian-folklore",
+        "appalachian-history",
+        "appalachian-ballads",
+        "oral-tradition"
+      ],
+      "paragraphs": [
+        "So, just a little bit of history behind the Bloodline mythos.",
+        "My great-great-grandmother was Mary Bullman Sands, known around Madison County as Singing Mary. She was interviewed in 1916 by Cecil Sharp, who documented 25 traditional Appalachian ballads from her.",
+        "Not every song in her repertoire was inherited, though.",
+        "According to family lore, her son Chesley Sands was at a shooting gallery in Marshall in 1937. The official line was that he'd been shot and killed by an accidental discharge while retrieving a target. My great-grandmother and great-great-grandmother contested that account, saying he'd been shot from the front.",
+        "After his death had been deemed accidental and the case closed, Mary penned a ballad of her own: Your Sins Will Find You Out.",
+        "There is an audio version of the ballad by Joe Penland, as the last track of his The Mary Sands Project, Volume I album."
+      ],
+      "emphasis": [
+        "Your Sins Will Find You Out",
+        "The Mary Sands Project, Volume I"
+      ],
+      "links": [
+        {
+          "label": "The Mary Sands Project, Volume I — Joe Penland",
+          "url": "https://www.joepenland.com/music1"
+        }
+      ]
+    },
+    {
+      "slug": "mountain-park-hotel-1917",
+      "title": "The Mountain Park Hotel, Hot Springs NC, 1917",
+      "date": "2026-06-02",
+      "category": "History note",
+      "description": "A short historical note about the Mountain Park Hotel in Hot Springs, North Carolina, the German civilian internees who formed an orchestra during World War I, and the hotel's later fire.",
+      "source": "https://www.threads.com/@masonrok/post/DZF4uvSFSCM",
+      "source_label": "Threads",
+      "tags": [
+        "appalachian-history",
+        "hot-springs-nc",
+        "world-war-i"
+      ],
+      "paragraphs": [
+        "The Mountain Park Hotel, Hot Springs NC, 1917. German civilian internees, merchant sailors caught in American ports when war was declared, organized an orchestra during their internment. The hotel burned in the early 1920s, with questions of arson hanging over the event."
       ]
     }
-  ]
+  ],
+  "topics": {
+    "appalachian-folklore": {
+      "label": "Appalachian folklore",
+      "description": "Regional legends, ballads and supernatural traditions of the Appalachian Mountains, and their place in Bloodline's fiction."
+    },
+    "appalachian-history": {
+      "label": "Appalachian history",
+      "description": "Stories from the history of western North Carolina and the Southern Appalachian mountains, including family accounts and local places."
+    },
+    "norse-mythology": {
+      "label": "Norse mythology",
+      "description": "Worldbuilding inspired by the gods, giants and mythical landscapes of Norse tradition."
+    },
+    "folk-horror": {
+      "label": "Folk horror",
+      "description": "The folklore, places and inherited beliefs that inspire Appalachian folk horror."
+    },
+    "worldbuilding": {
+      "label": "Worldbuilding",
+      "description": "Notes on building the fictional world of Bloodline: Spirits of the Smokies."
+    },
+    "appalachian-ballads": {
+      "label": "Appalachian ballads",
+      "description": "Appalachian song traditions and ballads as a way of passing history and stories between generations."
+    },
+    "oral-tradition": {
+      "label": "Oral tradition",
+      "description": "Family stories, folklore and inherited memories passed down through the generations."
+    },
+    "hot-springs-nc": {
+      "label": "Hot Springs, NC",
+      "description": "History and stories associated with Hot Springs in Madison County, North Carolina."
+    },
+    "world-war-i": {
+      "label": "World War I",
+      "description": "Local histories of the First World War and its effects in the Appalachian mountains."
+    }
+  }
 }

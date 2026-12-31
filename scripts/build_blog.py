@@ -20,13 +20,14 @@ def date_label(value: str) -> str:
     day = date.fromisoformat(value)
     return f"{day.strftime('%B')} {day.day}, {day.year}"
 
-def page(title: str, description: str, body: str, *, article_date: str = "") -> str:
+def page(title: str, description: str, body: str, *, article_date: str = "", noindex: bool = False) -> str:
     article_meta = f'<meta property="article:published_time" content="{escape(article_date)}">' if article_date else ""
+    robots = '<meta name="robots" content="noindex,follow">' if noindex else ""
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(title)}</title><meta name="description" content="{escape(description)}">
 <meta property="og:type" content="{'article' if article_date else 'website'}">{article_meta}
-<meta property="og:site_name" content="Bloodline">
+<meta property="og:site_name" content="Bloodline">{robots}
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/assets/reader.css">
 <link rel="stylesheet" href="/assets/blog.css"></head><body>
@@ -37,17 +38,38 @@ def page(title: str, description: str, body: str, *, article_date: str = "") -> 
 </body></html>
 """
 
-def write_page(path: str, title: str, description: str, body: str, article_date: str = "") -> None:
+def write_page(path: str, title: str, description: str, body: str, article_date: str = "", *, noindex: bool = False) -> None:
     target = ROOT / path
     target.parent.mkdir(parents=True, exist_ok=True)
-    content = retro_chrome.chrome(page(title, description, body, article_date=article_date), "blog", "blog")
+    content = retro_chrome.chrome(page(title, description, body, article_date=article_date, noindex=noindex), "blog", "blog")
     target.write_text(seo.enhance_page(content, path), encoding="utf-8")
 
 def build() -> None:
-    posts = json.loads(SOURCE.read_text(encoding="utf-8"))["posts"]
+    data = json.loads(SOURCE.read_text(encoding="utf-8"))
+    posts = data["posts"]
+    topics = data["topics"]
+    topic_posts = {tag: [] for tag in topics}
+    for tag in topics:
+        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", tag):
+            raise ValueError(f"Invalid topic slug: {tag}")
+    def tag_links(tags, counts=False):
+        if not tags:
+            return ""
+        links = []
+        for tag in tags:
+            label = escape(topics[tag]["label"])
+            count = f' ({len(topic_posts[tag])})' if counts else ""
+            links.append(f'<a href="/blog/tag/{tag}/">{label}{count}</a>')
+        return '<nav class="blog-tags" aria-label="Topics"><strong>Topics:</strong> ' + " · ".join(links) + '</nav>'
+    # Populate the topic index before rendering links and counts.
+    for post in posts:
+        for tag in post["tags"]:
+            topic_posts[tag].append(post)
+    post_cards = {}
+
     seen: set[str] = set()
     cards = []
-    for post in sorted(posts, key=lambda p: p["date"], reverse=True):
+    for post in sorted(posts, key=lambda p: (p["date"], p["slug"] == "spine-of-ymir"), reverse=True):
         slug = post["slug"]
         if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug) or slug in seen:
             raise ValueError(f"Invalid or duplicate post slug: {slug}")
@@ -58,14 +80,24 @@ def build() -> None:
         date_header = f'<time datetime="{date_value}">{date_label(date_value)}</time>'
         heading = escape(post["title"])
         category = escape(post["category"])
-        prose = "\n".join(f"<p>{escape(p)}</p>" for p in post["paragraphs"])
+        def paragraph(text):
+            result = escape(text)
+            for phrase in post.get("emphasis", []):
+                escaped = escape(phrase)
+                result = result.replace(escaped, f"<em>{escaped}</em>")
+            return f"<p>{result}</p>"
+        prose = "\n".join(paragraph(p) for p in post["paragraphs"])
+        original_links = "".join(f'<p class="blog-origin"><a href="{escape(link["url"])}">{escape(link["label"])}</a></p>' for link in post.get("links", []))
+        tags = tag_links(post["tags"])
         article = f"""
 <p class="blog-back"><a href="/blog/">← Blog archive</a></p>
 <article class="blog-article">
 <header class="blog-header"><p class="eyebrow">{category}</p>
 <h1>{heading}</h1><p class="blog-byline">By Mason Rok · {date_header}</p></header>
 <div class="blog-prose">{prose}</div>
-<p class="blog-origin">Originally published on <a href="{escape(post["source"])}">Tumblr</a>.</p>
+{original_links}
+<p class="blog-origin">Originally published on <a href="{escape(post["source"])}">{escape(post.get("source_label", "Tumblr"))}</a>.</p>
+{tags}
 </article>
 <aside class="blog-related"><p class="eyebrow">From the world of Bloodline</p><h2>Spirits of the Smokies</h2>
 <p>An Appalachian supernatural mystery serial by Mason Rok.</p>
@@ -73,17 +105,30 @@ def build() -> None:
 </aside>
 """
         write_page(f"blog/{slug}/index.html", f'{post["title"]} | Bloodline Blog', post["description"], article, date_value)
-        cards.append(f"""<article class="blog-entry">
+        card = f"""<article class="blog-entry">
 <p class="eyebrow">{category} · {date_header}</p>
 <h2><a href="/blog/{slug}/">{heading}</a></h2><p>{escape(post["description"])}</p>
-<p><a href="/blog/{slug}/">Read the essay →</a></p></article>""")
+<p><a href="/blog/{slug}/">Read the post →</a></p>{tags}</article>"""
+        cards.append(card)
+        post_cards[slug] = card
     body = """<header class="blog-header"><p class="eyebrow">Mason Rok</p><h1>Blog</h1>
-<p class="blog-deck">Appalachian folklore, worldbuilding and notes on writing <em>Bloodline: Spirits of the Smokies</em>.</p></header>""" + "\n".join(cards)
+<p class="blog-deck">Appalachian folklore, regional history, worldbuilding and notes on writing <em>Bloodline: Spirits of the Smokies</em>.</p></header>""" + tag_links([tag for tag in topics if topic_posts[tag]], counts=True) + "\n".join(cards)
     write_page("blog/index.html", "Appalachian Folklore, Folk Horror & Worldbuilding | Bloodline Blog",
                "Essays by Mason Rok on Appalachian folklore, folk horror, mythology, writing and the world of Bloodline: Spirits of the Smokies.", body)
+    for tag, selected in topic_posts.items():
+        if not selected:
+            continue
+        topic = topics[tag]
+        label = escape(topic["label"])
+        desc = topic["description"]
+        articles = "\n".join(post_cards[p["slug"]] for p in sorted(selected, key=lambda p: p["date"], reverse=True))
+        body = f'<p class="blog-back"><a href="/blog/">← All posts</a></p><header class="blog-header"><p class="eyebrow">Topic archive</p><h1>{label}</h1><p class="blog-deck">{escape(desc)}</p></header>' + articles
+        # Keep single-post archives available to visitors without asking search
+        # engines to index near-duplicate, thin landing pages.
+        write_page(f"blog/tag/{tag}/index.html", f'{topic["label"]} | Bloodline Blog Topics', desc, body, noindex=len(selected) < 2)
     # Refresh the existing homepage teaser from the latest explicitly public post.
     if posts:
-        newest = max(posts, key=lambda p: p["date"])
+        newest = max(posts, key=lambda p: (p["date"], p["slug"] == "spine-of-ymir"))
         latest = (f'<section id="latest-blog"><h2>From the Blog</h2><p>'
                   f'<a href="/blog/{newest["slug"]}/">{escape(newest["title"])}</a><br>'
                   f'{escape(newest["category"])} · {date_label(newest["date"])}</p>'

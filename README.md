@@ -127,7 +127,7 @@ The route and content plan is documented in [`docs/SITE_STRUCTURE.md`](docs/SITE
 ### Blog
 The Blog is separate from the fictional reader archive. Add only approved, public
 author posts to `content/blog.json` (slug, original title, publication date,
-category, description, original-post URL and author-written paragraphs). Run
+category, description, original-post URL, topic-tag slugs and author-written paragraphs). Define topic names and descriptions in the same ledger. Single-post topic archives are noindex/follow, and topics with two or more posts are included in the sitemap. Run
 `python scripts/build_blog.py` to generate the archive, individual essay pages,
 latest homepage teaser and sitemap. Original prose is escaped rather than
 rewritten; paragraphs retain the author's wording. Draft and submission-only

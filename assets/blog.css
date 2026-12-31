@@ -10,3 +10,8 @@
 .retro-blog .blog-related{padding:1rem 1.2rem;background:var(--retro-panel);border:1px solid var(--retro-rule);margin:1.7rem 0 0}
 .retro-blog .blog-related p{margin:.35rem 0}
 @media(max-width:44rem){.retro-blog .blog-page{padding:1.2rem 0 1.7rem}.retro-blog .blog-prose{font-size:18px}}
+
+.retro-blog .blog-tags{border-top:1px solid var(--retro-rule);padding:.7rem 0;margin:.7rem 0;line-height:1.8;font-size:.89rem;color:var(--retro-muted);overflow-wrap:anywhere}
+.retro-blog .blog-tags a{text-decoration:underline;display:inline}
+.retro-blog .blog-tags strong{color:var(--retro-text);margin-right:.35rem}
+.retro-blog .blog-entry .blog-tags{border-top:0;padding:0;margin:.6rem 0 0}

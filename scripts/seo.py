@@ -121,7 +121,7 @@ def schema(path: str, title: str, description: str, published: str = "") -> str:
     if path == "/":
         graph.append({"@type": "WebSite", "@id": BASE + "/#website", "name": SERIES, "alternateName": "Bloodline",
                       "url": canonical, "description": description, "author": {"@id": AUTHOR_ID}, "about": {"@id": SERIES_ID}})
-    elif path.startswith("/blog/") and path != "/blog/":
+    elif path.startswith("/blog/") and path != "/blog/" and not path.startswith("/blog/tag/"):
         post = {"@type": "BlogPosting", "@id": canonical + "#work", "url": canonical,
                 "headline": title.split(" | ")[0], "description": description,
                 "author": {"@id": AUTHOR_ID}, "mainEntityOfPage": canonical,
@@ -225,6 +225,7 @@ def build_sitemap(root: Path = ROOT) -> None:
     pages.extend(sorted((root / "read/shelton-observatory").glob("*/index.html")))
     pages.append(root / "blog/index.html")
     pages.extend(sorted((root / "blog").glob("*/index.html")))
+    pages.extend(sorted((root / "blog/tag").glob("*/index.html")))
     urls = {BASE + route(p.relative_to(root)): page_lastmod(root, p) for p in pages if indexable(p)}
     xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for url, modified in urls.items():
