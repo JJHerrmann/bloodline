@@ -15,3 +15,7 @@ filled with books, laptop, and coffee in a cozy library setting” by Ron Lach.
 ## Blog: The Spine of Ymir
 
 - Early Devonian Caledonian/Acadian mountain chains: [Caledonides EN.svg](https://commons.wikimedia.org/wiki/File:Caledonides_EN.svg), Woudloper (October 2008), [CC BY-SA 1.0](https://creativecommons.org/licenses/by-sa/1.0/). Unmodified Wikimedia Commons PNG rendition; original artwork remains under its original license. See also the [National Park Service's Pangaea reconstruction](https://npgallery.nps.gov/AssetDetail/826d5045-a0a3-44ef-97aa-e1c592125cd3).
+
+## Blog: The Mountain Park Hotel, Hot Springs NC, 1917
+
+- German merchant sailors on the hotel grounds: The New York Times Mid-Week Pictorial, August 9, 1917. [Archival newspaper clipping via Wikimedia Commons](https://commons.wikimedia.org/wiki/File:August_1917_Hot_Springs.jpg), public domain in the United States. Unmodified 1280-pixel rendition.

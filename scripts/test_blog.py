@@ -33,7 +33,7 @@ class BlogTests(unittest.TestCase):
                     self.assertIn(picture["credit"]["source"], prose)
                     self.assertIn(picture["credit"]["license_url"], prose)
                     self.assertIn(picture["related_source"]["url"], prose)
-                    self.assertIn("Open the full-size geological map", prose)
+                    self.assertIn(picture.get("open_label", "Open the full-size geological map"), prose)
             self.assertIn(f'href="{path}"', index)
             self.assertIn(seo.BASE + path, urls)
             self.assertIn('href="/blog/" aria-current="page"', page)

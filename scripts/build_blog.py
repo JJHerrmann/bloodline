@@ -102,12 +102,12 @@ def build() -> None:
             css_class = "blog-map" if picture.get("placement") == "wide" else "blog-inset"
             credit = ""
             if attribution := picture.get("credit"):
-                credit = (f'<small class="blog-image-credit">Map: <a href="{escape(attribution["source"])}">{escape(attribution["creator"])}, Wikimedia Commons</a> · '
+                credit = (f'<small class="blog-image-credit">{escape(attribution.get("label", "Map"))}: <a href="{escape(attribution["source"])}">{escape(attribution["creator"])}, Wikimedia Commons</a> · '
                           f'<a href="{escape(attribution["license_url"])}">{escape(attribution["license"])}</a> · {escape(attribution["note"])}</small>')
             if related := picture.get("related_source"):
                 credit += f'<small class="blog-image-credit"><a href="{escape(related["url"])}">{escape(related["label"])}</a></small>'
             if css_class == "blog-map":
-                img = f'<a href="{escape(src)}" aria-label="Open the full-size geological map">{img}</a>'
+                img = f'<a href="{escape(src)}" aria-label="{escape(picture.get("open_label", "Open the full-size geological map"))}">{img}</a>'
             figure = (f'<figure class="{css_class}">{img}'
                       f'<figcaption>{escape(picture["caption"])}</figcaption>{credit}</figure>')
             if css_class == "blog-map":

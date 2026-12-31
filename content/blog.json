@@ -97,7 +97,29 @@
       ],
       "paragraphs": [
         "The Mountain Park Hotel, Hot Springs NC, 1917. German civilian internees, merchant sailors caught in American ports when war was declared, organized an orchestra during their internment. The hotel burned in the early 1920s, with questions of arson hanging over the event."
-      ]
+      ],
+      "image": {
+        "src": "/images/blog/hot-springs-german-internees-1917.jpg",
+        "width": 1280,
+        "height": 989,
+        "placement": "wide",
+        "after_paragraph": 1,
+        "alt": "A 1917 newspaper clipping showing German merchant sailors gathered on the lawn beneath trees in front of the Mountain Park Hotel at Hot Springs, North Carolina.",
+        "caption": "German merchant sailors interned on the grounds of Mountain Park Hotel, Hot Springs, North Carolina, as pictured in the August 9, 1917 issue of The New York Times Mid-Week Pictorial.",
+        "credit": {
+          "label": "Photograph",
+          "creator": "The New York Times Mid-Week Pictorial, August 9, 1917",
+          "source": "https://commons.wikimedia.org/wiki/File:August_1917_Hot_Springs.jpg",
+          "license": "Public domain (US)",
+          "license_url": "https://commons.wikimedia.org/wiki/File:August_1917_Hot_Springs.jpg#Licensing",
+          "note": "Unmodified newspaper clipping."
+        },
+        "open_label": "Open the full-size historical photograph",
+        "related_source": {
+          "label": "North Carolina Department of Natural and Cultural Resources: the German internment camp",
+          "url": "https://www.dncr.nc.gov/blog/2016/06/08/bavarian-village-constructed-pows-hot-springs"
+        }
+      }
     }
   ],
   "topics": {
