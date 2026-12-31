@@ -23,6 +23,11 @@ class BlogTests(unittest.TestCase):
             prose = re.search(r'<div class="blog-prose">(.*?)</div>', page, re.S)[1]
             self.assertEqual([unescape(re.sub(r"<[^>]+>", "", p)) for p in re.findall(r"<p>(.*?)</p>", prose, re.S)], entry["paragraphs"])
             self.assertIn(entry["source"], page)
+            if picture := entry.get("image"):
+                self.assertTrue((ROOT / picture["src"].lstrip("/")).is_file())
+                self.assertIn(f'src="{picture["src"]}"', prose)
+                self.assertIn(f'alt="{picture["alt"]}"', prose)
+                self.assertIn(f'<figcaption>{picture["caption"]}</figcaption>', prose)
             self.assertIn(f'href="{path}"', index)
             self.assertIn(seo.BASE + path, urls)
             self.assertIn('href="/blog/" aria-current="page"', page)

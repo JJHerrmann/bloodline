@@ -53,7 +53,14 @@
           "label": "The Mary Sands Project, Volume I — Joe Penland",
           "url": "https://www.joepenland.com/music1"
         }
-      ]
+      ],
+      "image": {
+        "src": "/images/blog/mary-bullman-sands.jpg",
+        "width": 176,
+        "height": 268,
+        "alt": "Black-and-white portrait of Mary Bullman Sands wearing round spectacles, with dark wavy hair.",
+        "caption": "Mary Bullman Sands (1872–1949), known as Singing Mary of Madison County, North Carolina."
+      }
     },
     {
       "slug": "mountain-park-hotel-1917",

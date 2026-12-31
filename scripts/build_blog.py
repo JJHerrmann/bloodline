@@ -89,12 +89,22 @@ def build() -> None:
         prose = "\n".join(paragraph(p) for p in post["paragraphs"])
         original_links = "".join(f'<p class="blog-origin"><a href="{escape(link["url"])}">{escape(link["label"])}</a></p>' for link in post.get("links", []))
         tags = tag_links(post["tags"])
+        figure = ""
+        if picture := post.get("image"):
+            src = picture["src"]
+            if not re.fullmatch(r"/images/blog/[a-zA-Z0-9._-]+", src) or not (ROOT / src.lstrip("/")).is_file():
+                raise ValueError(f"Missing or invalid blog image: {src}")
+            width, height = picture["width"], picture["height"]
+            if not all(type(v) is int and v > 0 for v in (width, height)):
+                raise ValueError("Image dimensions must be positive integers")
+            figure = (f'<figure class="blog-inset"><img src="{escape(src)}" width="{width}" height="{height}" alt="{escape(picture["alt"])}">'
+                      f'<figcaption>{escape(picture["caption"])}</figcaption></figure>')
         article = f"""
 <p class="blog-back"><a href="/blog/">← Blog archive</a></p>
 <article class="blog-article">
 <header class="blog-header"><p class="eyebrow">{category}</p>
 <h1>{heading}</h1><p class="blog-byline">By Mason Rok · {date_header}</p></header>
-<div class="blog-prose">{prose}</div>
+<div class="blog-prose">{figure}{prose}</div>
 {original_links}
 <p class="blog-origin">Originally published on <a href="{escape(post["source"])}">{escape(post.get("source_label", "Tumblr"))}</a>.</p>
 {tags}
