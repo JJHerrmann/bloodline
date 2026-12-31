@@ -2,7 +2,7 @@
   "siteTitle": "The Workshop",
   "intro": "A live-ish look at how Bloodline is made: the pages, the pacing, and the strange amount of trouble Judah Sands has caused along the way.",
   "updatedLabel": "Updated when the production ledger is rebuilt",
-  "generatedAt": "2026-12-31T01:20:28Z",
+  "generatedAt": "2026-12-31T06:20:16Z",
   "books": [
     {
       "id": "garnet-shield",
@@ -284,7 +284,7 @@
         {
           "number": 31,
           "title": "Episode 31",
-          "words": 1926,
+          "words": 1932,
           "url": null,
           "published": false,
           "started": true,
@@ -293,7 +293,7 @@
         {
           "number": 32,
           "title": "Episode 32",
-          "words": 681,
+          "words": 729,
           "url": null,
           "published": false,
           "started": true,
@@ -700,7 +700,7 @@
         {
           "number": 31,
           "title": "Episode 31",
-          "words": 1926,
+          "words": 1932,
           "url": null,
           "published": false,
           "started": true,
@@ -709,7 +709,7 @@
         {
           "number": 32,
           "title": "Episode 32",
-          "words": 681,
+          "words": 729,
           "url": null,
           "published": false,
           "started": true,
@@ -995,7 +995,7 @@
           "stage": "draft"
         }
       ],
-      "wordCount": 76783
+      "wordCount": 76837
     }
   ],
   "nextDrops": [
@@ -1064,37 +1064,37 @@
         "key": "mystery",
         "label": "Mystery",
         "color": "#7f9de2",
-        "value": 2064685
+        "value": 2065135
       },
       {
         "key": "horror",
         "label": "Supernatural horror",
         "color": "#aa554f",
-        "value": 853035
+        "value": 853065
       },
       {
         "key": "family",
         "label": "Family drama",
         "color": "#d4a469",
-        "value": 1656490
+        "value": 1659670
       },
       {
         "key": "action",
         "label": "Action",
         "color": "#c96b4e",
-        "value": 690260
+        "value": 690950
       },
       {
         "key": "mythic",
         "label": "Folk & mythic lore",
         "color": "#9274b2",
-        "value": 969080
+        "value": 969110
       },
       {
         "key": "comedy",
         "label": "Dark comedy",
         "color": "#5cae9d",
-        "value": 1194750
+        "value": 1195770
       }
     ],
     "mood": [
@@ -1102,25 +1102,25 @@
         "key": "dread",
         "label": "Dread",
         "color": "#7c8799",
-        "value": 1619480
+        "value": 1619840
       },
       {
         "key": "tense",
         "label": "Tense",
         "color": "#d1bd58",
-        "value": 2165860
+        "value": 2167600
       },
       {
         "key": "wry",
         "label": "Wry",
         "color": "#65b9c5",
-        "value": 2277755
+        "value": 2279585
       },
       {
         "key": "tender",
         "label": "Tender",
         "color": "#d68da5",
-        "value": 1365205
+        "value": 1366675
       }
     ],
     "episodes": [
