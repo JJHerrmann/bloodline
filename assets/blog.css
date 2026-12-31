@@ -21,3 +21,8 @@
 .retro-blog .blog-inset img{display:block;width:100%;height:auto;border:1px solid var(--retro-rule)}
 .retro-blog .blog-inset figcaption{margin-top:.45rem;color:var(--retro-muted);font:.8rem/1.45 Arial,Helvetica,sans-serif}
 @media(max-width:44rem){.retro-blog .blog-inset{float:none;max-width:100%;margin:0 auto 1.1rem}}
+
+.retro-blog .blog-map{margin:1.4rem 0 1.5rem;border:1px solid var(--retro-rule);padding:.65rem;background:var(--retro-panel)}
+.retro-blog .blog-map img{display:block;width:100%;height:auto;background:#fff}
+.retro-blog .blog-map figcaption{padding:.65rem .2rem .1rem;color:var(--retro-muted);font:.88rem/1.5 Arial,Helvetica,sans-serif}
+.retro-blog .blog-image-credit{display:block;padding:.18rem .2rem;color:var(--retro-muted);font:.8rem/1.5 Arial,Helvetica,sans-serif}

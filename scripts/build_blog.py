@@ -86,7 +86,8 @@ def build() -> None:
                 escaped = escape(phrase)
                 result = result.replace(escaped, f"<em>{escaped}</em>")
             return f"<p>{result}</p>"
-        prose = "\n".join(paragraph(p) for p in post["paragraphs"])
+        paragraphs = [paragraph(p) for p in post["paragraphs"]]
+        prose = "\n".join(paragraphs)
         original_links = "".join(f'<p class="blog-origin"><a href="{escape(link["url"])}">{escape(link["label"])}</a></p>' for link in post.get("links", []))
         tags = tag_links(post["tags"])
         figure = ""
@@ -97,8 +98,25 @@ def build() -> None:
             width, height = picture["width"], picture["height"]
             if not all(type(v) is int and v > 0 for v in (width, height)):
                 raise ValueError("Image dimensions must be positive integers")
-            figure = (f'<figure class="blog-inset"><img src="{escape(src)}" width="{width}" height="{height}" alt="{escape(picture["alt"])}">'
-                      f'<figcaption>{escape(picture["caption"])}</figcaption></figure>')
+            img = f'<img src="{escape(src)}" width="{width}" height="{height}" alt="{escape(picture["alt"])}">'
+            css_class = "blog-map" if picture.get("placement") == "wide" else "blog-inset"
+            credit = ""
+            if attribution := picture.get("credit"):
+                credit = (f'<small class="blog-image-credit">Map: <a href="{escape(attribution["source"])}">{escape(attribution["creator"])}, Wikimedia Commons</a> · '
+                          f'<a href="{escape(attribution["license_url"])}">{escape(attribution["license"])}</a> · {escape(attribution["note"])}</small>')
+            if related := picture.get("related_source"):
+                credit += f'<small class="blog-image-credit"><a href="{escape(related["url"])}">{escape(related["label"])}</a></small>'
+            if css_class == "blog-map":
+                img = f'<a href="{escape(src)}" aria-label="Open the full-size geological map">{img}</a>'
+            figure = (f'<figure class="{css_class}">{img}'
+                      f'<figcaption>{escape(picture["caption"])}</figcaption>{credit}</figure>')
+            if css_class == "blog-map":
+                at = picture.get("after_paragraph", 0)
+                if type(at) is not int or not 0 <= at <= len(paragraphs):
+                    raise ValueError("Invalid image paragraph position")
+                paragraphs.insert(at, figure)
+                prose = "\n".join(paragraphs)
+                figure = ""
         article = f"""
 <p class="blog-back"><a href="/blog/">← Blog archive</a></p>
 <article class="blog-article">

@@ -11,3 +11,7 @@ filled with books, laptop, and coffee in a cozy library setting” by Ron Lach.
 - Pexels photo ID: 8085257
 - Adaptation: cropped, resized, and lightly desaturated for the Bloodline site
 
+
+## Blog: The Spine of Ymir
+
+- Early Devonian Caledonian/Acadian mountain chains: [Caledonides EN.svg](https://commons.wikimedia.org/wiki/File:Caledonides_EN.svg), Woudloper (October 2008), [CC BY-SA 1.0](https://creativecommons.org/licenses/by-sa/1.0/). Unmodified Wikimedia Commons PNG rendition; original artwork remains under its original license. See also the [National Park Service's Pangaea reconstruction](https://npgallery.nps.gov/AssetDetail/826d5045-a0a3-44ef-97aa-e1c592125cd3).

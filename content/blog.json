@@ -20,7 +20,27 @@
         "norse-mythology",
         "folk-horror",
         "worldbuilding"
-      ]
+      ],
+      "image": {
+        "src": "/images/blog/caledonian-acadian-mountains.png",
+        "width": 1280,
+        "height": 856,
+        "placement": "wide",
+        "after_paragraph": 2,
+        "alt": "Early Devonian reconstruction showing the Acadian mountain belt in eastern North America connected to the Scottish and Scandinavian Caledonides, with modern coastlines drawn for reference.",
+        "caption": "The Caledonian–Acadian mountain belt in the Early Devonian, before the full assembly of Pangaea. The Acadian segment of the northern Appalachians is at the southwest; the Scottish and Scandinavian Caledonides continue northeast.",
+        "credit": {
+          "creator": "Woudloper",
+          "source": "https://commons.wikimedia.org/wiki/File:Caledonides_EN.svg",
+          "license": "CC BY-SA 1.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/1.0/",
+          "note": "Unmodified map."
+        },
+        "related_source": {
+          "label": "National Park Service: the mountain belts as Pangaea assembled",
+          "url": "https://npgallery.nps.gov/AssetDetail/826d5045-a0a3-44ef-97aa-e1c592125cd3"
+        }
+      }
     },
     {
       "slug": "your-sins-will-find-you-out",
