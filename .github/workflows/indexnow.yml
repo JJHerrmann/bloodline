@@ -6,6 +6,7 @@ on:
     paths:
       - index.html
       - 'read/**/index.html'
+      - 'blog/**/index.html'
       - status/index.html
       - workshop/index.html
       - sitemap.xml

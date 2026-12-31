@@ -110,7 +110,7 @@ def case_metadata(path: str, original_title: str, original_description: str) -> 
     return f"{case_name} | Shelton Observatory Case File", desc
 
 
-def schema(path: str, title: str, description: str) -> str:
+def schema(path: str, title: str, description: str, published: str = "") -> str:
     canonical = BASE + path
     author = {"@type": "Person", "@id": AUTHOR_ID, "name": "Mason Rok", "url": BASE + "/",
               "sameAs": ["https://www.youtube.com/@MasonRokAuthor", "https://www.patreon.com/masonrok", "https://ko-fi.com/mindpalacegarden"]}
@@ -121,6 +121,14 @@ def schema(path: str, title: str, description: str) -> str:
     if path == "/":
         graph.append({"@type": "WebSite", "@id": BASE + "/#website", "name": SERIES, "alternateName": "Bloodline",
                       "url": canonical, "description": description, "author": {"@id": AUTHOR_ID}, "about": {"@id": SERIES_ID}})
+    elif path.startswith("/blog/") and path != "/blog/":
+        post = {"@type": "BlogPosting", "@id": canonical + "#work", "url": canonical,
+                "headline": title.split(" | ")[0], "description": description,
+                "author": {"@id": AUTHOR_ID}, "mainEntityOfPage": canonical,
+                "isPartOf": {"@type": "Blog", "name": "Bloodline Blog", "url": BASE + "/blog/"}, "inLanguage": "en"}
+        if published:
+            post["datePublished"] = published
+        graph.append(post)
     else:
         graph.append({"@type": "CreativeWork" if path.startswith("/read/") and path != "/read/" else "WebPage",
                       "@id": canonical + "#work", "url": canonical, "name": title, "description": description,
@@ -163,7 +171,7 @@ def enhance_page(page: str, relative: Path | str) -> str:
     if path in UTILITY_PATHS:
         head = meta(head, "name", "robots", "noindex,follow")
     if "noindex" not in read_meta(head, "robots").lower():
-        head = upsert(head, r'<script\b(?=[^>]*\btype=["\']application/ld\+json["\'])[^>]*>.*?</script>', schema(path, title, description))
+        head = upsert(head, r'<script\b(?=[^>]*\btype=["\']application/ld\+json["\'])[^>]*>.*?</script>', schema(path, title, description, read_meta(head, "article:published_time", "property")))
     # Google supports data-nosnippet on div, span, and section. Keep the
     # actual reader controls and text unchanged.
     body = re.sub(r'<section class="notice" id="patronage"(?! data-nosnippet)>', '<section class="notice" id="patronage" data-nosnippet>', body)
@@ -215,6 +223,8 @@ def build_sitemap(root: Path = ROOT) -> None:
     # Existing indexable case pages are already published on the website.
     # The generator only writes explicitly public case files. No draft is built.
     pages.extend(sorted((root / "read/shelton-observatory").glob("*/index.html")))
+    pages.append(root / "blog/index.html")
+    pages.extend(sorted((root / "blog").glob("*/index.html")))
     urls = {BASE + route(p.relative_to(root)): page_lastmod(root, p) for p in pages if indexable(p)}
     xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for url, modified in urls.items():

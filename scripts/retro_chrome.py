@@ -7,8 +7,33 @@ from pathlib import Path
 LINKS = (
     ("home", "/", "Home"), ("read", "/read/", "Episode index"),
     ("observatory", "/read/#observatory", "Observatory"),
+    ("blog", "/blog/", "Blog"),
     ("tumblr", "https://bloodlinespirits.tumblr.com/", "Tumblr"),
 )
+SOCIAL_LINKS = (
+    ("Bluesky", "https://bsky.app/profile/masonrok.bsky.social"),
+    ("Threads", "https://www.threads.com/@masonrok"),
+    ("Instagram", "https://www.instagram.com/masonrok/"),
+    ("Tumblr", "https://bloodlinespirits.tumblr.com/"),
+    ("YouTube", "https://www.youtube.com/@MasonRokAuthor"),
+    ("Patreon", "https://www.patreon.com/masonrok"),
+    ("Ko-fi", "https://ko-fi.com/mindpalacegarden"),
+)
+
+def add_social_footer(page):
+    """Attach one accessible shared social nav to the final site footer."""
+    if 'class="retro-socials"' in page:
+        return page
+    footer_ends = list(re.finditer(r"</footer>", page))
+    if not footer_ends:
+        return page
+    links = " · ".join(f'<a href="{html.escape(url, quote=True)}">{html.escape(label)}</a>'
+                       for label, url in SOCIAL_LINKS)
+    nav = ('<nav class="retro-socials" aria-label="Mason Rok social links">'
+           '<strong>Find Mason Rok:</strong> ' + links + '</nav>')
+    end = footer_ends[-1].start()
+    return page[:end] + nav + page[end:]
+
 SEAL = '<span class="retro-seal" aria-hidden="true"></span>'
 OBS_SEAL = '<span class="retro-seal observatory-seal" aria-hidden="true"></span>'
 
@@ -28,7 +53,7 @@ def chrome(page, kind, active):
     page, count = re.subn(r'<header class="(?:site-header|masthead shell|nav shell)">.*?</header>', "", page, count=1, flags=re.S)
     if count != 1:
         raise ValueError(f"Missing legacy header for {kind}")
-    page = page.replace("</head>", '<link rel="stylesheet" href="/assets/retro.css?v=2"><script src="/assets/retro-theme.js?v=1"></script></head>', 1)
+    page = page.replace("</head>", '<link rel="stylesheet" href="/assets/retro.css?v=3"><script src="/assets/retro-theme.js?v=1"></script></head>', 1)
     page = page.replace("<body>", f'<body class="retro retro-{kind}"><div class="retro-shell">{header}', 1)
     page = re.sub(r'<main(?=[\s>])', '<main id="main-content"', page, count=1)
     # Remove the redundant reader-local theme button; the new masthead toggle
@@ -39,7 +64,7 @@ def chrome(page, kind, active):
     if kind == "case":
         page = re.sub(r'(<header class="case-hero">)<img[^>]+>', lambda m: m[1]+OBS_SEAL, page, count=1)
         page = page.replace('href="/#field-note">Return to the archive', 'href="/read/#observatory">Return to the case index')
-    return page.replace("</body>", "</div></body>", 1)
+    return add_social_footer(page.replace("</body>", "</div></body>", 1))
 
 CASE_SAMPLER = "/read/shelton-observatory/voices-at-lovers-leap/"
 PATREON = "https://www.patreon.com/c/masonrok"

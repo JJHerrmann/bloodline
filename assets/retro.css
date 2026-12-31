@@ -109,3 +109,8 @@
 .retro-home .home-side .bulletin{border-bottom:1px solid var(--retro-rule);padding-bottom:.6rem;margin-bottom:.65rem}
 
 .retro .reading-tools .edition-switch{align-self:center;margin-left:.4rem;font-size:.88rem;font-weight:bold;text-decoration:underline}
+
+/* A compact, wrapping social directory in every shared site footer. */
+.retro .retro-socials{flex-basis:100%;width:100%;margin-top:.6rem;padding-top:.65rem;border-top:1px solid var(--retro-rule);font:.85rem/1.8 Arial,Helvetica,sans-serif;color:var(--retro-muted)}
+.retro .retro-socials a{white-space:nowrap;text-decoration:underline}
+.retro .retro-socials strong{color:var(--retro-text);margin-right:.35rem}

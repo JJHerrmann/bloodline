@@ -124,6 +124,15 @@ BLOODLINE_SOURCE_DIR=/absolute/path/to/episodes python scripts/generate_scenes.p
 
 The route and content plan is documented in [`docs/SITE_STRUCTURE.md`](docs/SITE_STRUCTURE.md).
 
+### Blog
+The Blog is separate from the fictional reader archive. Add only approved, public
+author posts to `content/blog.json` (slug, original title, publication date,
+category, description, original-post URL and author-written paragraphs). Run
+`python scripts/build_blog.py` to generate the archive, individual essay pages,
+latest homepage teaser and sitemap. Original prose is escaped rather than
+rewritten; paragraphs retain the author's wording. Draft and submission-only
+essays belong outside the site checkout until explicitly authorized for release.
+
 ### Search metadata
 
 `scripts/seo.py` is the shared SEO layer used by the reader, supplementary case-file, and scene generators. Edit its page-specific title/description overrides when needed; `python scripts/seo.py` reapplies those values to existing HTML and rebuilds the sitemap without reading or publishing manuscripts. Case overrides cover known future titles without creating their pages. Existing alpha, spoiler, legacy, and editorial noindex policies remain in place; stream controls and overlays are also excluded from indexing.

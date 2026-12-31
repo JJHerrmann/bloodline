@@ -1,0 +1,12 @@
+/* Blog uses the same masthead, garnet palette and reading measure as the serial. */
+.retro-blog .blog-page{width:min(45rem,calc(100% - 2.25rem));margin:0 auto;padding:2rem 0 2.5rem}
+.retro-blog .blog-header{border-bottom:1px solid var(--retro-rule);padding-bottom:1rem}
+.retro-blog .blog-deck,.retro-blog .blog-byline,.retro-blog .blog-back,.retro-blog .blog-origin{color:var(--retro-muted);font-size:.92rem}
+.retro-blog .blog-entry{border-bottom:1px solid var(--retro-rule);padding:1.15rem 0}
+.retro-blog .blog-entry h2{margin:.35rem 0}
+.retro-blog .blog-entry p{margin:.35rem 0}
+.retro-blog .blog-prose{margin:1.25rem 0;font:19px/1.75 Lora,Georgia,serif}
+.retro-blog .blog-prose p{margin:0 0 1.15em}
+.retro-blog .blog-related{padding:1rem 1.2rem;background:var(--retro-panel);border:1px solid var(--retro-rule);margin:1.7rem 0 0}
+.retro-blog .blog-related p{margin:.35rem 0}
+@media(max-width:44rem){.retro-blog .blog-page{padding:1.2rem 0 1.7rem}.retro-blog .blog-prose{font-size:18px}}
