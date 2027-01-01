@@ -150,6 +150,8 @@ def enhance_page(page: str, relative: Path | str) -> str:
         episode_title = title.split(" | ")[0].removesuffix(" (Episode 0)").strip()
         title = f"{episode_title} (Episode 0) | {SERIES}" if episode_title else STATIC_META[path][0]
         description = STATIC_META[path][1]
+    elif path == PROLOGUE + "draft-1/":
+        description = "The original first-pass edition of the Bloodline prologue, preserved for comparison with the free revised edition."
     elif path in STATIC_META:
         title, description = STATIC_META[path]
     elif path.startswith(CASE_ROOT):

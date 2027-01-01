@@ -15,6 +15,13 @@ their vault YAML. `scripts/publish_from_schedule.py` runs daily from the
 the date if a post slips. Edits to already-public episodes go live on its next
 run.
 
+Each free episode is built from `Episode N.md`. To publish earlier editions
+alongside it, set `reader_revision` to the current draft number and list each
+approved archive source in `reader_drafts` in `content/publication.json`. The
+keys are draft numbers and the paths are relative to the episode source
+directory, under `Archive/`. These editions are built when the episode is free
+on the website and are linked from its reader page.
+
 The Patreon sync workflow is manual-only; its login stopped working.
 
 ## Content boundary

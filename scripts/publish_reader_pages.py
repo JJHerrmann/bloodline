@@ -7,17 +7,16 @@ public in content/publication.json.
 """
 from __future__ import annotations
 
+import json
 import os
 import subprocess
 import sys
 import time
 from pathlib import Path
 
+from build_public import SOURCE, archived_reader_sources
+
 ROOT = Path(__file__).resolve().parent.parent
-SOURCE = Path(os.environ.get(
-    "BLOODLINE_PUBLIC_SOURCE_DIR",
-    "/home/rook/Documents/Runagarthur/Author/Mason Rok/Bloodline/Garnet Shield/Writing/Episodes",
-))
 LEDGER = ROOT / "content" / "publication.json"
 INTERVAL = max(30, int(os.environ.get("BLOODLINE_PUBLIC_POLL_SECONDS", "60")))
 
@@ -29,8 +28,11 @@ def run(*args: str, check: bool = True) -> subprocess.CompletedProcess[str]:
 def signature() -> tuple[tuple[str, int, int], ...]:
     if not SOURCE.is_dir():
         raise RuntimeError(f"Episode folder is unavailable: {SOURCE}")
-    paths = list(SOURCE.glob("Episode *.md")) + list(SOURCE.glob("DRAFT 2 - Episode 0.md"))
-    files = tuple((path.name, path.stat().st_mtime_ns, path.stat().st_size) for path in sorted(paths))
+    paths = set(SOURCE.glob("Episode *.md"))
+    for entry in json.loads(LEDGER.read_text(encoding="utf-8"))["episodes"]:
+        paths.update(archived_reader_sources(entry).values())
+    files = tuple((path.relative_to(SOURCE).as_posix(), path.stat().st_mtime_ns, path.stat().st_size)
+                  for path in sorted(paths))
     return files + (("publication.json", LEDGER.stat().st_mtime_ns, LEDGER.stat().st_size),)
 
 
@@ -71,8 +73,8 @@ def main() -> None:
             sync_repo()
             current = signature()
             if current != previous:
-                previous = current
                 changed = build_commit_push()
+                previous = current
                 print("Published reader pages." if changed else "Reader pages already current.", flush=True)
         except Exception as error:
             print(f"Reader publisher paused: {error}", file=sys.stderr, flush=True)

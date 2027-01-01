@@ -15,7 +15,10 @@
       "published": "2026-06-25",
       "patreon_url": "/masonrok/posts/episode-0-162060150",
       "reader_revision": 2,
-      "reader_revision_date": "2026-12-25"
+      "reader_revision_date": "2026-12-25",
+      "reader_drafts": {
+        "1": "Archive/Episode 0.md.bak-20261222"
+      }
     },
     {
       "number": 1,
