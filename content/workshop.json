@@ -2,7 +2,7 @@
   "siteTitle": "The Workshop",
   "intro": "A live-ish look at how Bloodline is made: the pages, the pacing, and the strange amount of trouble Judah Sands has caused along the way.",
   "updatedLabel": "Updated when the production ledger is rebuilt",
-  "generatedAt": "2026-12-31T06:20:16Z",
+  "generatedAt": "2027-01-01T05:20:03Z",
   "books": [
     {
       "id": "garnet-shield",
@@ -1000,11 +1000,6 @@
   ],
   "nextDrops": [
     {
-      "date": "2026-12-31",
-      "label": "Episode 18 \u00b7 Patron release",
-      "public": true
-    },
-    {
       "date": "2027-01-14",
       "label": "Episode 17 \u00b7 Public release",
       "public": true
@@ -1027,6 +1022,11 @@
     {
       "date": "2027-02-11",
       "label": "Episode 19 \u00b7 Public release",
+      "public": true
+    },
+    {
+      "date": "2027-02-11",
+      "label": "Episode 21 \u00b7 Patron release",
       "public": true
     }
   ],
